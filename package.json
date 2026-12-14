@@ -21,7 +21,7 @@
     "i18next": "^26.5.11",
     "i18next-resources-to-backend": "^1.3.0",
     "lenis": "^1.3.29",
-    "motion": "^14.14.0",
+    "motion": "^15.0.2",
     "next": "16.4.6",
     "next-i18n-router": "^5.5.8",
     "postprocessing": "^6.39.6",
