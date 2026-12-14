@@ -147,7 +147,7 @@ export function EnquiryForm() {
       {status.kind === "failed" && (
         <a
           href={mailtoHref(status.subject, status.body)}
-          className="inline-flex rounded-full border border-white/25 px-4 py-2 text-small font-medium text-white transition-colors hover:border-white/80 hover:bg-white/10"
+          className="btn btn-sm btn-ghost"
         >
           {t("form.openMail")}
         </a>
@@ -156,7 +156,7 @@ export function EnquiryForm() {
       <button
         type="submit"
         disabled={sending}
-        className="flex w-full items-center justify-center rounded-full bg-action px-6 py-3.5 text-lead font-medium text-on-action transition-colors hover:bg-action-hover disabled:opacity-70"
+        className="btn btn-primary w-full disabled:opacity-70"
       >
         {sending ? t("form.sending") : failed ? t("form.retry") : t("form.send")}
       </button>

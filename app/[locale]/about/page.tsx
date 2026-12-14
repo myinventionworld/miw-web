@@ -89,17 +89,14 @@ export default async function AboutPage() {
         <p className="mt-6 max-w-xl text-copy-lg leading-relaxed text-zinc md:text-[1.1875rem]">
           {t("lede")}
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
             href={localeHref(locale, "/#transmission")}
-            className="rounded-full bg-action px-6 py-3 text-lead font-medium text-on-action transition-colors hover:bg-action-hover"
+            className="btn btn-primary"
           >
             {t("cta.action")}
           </Link>
-          <Link
-            href={localeHref(locale, "/work")}
-            className="text-lead font-medium text-comet hover:underline"
-          >
+          <Link href={localeHref(locale, "/work")} className="btn btn-ghost">
             {t("work.action")}
           </Link>
         </div>
@@ -200,7 +197,7 @@ export default async function AboutPage() {
           </p>
           <Link
             href={localeHref(locale, "/#transmission")}
-            className="mt-9 inline-flex rounded-full bg-action px-7 py-3.5 text-lead font-medium text-on-action transition-colors hover:bg-action-hover"
+            className="btn btn-primary mt-9"
           >
             {t("cta.action")}
           </Link>

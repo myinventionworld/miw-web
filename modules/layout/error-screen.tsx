@@ -41,15 +41,15 @@ export function ErrorScreen({
             {text.title}
           </h1>
           <p className="mt-6 max-w-xl text-copy-lg leading-relaxed text-zinc md:text-[1.1875rem]">{text.body}</p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={retry}
-              className="rounded-full bg-action px-6 py-3 text-lead font-medium text-on-action transition-colors hover:bg-action-hover"
+              className="btn btn-primary"
             >
               {text.retry}
             </button>
-            <a href={home} className="text-lead font-medium text-comet hover:underline">
+            <a href={home} className="btn btn-ghost">
               {text.back}
             </a>
           </div>

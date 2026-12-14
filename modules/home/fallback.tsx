@@ -91,24 +91,17 @@ export function Fallback({ className }: { className?: string }) {
             </div>
 
             <section className="mx-auto max-w-3xl px-5 pt-12 pb-4 text-center sm:px-8 md:col-start-2 md:row-start-1 md:mx-0 md:max-w-none md:self-center md:px-0 md:py-16 md:pr-12 md:text-left">
-              <p className="text-small text-zinc">{t("availability.status")}</p>
-              <h1 className="mt-4 text-[clamp(2.4rem,10vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white md:text-[clamp(2.5rem,4.4vw,4rem)]">
+              <h1 className="text-[clamp(2.4rem,10vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white md:text-[clamp(2.5rem,4.4vw,4rem)]">
                 {t("home.titleTop")} {t("home.titleBottom")}
               </h1>
               <p className="mt-5 text-copy-lg leading-relaxed text-zinc">
                 {t("home.lede")}
               </p>
-              <div className="mt-8 flex flex-col items-center gap-4 md:flex-row md:gap-7">
-                <a
-                  href="#transmission"
-                  className="flex w-full items-center justify-center rounded-full bg-action px-6 py-3.5 text-lead font-medium text-on-action transition-colors hover:bg-action-hover sm:w-auto"
-                >
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+                <a href="#transmission" className="btn btn-primary">
                   {t("home.ctaContact")}
                 </a>
-                <LocaleLink
-                  href="/work"
-                  className="text-lead font-medium text-comet hover:underline"
-                >
+                <LocaleLink href="/work" className="btn btn-ghost">
                   {t("home.ctaWork")}
                 </LocaleLink>
               </div>

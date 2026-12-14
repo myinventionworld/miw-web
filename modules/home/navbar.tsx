@@ -11,8 +11,9 @@ import { useTranslation } from "react-i18next";
 import { LocaleLink } from "@/modules/i18n";
 import {
   HEADER,
+  LocaleMenu,
+  LocaleSwitch,
   NAV,
-  StatusStrip,
   navForSection,
   type NavId,
 } from "@/modules/layout";
@@ -35,7 +36,7 @@ const isDrawer = (id: NavId): id is DrawerId =>
   (DRAWERS as readonly string[]).includes(id);
 
 const ROW =
-  "-mx-3 flex w-[calc(100%+1.5rem)] items-center border-b border-white/10 px-3 py-4 text-left text-copy font-medium text-white transition-colors last:border-0 hover:bg-white/8";
+  "-mx-3 flex w-[calc(100%+1.5rem)] items-center border-b border-white/[0.08] px-3 py-3.5 text-left text-copy font-medium text-white transition-colors last:border-0 hover:bg-white/6";
 
 export function Navbar({
   className,
@@ -167,13 +168,6 @@ export function Navbar({
           onMouseEnter={hold}
           onMouseLeave={release}
         >
-          <StatusStrip
-            text={{
-              prefix: t("availability.prefix"),
-              status: t("availability.status"),
-              scope: t("availability.scope"),
-            }}
-          />
           <div className={HEADER.row}>
             <button
               type="button"
@@ -194,16 +188,16 @@ export function Navbar({
                   href,
                   cn(
                     HEADER.item,
-                    "relative",
-                    active === id
-                      ? HEADER.current
-                      : "text-zinc transition-colors hover:text-white",
+                    active === id || pointed === id
+                      ? "text-white"
+                      : "text-zinc hover:text-white",
                   ),
                   <>
-                    {pointed === id && active !== id && (
+                    {(pointed ?? active) === id && (
                       <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 rounded-md bg-space-800"
+                        aria-hidden
+                        layoutId="nav-line"
+                        className="absolute inset-x-3 -bottom-px z-10 h-px bg-white"
                         transition={
                           reduce
                             ? { duration: 0 }
@@ -216,7 +210,7 @@ export function Navbar({
                         }
                       />
                     )}
-                    <span className="relative">{t(`nav.${label}`)}</span>
+                    {t(`nav.${label}`)}
                   </>,
                   true,
                 ),
@@ -227,13 +221,15 @@ export function Navbar({
               {NAV.filter((e) => !e.flight).map(({ id, href, label }) =>
                 item(id, href, cn(HEADER.item, HEADER.idle), t(`nav.${label}`)),
               )}
+              <span aria-hidden className={HEADER.divider} />
+              <LocaleMenu className="hidden sm:flex" />
               <button
                 type="button"
-                  onClick={() => {
+                onClick={() => {
                   dismiss();
                   onFly("transmission");
                 }}
-                className={HEADER.pill}
+                className={HEADER.cta}
               >
                 <span className="hidden sm:inline">{t("nav.bookCall")}</span>
                 <span className="sm:hidden">{t("nav.contact")}</span>
@@ -244,7 +240,7 @@ export function Navbar({
                 onClick={() => setMobile((v) => !v)}
                 aria-label={t("nav.menu")}
                 aria-expanded={mobile}
-                className="ml-1 flex size-9 shrink-0 items-center justify-center rounded-md border border-white/15 text-white transition-colors hover:border-white/40 hover:bg-white/10 lg:hidden"
+                className={cn(HEADER.control, "ml-1 text-white lg:hidden")}
               >
                 {mobile ? (
                   <Cross className="text-copy-lg" />
@@ -289,10 +285,11 @@ export function Navbar({
                       setMobile(false);
                       onFly("transmission");
                     }}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-action px-4 py-3 text-body font-semibold text-on-action transition-colors hover:bg-action-hover"
+                    className="btn btn-primary mt-5 w-full"
                   >
                     {t("nav.bookCall")}
                   </button>
+                  <LocaleSwitch className="mt-4 justify-center sm:hidden" />
                 </div>
               </motion.div>
             )}

@@ -111,7 +111,7 @@ app/                       Routes only
 modules/
   home/                    The scroll flight
     experience.tsx         Lenis root, scroll bridge, overlay stack, scroll runway
-    navbar.tsx             Fixed header with the status strip, sliding nav pill, phone menu
+    navbar.tsx             Fixed one-row header, sliding active line, language menu, phone menu
     hero.tsx               The opening screen and its pins on Earth
     station-deck.tsx       Each station's copy, screenshots and the labels pinned to its body
     transmission-console.tsx  The contact console at the end of the flight
@@ -125,7 +125,7 @@ modules/
   contact/                 The contact form, its options and validation, the server action,
                            delivery (Resend / Telegram), spam checks, the contact address
   layout/                  The nav every header shares, the light-page header, cover hero, footer,
-                           language switcher, error screen
+                           language menu and switcher, error screen
   legal/                   The terms page and the operator facts it stands on
   i18n/                    Locale config, initTranslations(), provider, LocaleLink, hreflang
   cookies/                 The cookie banner and what it allows to be stored

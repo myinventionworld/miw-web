@@ -5,8 +5,8 @@ import { cn } from "@/shared/lib/cn";
 import { CROSSFADE } from "@/shared/lib/landing";
 import { Logo } from "@/shared/ui/logo";
 import { HEADER } from "./header-frame";
+import { LocaleMenu } from "./locale-menu";
 import { NAV, START_HREF, type NavId, type NavLabel } from "./nav";
-import { StatusStrip, type StatusText } from "./status-strip";
 import { TakeoffLink } from "./takeoff-link";
 
 export interface SiteHeaderText {
@@ -14,7 +14,6 @@ export interface SiteHeaderText {
   start: string;
   startShort: string;
   logoAria: string;
-  status: StatusText;
 }
 
 export function siteHeaderText(t: (key: string) => string): SiteHeaderText {
@@ -30,15 +29,9 @@ export function siteHeaderText(t: (key: string) => string): SiteHeaderText {
     start: t("nav.bookCall"),
     startShort: t("nav.contact"),
     logoAria: t("brand.deckAria"),
-    status: {
-      prefix: t("availability.prefix"),
-      status: t("availability.status"),
-      scope: t("availability.scope"),
-    },
   };
 }
 
-/** `-top-8` is minus the strip's height: the strip scrolls away and the row stays. */
 export function SiteHeader({
   locale,
   text,
@@ -69,8 +62,7 @@ export function SiteHeader({
 
   return (
     <ViewTransition name="site-header" share="site-header" default="none">
-      <header className={cn("sticky -top-8 z-40", HEADER.bar)}>
-        <StatusStrip text={text.status} />
+      <header className={cn("sticky top-0 z-40", HEADER.bar)}>
         <div className={HEADER.row}>
           {go("/", { className: HEADER.logo, "aria-label": text.logoAria, children: <Logo /> })}
 
@@ -78,8 +70,10 @@ export function SiteHeader({
 
           <div className={HEADER.end}>
             {NAV.filter((e) => !e.flight).map(item)}
+            <span aria-hidden className={HEADER.divider} />
+            <LocaleMenu className="hidden sm:flex" />
             {go(START_HREF, {
-              className: HEADER.pill,
+              className: HEADER.cta,
               children: (
                 <>
                   <span className="hidden sm:inline">{text.start}</span>
