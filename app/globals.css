@@ -215,9 +215,20 @@ h2 {
   initial-value: 0deg;
 }
 
+@property --btn-edge {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --btn-glint {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 @layer components {
   .btn {
-    --btn-edge: transparent;
     --btn-gap: -4px;
     position: relative;
     display: inline-flex;
@@ -234,11 +245,10 @@ h2 {
     letter-spacing: -0.005em;
     white-space: nowrap;
     transition:
-      background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn::before {
-    --btn-glint: transparent;
     content: "";
     position: absolute;
     inset: var(--btn-gap);
@@ -248,9 +258,9 @@ h2 {
     background:
       conic-gradient(
         from var(--btn-angle),
-        transparent 0 55%,
-        var(--btn-glint) 75%,
-        transparent 92%
+        transparent 0 50%,
+        var(--btn-glint) 78%,
+        transparent 96%
       ),
       linear-gradient(var(--btn-edge), var(--btn-edge));
     -webkit-mask:
@@ -258,6 +268,10 @@ h2 {
       linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+    transition:
+      --btn-edge 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      --btn-glint 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: btn-scan 3.6s linear infinite paused;
   }
   .btn:hover {
     background-color: var(--color-action-hover);
@@ -265,7 +279,8 @@ h2 {
   .btn:hover::before {
     --btn-edge: color-mix(in srgb, var(--color-comet) 30%, transparent);
     --btn-glint: var(--color-comet-soft);
-    animation: btn-scan 2.2s linear infinite;
+    transition-delay: 0.15s;
+    animation-play-state: running;
   }
   .btn-sm {
     height: 2rem;
@@ -273,26 +288,28 @@ h2 {
     font-size: var(--text-small);
   }
   .btn-ghost {
-    --btn-edge: color-mix(in srgb, var(--color-white) 40%, transparent);
     --btn-gap: 0px;
     --btn-tint: color-mix(in srgb, var(--color-white) 5%, transparent);
     background-color: transparent;
     background-image: linear-gradient(var(--btn-tint), var(--btn-tint));
     color: var(--color-white);
   }
+  .btn-ghost::before,
+  .btn-ghost:hover::before {
+    --btn-edge: color-mix(in srgb, var(--color-white) 40%, transparent);
+  }
   .btn-ghost:hover {
     --btn-tint: color-mix(in srgb, var(--color-white) 9%, transparent);
     background-color: transparent;
   }
-  .btn-ghost:hover::before {
-    --btn-edge: color-mix(in srgb, var(--color-white) 40%, transparent);
-  }
 
   @media (prefers-reduced-motion: reduce) {
+    .btn::before {
+      animation: none;
+    }
     .btn:hover::before {
       --btn-edge: var(--color-comet);
       --btn-glint: transparent;
-      animation: none;
     }
     .btn-ghost:hover::before {
       --btn-edge: var(--color-white);
