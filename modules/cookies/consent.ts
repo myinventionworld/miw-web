@@ -32,12 +32,13 @@ export function setConsent(consent: Consent, locale: string) {
   try {
     localStorage.setItem(KEY, consent);
   } catch {}
-  if (consent === "accepted") rememberLocale(locale);
-  else document.cookie = `${LOCALE_COOKIE}=;path=/;max-age=0`;
+  rememberLocale(locale);
   listeners.forEach((l) => l());
 }
 
 export function rememberLocale(locale: string) {
-  if (readConsent() !== "accepted") return;
-  document.cookie = `${LOCALE_COOKIE}=${locale};path=/;max-age=31536000;samesite=lax`;
+  document.cookie =
+    readConsent() === "accepted"
+      ? `${LOCALE_COOKIE}=${locale};path=/;max-age=31536000;samesite=lax`
+      : `${LOCALE_COOKIE}=;path=/;max-age=0`;
 }

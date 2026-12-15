@@ -1,4 +1,4 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { i18nRouter } from "next-i18n-router";
 
 import { i18nConfig } from "@/modules/i18n";
@@ -11,9 +11,17 @@ import { i18nConfig } from "@/modules/i18n";
  * A visitor landing on `/work` is matched against `Accept-Language` and sent to
  * `/en/work`, `/ru/work` or `/cs/work`. A `NEXT_LOCALE` cookie, set only when
  * the reader accepted cookies and switched by hand, takes precedence.
+ *
+ * An address that already names a language is served in that language. The
+ * router would otherwise send it to the cookie's language, so a leftover
+ * cookie made every language link lead back to the old language.
  */
 export function proxy(request: NextRequest) {
-  return i18nRouter(request, i18nConfig);
+  const { pathname } = request.nextUrl;
+  const prefixed = i18nConfig.locales.some(
+    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
+  );
+  return prefixed ? NextResponse.next() : i18nRouter(request, i18nConfig);
 }
 
 export const config = {
