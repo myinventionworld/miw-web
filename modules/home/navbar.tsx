@@ -285,7 +285,7 @@ export function Navbar({
                       setMobile(false);
                       onFly("transmission");
                     }}
-                    className="btn btn-primary mt-5 w-full"
+                    className="btn mt-5 w-full"
                   >
                     {t("nav.bookCall")}
                   </button>

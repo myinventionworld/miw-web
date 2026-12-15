@@ -199,7 +199,7 @@ export default async function WorkCasePage(
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm btn-primary"
+              className="btn btn-sm"
             >
               {t("case.launch")}
             </a>
@@ -461,7 +461,7 @@ export default async function WorkCasePage(
         </p>
         <Link
           href={localeHref(locale, "/#transmission")}
-          className="btn btn-primary mt-8"
+          className="btn mt-8"
         >
           {t("case.cta.action")}
         </Link>

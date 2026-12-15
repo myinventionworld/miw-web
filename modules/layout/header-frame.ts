@@ -20,7 +20,7 @@ export const HEADER = {
   divider: "mx-1 hidden h-4 w-px self-center bg-white/12 sm:block",
   control:
     "flex size-8 shrink-0 items-center justify-center self-center rounded-md border border-white/12 text-zinc transition-colors hover:border-white/30 hover:text-white",
-  cta: "btn btn-sm btn-primary ml-1 self-center sm:ml-2",
+  cta: "btn btn-sm ml-1 self-center sm:ml-2",
 } as const;
 
 export function navForSection(section: string | null): NavId | undefined {

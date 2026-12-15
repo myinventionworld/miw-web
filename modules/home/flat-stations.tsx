@@ -21,7 +21,7 @@ const EYEBROW = "text-small font-semibold text-zinc";
 const HEADLINE =
   "mt-3 text-[clamp(1.9rem,8vw,2.6rem)] leading-[1.06] font-bold tracking-[-0.04em] text-white md:max-w-3xl md:text-[clamp(2.4rem,4vw,3.2rem)]";
 const LEDE = "mt-4 text-copy leading-relaxed text-zinc md:max-w-2xl";
-const BUTTON = "btn btn-primary w-full sm:w-auto";
+const BUTTON = "btn w-full sm:w-auto";
 const LINK = "text-lead font-medium text-comet hover:underline";
 
 /** Starts the draw-in once the picture is on screen; with reduced motion it is simply there. */

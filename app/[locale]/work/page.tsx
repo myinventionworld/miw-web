@@ -121,7 +121,7 @@ export default async function WorkIndexPage() {
         </p>
         <Link
           href={localeHref(locale, "/#transmission")}
-          className="btn btn-primary mt-9"
+          className="btn mt-9"
         >
           {t("common:home.ctaContact")}
         </Link>

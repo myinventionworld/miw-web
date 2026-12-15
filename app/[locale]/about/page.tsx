@@ -92,7 +92,7 @@ export default async function AboutPage() {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
             href={localeHref(locale, "/#transmission")}
-            className="btn btn-primary"
+            className="btn"
           >
             {t("cta.action")}
           </Link>
@@ -197,7 +197,7 @@ export default async function AboutPage() {
           </p>
           <Link
             href={localeHref(locale, "/#transmission")}
-            className="btn btn-primary mt-9"
+            className="btn mt-9"
           >
             {t("cta.action")}
           </Link>

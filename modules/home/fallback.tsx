@@ -98,7 +98,7 @@ export function Fallback({ className }: { className?: string }) {
                 {t("home.lede")}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-                <a href="#transmission" className="btn btn-primary">
+                <a href="#transmission" className="btn">
                   {t("home.ctaContact")}
                 </a>
                 <LocaleLink href="/work" className="btn btn-ghost">

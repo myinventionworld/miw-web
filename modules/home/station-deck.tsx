@@ -49,7 +49,7 @@ const EYEBROW = "text-lift text-small font-semibold text-zinc";
 const HEADLINE =
   "text-lift text-[clamp(2.2rem,3.9vw,3.5rem)] leading-[1.02] font-bold tracking-[-0.045em] text-white";
 const LEDE = "text-lift text-copy-lg leading-relaxed text-zinc";
-const BUTTON = "btn btn-primary pointer-events-auto";
+const BUTTON = "btn pointer-events-auto bg-void/70";
 const LINK =
   "pointer-events-auto text-lead font-medium text-comet transition-colors hover:text-white";
 

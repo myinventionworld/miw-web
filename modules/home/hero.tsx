@@ -95,7 +95,7 @@ export function Hero({
           <button
             type="button"
             onClick={() => onFly("transmission")}
-            className="btn btn-primary"
+            className="btn bg-void/70"
           >
             {t("home.ctaContact")}
           </button>

@@ -27,7 +27,7 @@ export default async function NotFound() {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
             href={localeHref(locale, "/")}
-            className="btn btn-primary"
+            className="btn"
           >
             {t("footer.back")}
           </Link>

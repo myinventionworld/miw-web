@@ -156,7 +156,7 @@ export function EnquiryForm() {
       <button
         type="submit"
         disabled={sending}
-        className="btn btn-primary w-full disabled:opacity-70"
+        className="btn w-full disabled:opacity-70"
       >
         {sending ? t("form.sending") : failed ? t("form.retry") : t("form.send")}
       </button>

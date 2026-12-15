@@ -45,7 +45,7 @@ export function ErrorScreen({
             <button
               type="button"
               onClick={retry}
-              className="btn btn-primary"
+              className="btn"
             >
               {text.retry}
             </button>

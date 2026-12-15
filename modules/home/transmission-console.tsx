@@ -425,7 +425,7 @@ export function TransmissionConsole({ progress }: { progress: MotionValue<number
                   <button
                     type="submit"
                     disabled={sending}
-                    className="btn btn-primary w-full shrink-0 disabled:opacity-70 sm:w-auto"
+                    className="btn w-full shrink-0 disabled:opacity-70 sm:w-auto"
                   >
                     {sending ? t("form.sending") : failed ? t("form.retry") : t("form.send")}
                   </button>
