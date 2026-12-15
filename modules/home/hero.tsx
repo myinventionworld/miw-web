@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { type RefObject, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import { useTranslation } from "react-i18next";
 
@@ -17,12 +17,20 @@ const PINS: { to: Section; angle: number }[] = [
 ];
 
 const LIFT = 1.065;
+const GAP = 16;
 
-function Pins({ onFly }: { onFly: (to: Section) => void }) {
+function Pins({
+  onFly,
+  avoid,
+}: {
+  onFly: (to: Section) => void;
+  avoid: RefObject<HTMLElement | null>;
+}) {
   const { t } = useTranslation(["common", "stations"]);
   const layer = useRef<HTMLDivElement>(null);
 
   useBodyScreen("backend", layer, (s, el) => {
+    const floor = (avoid.current?.getBoundingClientRect().bottom ?? 0) + GAP;
     for (const [i, pin] of PINS.entries()) {
       const node = el.children[i] as HTMLElement | undefined;
       if (!node) continue;
@@ -30,6 +38,9 @@ function Pins({ onFly }: { onFly: (to: Section) => void }) {
       const x = s.x + Math.sin(a) * s.r * LIFT;
       const y = s.y - Math.cos(a) * s.r * LIFT;
       node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      const hidden = y - node.offsetHeight < floor;
+      node.style.opacity = hidden ? "0" : "";
+      node.style.pointerEvents = hidden ? "none" : "";
     }
   });
 
@@ -75,6 +86,7 @@ export function Hero({
   onFly: (to: Section) => void;
 }) {
   const { t } = useTranslation("common");
+  const content = useRef<HTMLDivElement>(null);
 
   return (
     <Stage
@@ -83,15 +95,18 @@ export function Hero({
       enter={false}
       lift={40}
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-[calc(56px+min(12vh,112px))] text-center sm:px-6 md:px-8">
-        <h1 className="text-lift text-[clamp(2.4rem,5.2vw,4.9rem)] leading-[0.98] font-bold tracking-[-0.055em] text-white">
+      <div
+        ref={content}
+        className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-[calc(56px+min(12vh,112px))] text-center deck-short:pt-[calc(56px+6vh)] sm:px-6 md:px-8"
+      >
+        <h1 className="text-lift text-[clamp(2.2rem,min(5.2vw,9.5vh),4.9rem)] leading-[0.98] font-bold tracking-[-0.055em] text-white">
           {t("home.titleTop")} <br className="sm:hidden" />
           {t("home.titleBottom")}
         </h1>
-        <p className="text-lift mt-6 max-w-2xl text-copy-lg leading-relaxed text-zinc">
+        <p className="text-lift mt-6 max-w-2xl text-copy-lg leading-relaxed text-zinc deck-short:mt-4">
           {t("home.lede")}
         </p>
-        <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-3 deck-short:mt-6">
           <button
             type="button"
             onClick={() => onFly("transmission")}
@@ -108,7 +123,7 @@ export function Hero({
           </button>
         </div>
       </div>
-      <Pins onFly={onFly} />
+      <Pins onFly={onFly} avoid={content} />
     </Stage>
   );
 }
