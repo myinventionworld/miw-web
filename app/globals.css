@@ -56,9 +56,9 @@
   --color-comet: #7fa8ff; /* links, focus, the selected tab */
   --color-comet-soft: #a9c3ff;
 
-  --color-action: #edf0f7;
-  --color-on-action: #0a0c14;
-  --color-action-hover: #ffffff;
+  --color-action: #7fa8ff;
+  --color-on-action: #05070f;
+  --color-action-hover: #a9c3ff;
   --color-accent: var(--color-comet);
   /* Older class names — they used to be a green and a cyan side by side. */
   --color-signal: var(--color-comet);
@@ -262,8 +262,8 @@ h2 {
     background-color: var(--color-action-hover);
   }
   .btn:hover::before {
-    --btn-edge: color-mix(in srgb, var(--color-white) 20%, transparent);
-    --btn-glint: var(--color-white);
+    --btn-edge: color-mix(in srgb, var(--color-comet) 30%, transparent);
+    --btn-glint: var(--color-comet-soft);
     animation: btn-scan 2.2s linear infinite;
   }
   .btn-sm {
@@ -289,7 +289,7 @@ h2 {
 
   @media (prefers-reduced-motion: reduce) {
     .btn:hover::before {
-      --btn-edge: color-mix(in srgb, var(--color-white) 45%, transparent);
+      --btn-edge: var(--color-comet);
       --btn-glint: transparent;
       animation: none;
     }
@@ -415,9 +415,9 @@ h2 {
   --color-accent: #1f57d6;
   --color-signal: #1f57d6;
   --color-beam: #1f57d6;
-  --color-action: #111214;
+  --color-action: #1f57d6;
   --color-on-action: #ffffff;
-  --color-action-hover: #2b2d33;
+  --color-action-hover: #3a6ee0;
   color-scheme: light;
   background: #ffffff;
   color: #2a2c31;
@@ -438,9 +438,9 @@ h2 {
   --color-accent: #7fa8ff;
   --color-signal: #7fa8ff;
   --color-beam: #7fa8ff;
-  --color-action: #edf0f7;
-  --color-on-action: #0a0c14;
-  --color-action-hover: #ffffff;
+  --color-action: #7fa8ff;
+  --color-on-action: #05070f;
+  --color-action-hover: #a9c3ff;
   color-scheme: dark;
   color: #e7eaf6;
 }
