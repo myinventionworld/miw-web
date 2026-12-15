@@ -10,6 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { LocaleLink } from "@/modules/i18n";
 import {
+  Glide,
   HEADER,
   LocaleMenu,
   LocaleSwitch,
@@ -21,7 +22,6 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   type MotionValue,
 } from "motion/react";
 import { cn } from "@/shared/lib/cn";
@@ -49,7 +49,6 @@ export function Navbar({
   onFly: (to: Section | null) => void;
 }) {
   const { t } = useTranslation("common");
-  const reduce = useReducedMotion();
   const [hovered, setHovered] = useState<NavId | null>(null);
   const [open, setOpen] = useState<DrawerId | null>(null);
   const [mobile, setMobile] = useState(false);
@@ -115,6 +114,7 @@ export function Navbar({
     const go = fly[id];
     const props = {
       className,
+      "data-glide": id,
       "aria-current": active === id ? ("page" as const) : undefined,
       onMouseEnter: () => (drawer ? point(id) : setHovered(id)),
       onFocus: () => (drawer ? point(id) : setHovered(id)),
@@ -182,45 +182,28 @@ export function Navbar({
             </button>
 
             <nav className={HEADER.nav} onMouseLeave={() => setHovered(null)}>
-              {NAV.filter((e) => e.flight).map(({ id, href, label }) =>
-                item(
-                  id,
-                  href,
-                  cn(
-                    HEADER.item,
-                    active === id || pointed === id
-                      ? "text-white"
-                      : "text-zinc hover:text-white",
+              <Glide current={pointed ?? active} className="flex items-stretch">
+                {NAV.filter((e) => e.flight).map(({ id, href, label }) =>
+                  item(
+                    id,
+                    href,
+                    cn(
+                      HEADER.item,
+                      active === id || pointed === id ? HEADER.current : HEADER.idle,
+                    ),
+                    t(`nav.${label}`),
+                    true,
                   ),
-                  <>
-                    {(pointed ?? active) === id && (
-                      <motion.span
-                        aria-hidden
-                        layoutId="nav-line"
-                        className="absolute inset-x-3 -bottom-px z-10 h-px bg-white"
-                        transition={
-                          reduce
-                            ? { duration: 0 }
-                            : {
-                                type: "spring",
-                                stiffness: 420,
-                                damping: 34,
-                                mass: 0.7,
-                              }
-                        }
-                      />
-                    )}
-                    {t(`nav.${label}`)}
-                  </>,
-                  true,
-                ),
-              )}
+                )}
+              </Glide>
             </nav>
 
             <div className={HEADER.end}>
-              {NAV.filter((e) => !e.flight).map(({ id, href, label }) =>
-                item(id, href, cn(HEADER.item, HEADER.idle), t(`nav.${label}`)),
-              )}
+              <Glide className="flex items-stretch gap-1">
+                {NAV.filter((e) => !e.flight).map(({ id, href, label }) =>
+                  item(id, href, cn(HEADER.item, HEADER.idle), t(`nav.${label}`)),
+                )}
+              </Glide>
               <span aria-hidden className={HEADER.divider} />
               <LocaleMenu className="hidden sm:flex" />
               <button

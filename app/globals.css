@@ -59,6 +59,7 @@
   --color-action: #7fa8ff;
   --color-on-action: #05070f;
   --color-action-hover: #a9c3ff;
+  --color-glide: #1b243a;
   --color-accent: var(--color-comet);
   /* Older class names — they used to be a green and a cyan side by side. */
   --color-signal: var(--color-comet);
@@ -418,6 +419,7 @@ h2 {
   --color-action: #1f57d6;
   --color-on-action: #ffffff;
   --color-action-hover: #3a6ee0;
+  --color-glide: #e9eefb;
   color-scheme: light;
   background: #ffffff;
   color: #2a2c31;
@@ -441,6 +443,7 @@ h2 {
   --color-action: #7fa8ff;
   --color-on-action: #05070f;
   --color-action-hover: #a9c3ff;
+  --color-glide: #1b243a;
   color-scheme: dark;
   color: #e7eaf6;
 }
