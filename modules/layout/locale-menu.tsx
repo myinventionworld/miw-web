@@ -20,28 +20,24 @@ export function LocaleMenu({ className }: { className?: string }) {
 
   useEffect(() => {
     if (!open) return;
-    const away = (e: PointerEvent) => {
+    const away = (e: Event) => {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     document.addEventListener("pointerdown", away);
+    document.addEventListener("focusin", away);
     document.addEventListener("keydown", key);
     return () => {
       document.removeEventListener("pointerdown", away);
+      document.removeEventListener("focusin", away);
       document.removeEventListener("keydown", key);
     };
   }, [open]);
 
   return (
-    <div
-      ref={root}
-      className={cn("relative flex", className)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
-      }}
-    >
+    <div ref={root} className={cn("relative flex", className)}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
