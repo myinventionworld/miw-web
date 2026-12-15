@@ -1,22 +1,26 @@
 import type { NavId } from "./nav";
 
+const UNDERLINE =
+  "after:pointer-events-none after:absolute after:z-10 after:inset-x-2 after:-bottom-px after:h-px after:bg-white after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] lg:after:inset-x-3";
+
 /**
  * The dark header on the 3D home and the light one everywhere else are built
  * from these classes, so landing on a light page only changes colours: the
- * strip, the row, the items and the pill stay where they were.
+ * row, the items and the button stay where they were.
  */
 export const HEADER = {
-  bar: "border-b border-line bg-void/85 backdrop-blur",
-  strip:
-    "flex h-8 items-center justify-between gap-3 border-b border-line px-4 text-small sm:px-6 lg:px-8",
-  row: "flex h-14 items-center gap-1 px-4 sm:gap-2 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-8",
-  logo: "-my-2 mr-auto py-2 lg:mr-0 lg:justify-self-start",
-  nav: "hidden items-center gap-1 lg:flex",
-  end: "flex items-center gap-1 sm:gap-2 lg:justify-self-end",
-  item: "-my-2 rounded-md px-2 py-2 text-body font-medium whitespace-nowrap lg:px-3",
-  idle: "text-zinc transition-colors hover:bg-space-800 hover:text-white",
-  current: "bg-space-800 text-white",
-  pill: "ml-1 flex items-center rounded-full bg-action px-3 py-2 text-small font-semibold whitespace-nowrap text-on-action transition-colors hover:bg-action-hover sm:ml-2 sm:px-3.5",
+  bar: "border-b border-white/[0.08] bg-void/80 backdrop-blur-md",
+  row: "flex h-14 items-stretch gap-1 px-4 sm:gap-2 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-8",
+  logo: "mr-auto flex items-center lg:mr-0 lg:justify-self-start",
+  nav: "hidden items-stretch lg:flex",
+  end: "flex items-stretch gap-1 sm:gap-2 lg:justify-self-end",
+  item: "relative flex items-center px-2 text-small font-medium whitespace-nowrap transition-colors lg:px-3",
+  idle: `text-zinc hover:text-white ${UNDERLINE} after:scale-x-0 hover:after:scale-x-100`,
+  current: `text-white ${UNDERLINE}`,
+  divider: "mx-1 hidden h-4 w-px self-center bg-white/12 sm:block",
+  control:
+    "flex size-8 shrink-0 items-center justify-center self-center rounded-md border border-white/12 text-zinc transition-colors hover:border-white/30 hover:text-white",
+  cta: "btn btn-sm ml-1 self-center sm:ml-2",
 } as const;
 
 export function navForSection(section: string | null): NavId | undefined {

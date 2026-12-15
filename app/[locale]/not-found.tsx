@@ -24,14 +24,14 @@ export default async function NotFound() {
         <p className="mt-6 max-w-xl text-copy-lg leading-relaxed text-zinc md:text-[1.1875rem]">
           {t("notFound.body")}
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
             href={localeHref(locale, "/")}
-            className="rounded-full bg-action px-6 py-3 text-lead font-medium text-on-action transition-colors hover:bg-action-hover"
+            className="btn"
           >
             {t("footer.back")}
           </Link>
-          <Link href={localeHref(locale, "/work")} className="text-lead font-medium text-comet hover:underline">
+          <Link href={localeHref(locale, "/work")} className="btn btn-ghost">
             {t("nav.work")}
           </Link>
           <Link href={localeHref(locale, "/about")} className="text-lead font-medium text-comet hover:underline">

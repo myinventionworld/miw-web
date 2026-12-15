@@ -162,7 +162,7 @@ export function TransmissionConsole({ progress }: { progress: MotionValue<number
           panel's `my-auto` keeps it centred in what the footer leaves, and as
           a scroll container it is the one that gives way when the two do not
           fit — the footer keeps its line. */}
-      <div className="flex h-full flex-col px-5 pt-[104px] md:px-10">
+      <div className="flex h-full flex-col px-5 pt-[72px] md:px-10">
         {/* This used to carry a comment claiming the form was laid out to fit a
             13" window, so it needed no scrollbar. Measured, that was false: at
             1366x640 — a 1366x768 laptop once the browser chrome is subtracted —
@@ -415,7 +415,7 @@ export function TransmissionConsole({ progress }: { progress: MotionValue<number
                     {status.kind === "failed" && (
                       <a
                         href={mailtoHref(status.subject, status.body)}
-                        className="mt-2 inline-flex rounded-full border border-white/20 px-4 py-2 text-small font-medium text-white transition-colors hover:border-white/50 hover:bg-white/[0.06]"
+                        className="btn btn-sm btn-ghost mt-2"
                       >
                         {t("form.openMail")}
                       </a>
@@ -425,7 +425,7 @@ export function TransmissionConsole({ progress }: { progress: MotionValue<number
                   <button
                     type="submit"
                     disabled={sending}
-                    className="flex w-full shrink-0 items-center justify-center rounded-full bg-white px-7 py-3 text-body font-semibold text-void transition-colors hover:bg-platinum disabled:opacity-70 sm:w-auto"
+                    className="btn w-full shrink-0 disabled:opacity-70 sm:w-auto"
                   >
                     {sending ? t("form.sending") : failed ? t("form.retry") : t("form.send")}
                   </button>

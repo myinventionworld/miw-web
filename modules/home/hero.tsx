@@ -44,7 +44,7 @@ function Pins({ onFly }: { onFly: (to: Section) => void }) {
           key={to}
           type="button"
           onClick={() => onFly(to)}
-          className="group pointer-events-auto absolute top-0 left-0 flex -translate-x-1/2 -translate-y-[calc(100%-6px)] flex-col items-center text-center"
+          className="group pointer-events-auto absolute top-0 left-0 flex -translate-x-1/2 -translate-y-[calc(100%-5px)] flex-col items-center text-center"
         >
           <span className="text-lift text-small font-semibold whitespace-nowrap text-white">
             {to === "transmission" ? t("nav.contact") : t(`stations:${to}.nav`)}
@@ -52,11 +52,13 @@ function Pins({ onFly }: { onFly: (to: Section) => void }) {
           <span className="text-lift mt-0.5 text-meta whitespace-nowrap text-zinc transition-colors group-hover:text-white">
             {t(`home.pins.${to}`)}
           </span>
-          <span aria-hidden className="mt-2 h-5 w-px bg-white/35" />
+          <span aria-hidden className="mt-2 h-5 w-px bg-white/30 transition-colors group-hover:bg-white/70" />
           <span
             aria-hidden
-            className="size-3 rounded-full border-2 border-comet/60 bg-comet shadow-[0_0_12px_var(--color-comet)] transition-transform group-hover:scale-125"
-          />
+            className="grid size-2.5 place-items-center rounded-full border border-white/70 transition-colors group-hover:border-white"
+          >
+            <span className="size-1 rounded-full bg-white" />
+          </span>
         </button>
       ))}
     </div>
@@ -81,29 +83,26 @@ export function Hero({
       enter={false}
       lift={40}
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-[calc(88px+min(7vh,64px))] text-center sm:px-6 md:px-8">
-        <p className="text-lift font-mono text-label tracking-[0.18em] text-comet uppercase">
-          {t("brand.tagline")}
-        </p>
-        <h1 className="text-lift mt-5 text-[clamp(2.4rem,5.2vw,4.9rem)] leading-[0.98] font-bold tracking-[-0.055em] text-white">
+      <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pt-[calc(56px+min(12vh,112px))] text-center sm:px-6 md:px-8">
+        <h1 className="text-lift text-[clamp(2.4rem,5.2vw,4.9rem)] leading-[0.98] font-bold tracking-[-0.055em] text-white">
           {t("home.titleTop")} <br className="sm:hidden" />
           {t("home.titleBottom")}
         </h1>
         <p className="text-lift mt-6 max-w-2xl text-copy-lg leading-relaxed text-zinc">
           {t("home.lede")}
         </p>
-        <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+        <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => onFly("transmission")}
-            className="rounded-full bg-action px-6 py-3 text-lead font-medium text-on-action transition-colors hover:bg-action-hover"
+            className="btn bg-void/70"
           >
             {t("home.ctaContact")}
           </button>
           <button
             type="button"
             onClick={onStart}
-            className="text-lead font-medium text-comet transition-colors hover:text-white"
+            className="btn btn-ghost bg-void/70"
           >
             {t("home.ctaFlight")}
           </button>

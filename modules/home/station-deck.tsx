@@ -44,13 +44,12 @@ const BANDS: Record<StationId, [number, number]> = {
 };
 
 const FRAME = "mx-auto h-full max-w-[1500px] px-6 pb-8 lg:px-12";
-const TOP = "pt-[calc(88px+min(9vh,88px))]";
-const EYEBROW = "text-lift text-small font-semibold text-comet";
+const TOP = "pt-[calc(56px+min(9vh,88px))]";
+const EYEBROW = "text-lift text-small font-semibold text-zinc";
 const HEADLINE =
   "text-lift text-[clamp(2.2rem,3.9vw,3.5rem)] leading-[1.02] font-bold tracking-[-0.045em] text-white";
 const LEDE = "text-lift text-copy-lg leading-relaxed text-zinc";
-const PILL =
-  "pointer-events-auto inline-flex rounded-full bg-action px-6 py-3 text-lead font-medium text-on-action transition-colors hover:bg-action-hover";
+const BUTTON = "btn pointer-events-auto bg-void/70";
 const LINK =
   "pointer-events-auto text-lead font-medium text-comet transition-colors hover:text-white";
 
@@ -105,7 +104,7 @@ function Startups({ onAction }: { onAction: () => void }) {
         <p className={EYEBROW}>{t("backend.nav")}</p>
         <h2 className={cn(HEADLINE, "mt-3")}>{copy.headline}</h2>
         <p className={cn(LEDE, "mt-5")}>{copy.lede}</p>
-        <button type="button" onClick={onAction} className={cn(PILL, "mt-8")}>
+        <button type="button" onClick={onAction} className={cn(BUTTON, "mt-8")}>
           {t("backend.cta")}
         </button>
         {project && (
@@ -235,7 +234,7 @@ function Commerce({ onAction }: { onAction: () => void }) {
               </li>
             ))}
           </ol>
-          <button type="button" onClick={onAction} className={cn(PILL, "mt-7")}>
+          <button type="button" onClick={onAction} className={cn(BUTTON, "mt-7")}>
             {t("commerce.cta")}
           </button>
           {client && (
@@ -319,7 +318,7 @@ function Products() {
     <div
       className={cn(
         FRAME,
-        "flex flex-col items-center pt-[calc(88px+min(5vh,48px))]",
+        "flex flex-col items-center pt-[calc(56px+min(5vh,48px))]",
       )}
     >
       <p className={EYEBROW}>{t("labs.nav")}</p>

@@ -10,11 +10,9 @@ import { TEAM, initials } from "@/modules/team";
 import {
   PROJECTS,
   ProjectThumb,
-  STATUS_TONE,
   projectForStation,
   type ProjectCase,
 } from "@/modules/work";
-import { cn } from "@/shared/lib/cn";
 import type { Section } from "@/shared/lib/landing";
 
 import type { ProgramPoint } from "./stations";
@@ -28,8 +26,7 @@ export const DRAWERS: readonly DrawerId[] = [
   "contact",
 ];
 
-const PILL =
-  "flex items-center rounded-full border border-white/25 px-4 py-2 text-small font-medium text-white transition-colors hover:border-white/80 hover:bg-white/10";
+const BUTTON = "btn btn-sm btn-ghost";
 
 function Shell({
   id,
@@ -86,41 +83,21 @@ function ProjectCard({
       onClick={onDismiss}
       className="group block"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-white/12 bg-black transition-colors group-hover:border-white/35">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-white/[0.08] bg-black transition-colors group-hover:border-white/30">
         <ProjectThumb project={project} t={(key: string) => t(key)} />
-        <span
-          className={cn(
-            "absolute top-2 left-2 rounded-full border bg-black/70 px-2 py-0.5 text-meta font-medium backdrop-blur",
-            STATUS_TONE[project.status],
-          )}
-        >
+      </div>
+      <p className="mt-3 flex items-baseline justify-between gap-3">
+        <span className="text-copy font-semibold tracking-[-0.01em] text-white">
+          {project.name}
+        </span>
+        <span className="text-meta text-zinc">
           {t(`status.${project.status}`)}
         </span>
-        <span className="absolute right-2 bottom-2 rounded-full border border-white/25 bg-black/75 px-2 py-0.5 text-meta font-medium text-white backdrop-blur">
-          {t("common:project.caseStudy")}
-        </span>
-      </div>
-      <p className="mt-3 flex items-center gap-2 text-copy font-semibold tracking-[-0.01em] text-white">
-        <span
-          aria-hidden
-          className="size-2 rounded-full"
-          style={{ background: project.color }}
-        />
-        {project.name}
       </p>
       <p className="mt-1.5 line-clamp-3 text-small leading-relaxed text-platinum/80">
         {t(`${project.id}.pitch`)}
       </p>
-      <div className="mt-2.5 flex flex-wrap gap-1.5">
-        {project.stack.map((name) => (
-          <span
-            key={name}
-            className="rounded-full border border-white/15 px-2 py-0.5 text-meta text-zinc"
-          >
-            {name}
-          </span>
-        ))}
-      </div>
+      <p className="mt-2.5 text-meta text-steel">{project.stack.join(" · ")}</p>
     </LocaleLink>
   );
 }
@@ -147,7 +124,7 @@ function Services({
           key={id}
           type="button"
           onClick={() => onFly(id)}
-          className={PILL}
+          className={BUTTON}
         >
           {t(`stations:${id}.nav`)}
         </button>
@@ -156,12 +133,12 @@ function Services({
       <div className="grid grid-cols-3 gap-x-7">
         {startup && <ProjectCard project={startup} onDismiss={onDismiss} />}
         <div className="col-span-2">
-          <p className="text-small font-semibold text-comet">
+          <p className="text-small font-semibold text-zinc">
             {t("stations:commerce.nav")}
           </p>
           <dl className="mt-3 grid grid-cols-2 gap-x-7">
             {program.map((p) => (
-              <div key={p.label} className="border-t border-white/12 py-3">
+              <div key={p.label} className="border-t border-white/[0.08] py-3">
                 <dt className="text-body font-semibold text-white">
                   {p.label}
                 </dt>
@@ -186,7 +163,7 @@ function Products({ onDismiss }: { onDismiss: () => void }) {
       id="products"
       line={t("nav.drawer.products")}
       actions={
-        <LocaleLink href="/work" onClick={onDismiss} className={PILL}>
+        <LocaleLink href="/work" onClick={onDismiss} className={BUTTON}>
           {t("footer.allWork")}
         </LocaleLink>
       }
@@ -208,7 +185,7 @@ function Team({ onDismiss }: { onDismiss: () => void }) {
       id="team"
       line={t("nav.drawer.team")}
       actions={
-        <LocaleLink href="/about" onClick={onDismiss} className={PILL}>
+        <LocaleLink href="/about" onClick={onDismiss} className={BUTTON}>
           {t("stations:team.link")}
         </LocaleLink>
       }
@@ -217,7 +194,7 @@ function Team({ onDismiss }: { onDismiss: () => void }) {
         {TEAM.map((person) => (
           <li
             key={person.id}
-            className="flex items-center gap-3.5 border-t border-white/12 pt-4"
+            className="flex items-center gap-3.5 border-t border-white/[0.08] pt-4"
           >
             {person.photo ? (
               <Image
@@ -257,7 +234,7 @@ function Contact() {
   return (
     <Shell id="contact" line={t("nav.drawer.contact")} actions={null}>
       <dl className="grid grid-cols-3 gap-x-7">
-        <div className="border-t border-white/12 pt-4">
+        <div className="border-t border-white/[0.08] pt-4">
           <dt className="text-meta text-zinc">{t("contact.email")}</dt>
           <dd className="mt-1.5">
             <a
@@ -268,17 +245,17 @@ function Contact() {
             </a>
           </dd>
         </div>
-        <div className="border-t border-white/12 pt-4">
+        <div className="border-t border-white/[0.08] pt-4">
           <dt className="text-meta text-zinc">{t("contact.status")}</dt>
           <dd className="mt-1.5 flex items-center gap-2 text-copy font-semibold text-white">
-            <span className="size-1.5 shrink-0 rounded-full bg-comet" />
+            <span className="size-1.5 shrink-0 rounded-full bg-white/70" />
             {t("availability.status")}
           </dd>
           <dd className="mt-1 text-small text-zinc">
             {t("availability.scope")}
           </dd>
         </div>
-        <div className="border-t border-white/12 pt-4">
+        <div className="border-t border-white/[0.08] pt-4">
           <dt className="text-meta text-zinc">{t("contact.reply")}</dt>
           <dd className="mt-1.5 text-copy font-semibold text-white">
             {t("contact.replyTime")}
