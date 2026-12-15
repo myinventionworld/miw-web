@@ -1,6 +1,7 @@
 export { BigFooter } from "./big-footer";
 export { CoverHero } from "./cover-hero";
 export { ErrorScreen } from "./error-screen";
+export { Glide } from "./glide";
 export { LocaleMenu } from "./locale-menu";
 export { LocaleSwitch } from "./locale-switch";
 export { SiteFooter } from "./site-footer";

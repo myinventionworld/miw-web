@@ -56,6 +56,10 @@
   --color-comet: #7fa8ff; /* links, focus, the selected tab */
   --color-comet-soft: #a9c3ff;
 
+  --color-action: #7fa8ff;
+  --color-on-action: #05070f;
+  --color-action-hover: #a9c3ff;
+  --color-glide: #1b243a;
   --color-accent: var(--color-comet);
   /* Older class names — they used to be a green and a cyan side by side. */
   --color-signal: var(--color-comet);
@@ -213,8 +217,8 @@ h2 {
 
 @layer components {
   .btn {
-    --btn-edge: color-mix(in srgb, var(--color-white) 55%, transparent);
-    --btn-tint: color-mix(in srgb, var(--color-white) 4%, transparent);
+    --btn-edge: transparent;
+    --btn-gap: -4px;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -223,21 +227,23 @@ h2 {
     height: 2.75rem;
     padding-inline: 1.25rem;
     border-radius: 0.375rem;
-    background-image: linear-gradient(var(--btn-tint), var(--btn-tint));
-    color: var(--color-white);
+    background-color: var(--color-action);
+    color: var(--color-on-action);
     font-size: var(--text-lead);
     font-weight: 500;
     letter-spacing: -0.005em;
     white-space: nowrap;
-    transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn::before {
     --btn-glint: transparent;
     content: "";
     position: absolute;
-    inset: 0;
+    inset: var(--btn-gap);
     padding: 1px;
-    border-radius: inherit;
+    border-radius: calc(0.375rem - var(--btn-gap));
     pointer-events: none;
     background:
       conic-gradient(
@@ -254,10 +260,11 @@ h2 {
     mask-composite: exclude;
   }
   .btn:hover {
-    --btn-tint: color-mix(in srgb, var(--color-white) 8%, transparent);
+    background-color: var(--color-action-hover);
   }
   .btn:hover::before {
-    --btn-glint: var(--color-white);
+    --btn-edge: color-mix(in srgb, var(--color-comet) 30%, transparent);
+    --btn-glint: var(--color-comet-soft);
     animation: btn-scan 2.2s linear infinite;
   }
   .btn-sm {
@@ -266,20 +273,29 @@ h2 {
     font-size: var(--text-small);
   }
   .btn-ghost {
-    --btn-edge: color-mix(in srgb, var(--color-white) 16%, transparent);
-    --btn-tint: transparent;
-    color: var(--color-zinc);
+    --btn-edge: color-mix(in srgb, var(--color-white) 40%, transparent);
+    --btn-gap: 0px;
+    --btn-tint: color-mix(in srgb, var(--color-white) 5%, transparent);
+    background-color: transparent;
+    background-image: linear-gradient(var(--btn-tint), var(--btn-tint));
+    color: var(--color-white);
   }
   .btn-ghost:hover {
-    --btn-tint: transparent;
-    color: var(--color-white);
+    --btn-tint: color-mix(in srgb, var(--color-white) 9%, transparent);
+    background-color: transparent;
+  }
+  .btn-ghost:hover::before {
+    --btn-edge: color-mix(in srgb, var(--color-white) 40%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .btn:hover::before {
+      --btn-edge: var(--color-comet);
       --btn-glint: transparent;
-      --btn-edge: var(--color-white);
       animation: none;
+    }
+    .btn-ghost:hover::before {
+      --btn-edge: var(--color-white);
     }
   }
 }
@@ -400,6 +416,10 @@ h2 {
   --color-accent: #1f57d6;
   --color-signal: #1f57d6;
   --color-beam: #1f57d6;
+  --color-action: #1f57d6;
+  --color-on-action: #ffffff;
+  --color-action-hover: #3a6ee0;
+  --color-glide: #e9eefb;
   color-scheme: light;
   background: #ffffff;
   color: #2a2c31;
@@ -420,6 +440,10 @@ h2 {
   --color-accent: #7fa8ff;
   --color-signal: #7fa8ff;
   --color-beam: #7fa8ff;
+  --color-action: #7fa8ff;
+  --color-on-action: #05070f;
+  --color-action-hover: #a9c3ff;
+  --color-glide: #1b243a;
   color-scheme: dark;
   color: #e7eaf6;
 }
