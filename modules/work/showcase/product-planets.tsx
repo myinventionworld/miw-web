@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type MotionValue, useTransform } from "motion/react";
+import { AnimatePresence, motion, type MotionValue, useTransform } from "motion/react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/shared/lib/cn";
@@ -12,15 +12,22 @@ import s from "./product-planets.module.css";
 
 const PRODUCTS = PROJECTS.filter((p) => !p.client);
 
+const SWAP = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.6, ease: "easeOut" } },
+  exit: { opacity: 0, transition: { duration: 0.25, ease: "easeIn" } },
+} as const;
+
 function Planet({ project, i, pos, selected }: { project: ProjectCase; i: number; pos: MotionValue<number>; selected: boolean }) {
   const transform = useTransform(pos, (p) => {
     const off = dialOffset(i, p, PRODUCTS.length);
     return `rotate(calc(var(--spin) * ${off.toFixed(4)})) scale(${1 - 0.12 * Math.min(1, Math.abs(off))})`;
   });
-  const visibility = useTransform(pos, (p) => (Math.abs(dialOffset(i, p, PRODUCTS.length)) > 1.3 ? "hidden" : "visible"));
+  const opacity = useTransform(pos, (p) => Math.min(1, Math.max(0, (1.45 - Math.abs(dialOffset(i, p, PRODUCTS.length))) / 0.25)));
+  const visibility = useTransform(opacity, (o) => (o === 0 ? "hidden" : "visible"));
 
   return (
-    <motion.div data-scene={project.slug} aria-hidden={!selected} className={s.item} style={{ transform, visibility }}>
+    <motion.div data-scene={project.slug} aria-hidden={!selected} className={s.item} style={{ transform, opacity, visibility }}>
       <div className={s.disc} style={{ background: project.color }} />
       <div className="theme-light absolute inset-x-[4%] inset-y-[9%] bg-transparent! md:inset-x-0">
         <ProductScene project={project} playing={selected} />
@@ -61,7 +68,7 @@ export function ProductPlanets({ title }: { title: string }) {
               aria-pressed={i === dial.index}
               onClick={() => dial.select(i)}
               className={cn(
-                "py-1 text-[clamp(1.9rem,6vw,5rem)] leading-none font-bold tracking-[-0.05em] transition-colors duration-500",
+                "py-1 text-[clamp(1.9rem,6vw,5rem)] leading-none font-bold tracking-[-0.05em] transition-colors duration-700",
                 i === dial.index ? "text-white" : "text-steel hover:text-zinc",
               )}
             >
@@ -72,10 +79,18 @@ export function ProductPlanets({ title }: { title: string }) {
       </div>
 
       <div aria-live="polite" className="mx-auto mt-6 min-h-44 max-w-2xl px-4 text-center md:min-h-28">
-        <p className="text-meta font-medium text-zinc">{t(`environment.${product.environment}`)}</p>
-        <p className="mt-3 text-copy leading-relaxed text-zinc">{t(`${product.id}.pitch`)}</p>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={product.slug} {...SWAP}>
+            <p className="text-meta font-medium text-zinc">{t(`environment.${product.environment}`)}</p>
+            <p className="mt-3 text-copy leading-relaxed text-zinc">{t(`${product.id}.pitch`)}</p>
+          </motion.div>
+        </AnimatePresence>
       </div>
-      <ProductLines key={product.slug} project={product} className="mx-auto mt-6 max-w-xl px-4" />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={product.slug} {...SWAP}>
+          <ProductLines project={product} className="mx-auto mt-6 max-w-xl px-4" />
+        </motion.div>
+      </AnimatePresence>
     </section>
   );
 }

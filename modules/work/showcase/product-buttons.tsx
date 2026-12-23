@@ -35,25 +35,31 @@ export function ProductTicket({
         {project.liveUrl ? (
           <>
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={s.main}>
-              {t("common:project.openNamed", { name: project.name })}
-              <small>{t(`${project.id}.openHint`)}</small>
+              <span className={s.face}>
+                {t("common:project.openNamed", { name: project.name })}
+                <small>{t(`${project.id}.openHint`)}</small>
+              </span>
             </a>
             {!solo && (
               <LocaleLink href={caseHref} className={s.stub}>
-                <span>
-                  {t("common:project.caseStudy")}
-                  <span className="sr-only">: {project.name}</span>
+                <span className={s.face}>
+                  <span>
+                    {t("common:project.caseStudy")}
+                    <span className="sr-only">: {project.name}</span>
+                  </span>
                 </span>
               </LocaleLink>
             )}
           </>
         ) : (
           <LocaleLink href={caseHref} className={s.main}>
-            <span>
-              {t("common:project.caseStudy")}
-              <span className="sr-only">: {project.name}</span>
+            <span className={s.face}>
+              <span>
+                {t("common:project.caseStudy")}
+                <span className="sr-only">: {project.name}</span>
+              </span>
+              <small>{t(`${project.id}.caseHint`)}</small>
             </span>
-            <small>{t(`${project.id}.caseHint`)}</small>
           </LocaleLink>
         )}
       </div>

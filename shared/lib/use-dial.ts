@@ -1,9 +1,12 @@
 "use client";
 
-import { animate, type MotionValue, useMotionValue, useReducedMotion } from "motion/react";
-import { type KeyboardEvent, type MouseEvent, type PointerEvent, useCallback, useRef, useState } from "react";
+import { type MotionValue, useMotionValue, useReducedMotion } from "motion/react";
+import { type DragEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, useCallback, useEffect, useRef, useState } from "react";
 
-const SETTLE = { duration: 0.5, ease: [0.2, 0.75, 0.2, 1] } as const;
+const AIM_RATE = 8;
+const SPRING_RATE = 7;
+/** A late frame turns the dial by no more than this, so a busy page never makes it leap. */
+const MAX_STEP_S = 1 / 40;
 const DRAG_PX = 6;
 
 /** Signed distance from `pos` to item `i` on a ring of `count` items, the short way round. */
@@ -21,6 +24,7 @@ export interface Dial {
     onPointerMove: (e: PointerEvent) => void;
     onPointerUp: (e: PointerEvent) => void;
     onPointerCancel: (e: PointerEvent) => void;
+    onDragStart: (e: DragEvent) => void;
     onClickCapture: (e: MouseEvent) => void;
     onKeyDown: (e: KeyboardEvent) => void;
   };
@@ -34,13 +38,50 @@ export function useDial(count: number, stepPx: () => number): Dial {
   const drag = useRef<{ x: number; from: number; id: number; moved: boolean; lastX: number; lastT: number; v: number } | null>(null);
   const suppressClick = useRef(false);
 
+  const motion = useRef({ frame: 0, aim: 0, target: 0, v: 0 });
+
+  const stop = useCallback(() => {
+    cancelAnimationFrame(motion.current.frame);
+    motion.current.frame = 0;
+    motion.current.v = 0;
+  }, []);
+  useEffect(() => stop, [stop]);
+
+  const turnTo = useCallback(
+    (target: number, velocity = 0) => {
+      const m = motion.current;
+      m.target = target;
+      if (m.frame) return;
+      m.aim = pos.get();
+      m.v = velocity;
+      let last = performance.now();
+      const tick = (now: number) => {
+        const dt = Math.min(MAX_STEP_S, Math.max(0, (now - last) / 1000));
+        last = now;
+        m.aim += (m.target - m.aim) * (1 - Math.exp(-AIM_RATE * dt));
+        m.v += (SPRING_RATE * SPRING_RATE * (m.aim - pos.get()) - 2 * SPRING_RATE * m.v) * dt;
+        const next = pos.get() + m.v * dt;
+        if (Math.abs(m.target - next) < 0.0002 && Math.abs(m.v) < 0.002) {
+          m.frame = 0;
+          m.v = 0;
+          pos.set(m.target);
+          return;
+        }
+        pos.set(next);
+        m.frame = requestAnimationFrame(tick);
+      };
+      m.frame = requestAnimationFrame(tick);
+    },
+    [pos],
+  );
+
   const settle = useCallback(
-    (target: number) => {
+    (target: number, velocity?: number) => {
       setIndex(((target % count) + count) % count);
       if (reduce) pos.set(target);
-      else animate(pos, target, SETTLE);
+      else turnTo(target, velocity);
     },
-    [count, pos, reduce],
+    [count, pos, reduce, turnTo],
   );
 
   const select = useCallback(
@@ -56,39 +97,41 @@ export function useDial(count: number, stepPx: () => number): Dial {
       onPointerDown(e) {
         suppressClick.current = false;
         if (e.button !== 0) return;
-        pos.stop();
-        drag.current = { x: e.clientX, from: pos.get(), id: e.pointerId, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+        drag.current = { x: e.clientX, from: 0, id: e.pointerId, moved: false, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
       },
       onPointerMove(e) {
         const d = drag.current;
         if (!d || d.id !== e.pointerId) return;
-        const dx = e.clientX - d.x;
         if (!d.moved) {
-          if (Math.abs(dx) < DRAG_PX) return;
+          if (Math.abs(e.clientX - d.x) < DRAG_PX) return;
           d.moved = true;
+          stop();
+          d.x = e.clientX;
+          d.from = pos.get();
           e.currentTarget.setPointerCapture(e.pointerId);
         }
         const dt = e.timeStamp - d.lastT;
         if (dt > 0) d.v = (e.clientX - d.lastX) / dt;
         d.lastX = e.clientX;
         d.lastT = e.timeStamp;
-        pos.set(d.from - dx / stepPx());
+        pos.set(d.from - (e.clientX - d.x) / stepPx());
       },
       onPointerUp(e) {
         const d = drag.current;
         drag.current = null;
-        if (!d) return;
-        if (!d.moved) {
-          settle(Math.round(pos.get()));
-          return;
-        }
+        if (!d?.moved) return;
         suppressClick.current = true;
-        const flick = e.timeStamp - d.lastT < 80 ? (-d.v * 140) / stepPx() : 0;
-        settle(Math.round(pos.get() + Math.max(-0.6, Math.min(0.6, flick))));
+        const speed = e.timeStamp - d.lastT < 80 ? -d.v / stepPx() : 0;
+        const flick = Math.max(-0.6, Math.min(0.6, speed * 140));
+        settle(Math.round(pos.get() + flick), Math.max(-3, Math.min(3, speed * 1000)));
       },
       onPointerCancel() {
+        const moved = drag.current?.moved;
         drag.current = null;
-        settle(Math.round(pos.get()));
+        if (moved) settle(Math.round(pos.get()));
+      },
+      onDragStart(e) {
+        e.preventDefault();
       },
       onClickCapture(e) {
         if (!suppressClick.current) return;

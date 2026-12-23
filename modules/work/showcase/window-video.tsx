@@ -23,7 +23,7 @@ export interface LoopVideo {
  * preference, and dropping the element on the client was a hydration error
  * that made React render the page again from scratch.
  */
-export function WindowVideo({ video }: { video: LoopVideo }) {
+export function WindowVideo({ video, playing = true }: { video: LoopVideo; playing?: boolean }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
@@ -33,6 +33,14 @@ export function WindowVideo({ video }: { video: LoopVideo }) {
   useEffect(() => {
     const v = ref.current;
     if (!v || reduce) return;
+    if (!playing) {
+      v.pause();
+      started.current = false;
+      const id = window.setTimeout(() => {
+        if (v.readyState > 0) v.currentTime = 0;
+      }, 1000);
+      return () => window.clearTimeout(id);
+    }
     if (!inView) {
       v.pause();
       return;
@@ -43,10 +51,10 @@ export function WindowVideo({ video }: { video: LoopVideo }) {
       v.play().catch(() => {});
     }, wait);
     return () => window.clearTimeout(id);
-  }, [inView, reduce]);
+  }, [inView, playing, reduce]);
 
   useEffect(() => {
-    if (shown) return;
+    if (shown || !playing) return;
     const v = ref.current;
     if (!v || !v.ended) return;
     const id = window.setTimeout(() => {
@@ -54,7 +62,7 @@ export function WindowVideo({ video }: { video: LoopVideo }) {
       if (inView) v.play().catch(() => {});
     }, 2600);
     return () => window.clearTimeout(id);
-  }, [shown, inView]);
+  }, [shown, inView, playing]);
 
   return (
     <video
@@ -67,7 +75,7 @@ export function WindowVideo({ video }: { video: LoopVideo }) {
       onPlaying={() => setShown(true)}
       onEnded={() => setShown(false)}
       className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ease-out"
-      style={{ opacity: shown ? 1 : 0 }}
+      style={{ opacity: shown && playing ? 1 : 0 }}
     >
       {/* H.264 first: every current browser plays it, and for these screen
           recordings it is the smaller file. */}

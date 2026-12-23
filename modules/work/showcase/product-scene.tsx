@@ -26,7 +26,7 @@ export function ProductScene({ project, playing }: { project: ProjectCase; playi
           shot={{ src: omnibusFlowStart, alt: alt("omnibusFlowStart") }}
           host={project.host}
           className="absolute top-0 left-0 w-[92%] md:w-[86%]"
-          overlay={playing && <WindowVideo video={{ mp4: "/screens/omnibus-flow.mp4", webm: "/screens/omnibus-flow.webm" }} />}
+          overlay={<WindowVideo playing={playing} video={{ mp4: "/screens/omnibus-flow.mp4", webm: "/screens/omnibus-flow.webm" }} />}
         />
         <PhoneFrame
           shot={{ src: omnibusSeats, alt: alt("omnibusSeats") }}
@@ -69,7 +69,7 @@ export function ProductScene({ project, playing }: { project: ProjectCase; playi
         shot={{ src: wovieFilmHero, alt: alt("wovieFilmHero") }}
         host={project.host}
         className="absolute bottom-0 left-0 w-[88%] md:w-[76%]"
-        overlay={playing && <WindowVideo video={{ mp4: "/screens/wovie-hero.mp4", webm: "/screens/wovie-hero.webm" }} />}
+        overlay={<WindowVideo playing={playing} video={{ mp4: "/screens/wovie-hero.mp4", webm: "/screens/wovie-hero.webm" }} />}
       />
     </div>
   );
