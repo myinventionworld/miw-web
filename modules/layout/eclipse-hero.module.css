@@ -1,0 +1,16 @@
+.stage {
+  container-type: inline-size;
+  top: var(--pin, 3.5rem);
+  min-height: calc(100lvh - 3.5rem);
+  --body: 53.3333cqw;
+}
+@media (min-width: 48rem) {
+  .stage {
+    --body: 24.5333cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    min-height: 0;
+  }
+}

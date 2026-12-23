@@ -1,0 +1,47 @@
+.sky {
+  --radius: max(75vw, 26rem);
+  --size: clamp(10.5rem, 17vw, 15.5rem);
+}
+.dial {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.dial:active {
+  cursor: grabbing;
+}
+.planet {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: var(--color-space-800);
+}
+.origin {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--radius));
+  width: 0;
+  height: 0;
+}
+.face {
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) * -1);
+  width: var(--size);
+  height: var(--size);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.name {
+  animation: horizon-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes horizon-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
