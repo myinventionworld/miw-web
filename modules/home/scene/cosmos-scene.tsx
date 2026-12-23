@@ -148,14 +148,16 @@ function Warmup({
 const Scene = memo(function Scene({
   dense,
   detail,
-  earthDetail,
+  small,
+  fine,
   composer,
   onWarm,
   onReady,
 }: {
   dense: boolean;
   detail: number;
-  earthDetail: number;
+  small: boolean;
+  fine: boolean;
   composer: RefObject<EffectComposer | null>;
   onWarm: () => void;
   onReady: () => void;
@@ -170,7 +172,7 @@ const Scene = memo(function Scene({
 
       <Suspense fallback={null}>
         <ChromeEnvironment />
-        <Earth detail={earthDetail} cloudDetail={detail} />
+        <Earth small={small} fine={fine} />
         <RingedPlanet />
         <IcePlanet detail={detail} />
         <Pulsar />
@@ -275,7 +277,8 @@ export function CosmosScene({ gpu, onTooSlow }: { gpu: string; onTooSlow: () => 
 
   // Fixed at mount: rebaking the planets later would cost more than it saves.
   const detail = plan.tier === "low" ? 512 : 1024;
-  const earthDetail = plan.tier === "high" ? 2048 : detail;
+  const small = plan.tier === "low";
+  const fine = plan.tier === "high";
 
   const [mountedAt] = useState(() => performance.now());
   useEffect(() => {
@@ -308,7 +311,7 @@ export function CosmosScene({ gpu, onTooSlow }: { gpu: string; onTooSlow: () => 
     >
       <FramePacer governor={governor} gate={gate} />
       <FlightDriver />
-      <Scene dense={dense} detail={detail} earthDetail={earthDetail} composer={composer} onWarm={onWarm} onReady={onReady} />
+      <Scene dense={dense} detail={detail} small={small} fine={fine} composer={composer} onWarm={onWarm} onReady={onReady} />
       <Effects dpr={dpr} lite={tier === "low"} composer={composer} />
       {stats && (
         <Suspense fallback={null}>

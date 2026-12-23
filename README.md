@@ -246,6 +246,12 @@ face-on stays razor thin. The planet's shadow across the ring plane is an analyt
 intersection, and forward/back scattering is anisotropic, so the far side of the ring lights up
 when it is between you and the star.
 
+**Earth is photographed, the other planets are computed.** `scene/earth.tsx` shades NASA Blue Marble
+maps (day, night lights, clouds, relief, water; taken from the MIT-licensed `three-globe` package and
+kept in `scene/earth-maps/`). The first frame waits for them for four seconds at most; after that the
+scene opens with a dark globe and the surface fades in when it arrives. Dragging turns the globe on
+the hero and at the first station.
+
 **Performance.** Stars are a single instanced draw call with all motion in the vertex shader.
 Rendering quality is picked per device and then held steady; see [Rendering quality](#rendering-quality).
 
@@ -261,7 +267,7 @@ ratio is therefore the dial that matters, and `modules/home/scene/quality.ts` se
 |---|---|---|---|
 | `high` | up to 2, also on 1x screens (supersampling is the scene's anti-aliasing) | 3840×2160 pixels | discrete GPUs, Apple silicon |
 | `balanced` | up to 1.5, never above the screen's own | 2560×1600 | unknown GPUs, entry-level discrete |
-| `low` | up to 1 | 1920×1080 | integrated Intel and AMD graphics; planet textures baked at half size |
+| `low` | up to 1 | 1920×1080 | integrated Intel and AMD graphics; planet textures baked at half size, Earth's maps at half size |
 
 The starting tier comes from the GPU name the browser reports, capped at `balanced` on 4 CPU
 cores or fewer and at `low` on 4 GB of memory or less. From then on `QualityGovernor` watches how
