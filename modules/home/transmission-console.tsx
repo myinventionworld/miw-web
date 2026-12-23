@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion, useMotionValueEvent, type MotionValue } from "motion/react";
 
@@ -14,6 +14,8 @@ import {
   SignalStrip,
   Honeypot,
   useEnquiry,
+  clearBrief,
+  readBrief,
   BUDGETS,
   CONSOLE_TABS,
   ENGAGEMENTS,
@@ -115,8 +117,25 @@ export function TransmissionConsole({ progress }: { progress: MotionValue<number
   const [scope, setScope] = useState("");
   const { status, setStatus, submit, touch, website, setWebsite, humanCheck } = useEnquiry({
     theme: "dark",
-    onSent: firePulse,
+    onSent: () => {
+      firePulse();
+      clearBrief();
+    },
   });
+
+  useEffect(() => {
+    const brief = readBrief();
+    if (!brief) return;
+    const { need } = brief;
+    const tab = need && CONSOLE_TABS.find((c) => TAB_ENGAGEMENTS[c.id].includes(need));
+    if (tab) {
+      setTab(tab.id);
+      setEngagement(need);
+      setStage(TAB_STAGES[tab.id][0]);
+    }
+    if (brief.scope) setScope(brief.scope);
+  }, []);
+
   const sending = status.kind === "sending";
   const failed = status.kind === "failed";
 

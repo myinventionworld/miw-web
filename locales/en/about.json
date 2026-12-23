@@ -57,5 +57,12 @@
     "title": "Let's build something useful",
     "body": "Tell us what you need in a few lines. A person from the team replies.",
     "action": "Start a project"
+  },
+  "proof": {
+    "plainLabel": "In plain words",
+    "jargonLabel": "In our words",
+    "jargon": "PostgreSQL advisory lock on the trip and seat.",
+    "plain": "Two people grab one seat. Only one of them gets it.",
+    "dialHint": "Drag the faces, or pick one."
   }
 }

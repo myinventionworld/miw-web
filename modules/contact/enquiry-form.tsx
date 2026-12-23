@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { mailtoHref } from "./contact";
 import { cn } from "@/shared/lib/cn";
 import { SignalStrip } from "./signal-strip";
 import { Honeypot, useEnquiry } from "./use-enquiry";
-import { BUDGETS } from "./options";
+import { clearBrief, readBrief } from "./brief-store";
+import { BUDGETS, type EngagementId } from "./options";
 
 const FIELD =
   "w-full rounded-lg border border-line bg-void px-4 py-3 text-body text-white placeholder:text-steel transition-colors focus:border-comet focus:outline-none";
@@ -25,9 +26,19 @@ export function EnquiryForm() {
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState<string>(BUDGETS[0]);
   const [scope, setScope] = useState("");
+  const [engagement, setEngagement] = useState<EngagementId>();
   const { status, setStatus, submit, touch, website, setWebsite, humanCheck } = useEnquiry({
     theme: "light",
+    onSent: clearBrief,
   });
+
+  useEffect(() => {
+    const brief = readBrief();
+    if (!brief) return;
+    if (brief.need) setEngagement(brief.need);
+    if (brief.scope) setScope(brief.scope);
+  }, []);
+
   const sending = status.kind === "sending";
   const failed = status.kind === "failed";
   const [inside, setInside] = useState(false);
@@ -74,7 +85,7 @@ export function EnquiryForm() {
       onChangeCapture={touch}
       onSubmit={(e) => {
         e.preventDefault();
-        submit({ name, org, email, scope, budget });
+        submit({ name, org, email, scope, budget, engagement });
       }}
       className="relative mt-8 space-y-3 text-left"
     >
@@ -126,7 +137,7 @@ export function EnquiryForm() {
         value={scope}
         onChange={(e) => setScope(e.target.value)}
         rows={4}
-        placeholder={t("form.scope")}
+        placeholder={engagement ? t(`engagements.${engagement}.prompt`) : t("form.scope")}
         aria-label={t("form.scope")}
         required
         className={cn(FIELD, "resize-none leading-relaxed")}

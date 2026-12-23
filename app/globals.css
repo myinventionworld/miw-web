@@ -773,3 +773,50 @@ html:active-view-transition-type(landing, takeoff)::view-transition-new(.site-he
     animation-delay: 0s !important;
   }
 }
+
+/* ── full-bleed blue band and the header over dark bands ──────────────── */
+
+.tone-blue,
+html[data-tone="blue"] .theme-light > header {
+  --color-white: #ffffff;
+  --color-platinum: #ffffff;
+  --color-zinc: #e4ebfc;
+  --color-steel: #c9d7f8;
+  --color-void: #1f57d6;
+  --color-carbon: #1b4dc0;
+  --color-space-800: #1b4dc0;
+  --color-line: #6d92e8;
+  --color-comet: #ffffff;
+  --color-comet-soft: #e4ebfc;
+  --color-accent: #ffffff;
+  --color-action: #ffffff;
+  --color-on-action: #111214;
+  --color-action-hover: #e4ebfc;
+  --color-glide: #1b4dc0;
+  color: #ffffff;
+}
+
+html[data-tone="dark"] .theme-light > header {
+  --color-white: #ffffff;
+  --color-platinum: #e7eaf6;
+  --color-zinc: #a7b0cc;
+  --color-steel: #707a9b;
+  --color-void: #05070f;
+  --color-carbon: #0b1124;
+  --color-space-800: #131b38;
+  --color-line: #27315c;
+  --color-comet: #7fa8ff;
+  --color-comet-soft: #a9c3ff;
+  --color-action: #7fa8ff;
+  --color-on-action: #05070f;
+  --color-action-hover: #a9c3ff;
+  --color-glide: #1b243a;
+}
+
+html[data-tone] .theme-light > header {
+  background-color: var(--color-void);
+}
+
+.theme-light > header {
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}

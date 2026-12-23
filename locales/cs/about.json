@@ -57,5 +57,12 @@
     "title": "Postavme něco užitečného",
     "body": "Popište zadání pár řádky. Odpoví člověk z týmu.",
     "action": "Probrat projekt"
+  },
+  "proof": {
+    "plainLabel": "Jednoduše",
+    "jargonLabel": "Jak to říkáme my",
+    "jargon": "Advisory zámek PostgreSQL na spoj a místo.",
+    "plain": "Dva lidé sáhnou po jednom místě. Dostane ho jen jeden.",
+    "dialHint": "Otočte tvářemi, nebo jednu vyberte."
   }
 }

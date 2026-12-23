@@ -1,0 +1,31 @@
+.dial {
+  --spin: 20deg;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+@media (min-width: 48rem) {
+  .dial {
+    --spin: 34deg;
+  }
+}
+.dial:active {
+  cursor: grabbing;
+}
+.item {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  width: min(92vw, 62rem);
+  transform-origin: 50% 400%;
+  will-change: transform;
+}
+.disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}

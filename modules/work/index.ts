@@ -26,3 +26,5 @@ export {
 } from "./showcase/screens";
 export { STATUS_TONE } from "./status";
 export { LandingMark } from "@/shared/ui/landing-mark";
+export { ProductPlanets } from "./showcase/product-planets";
+export { Proofs } from "./showcase/proofs";
