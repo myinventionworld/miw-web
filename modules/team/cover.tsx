@@ -21,10 +21,10 @@ import { useIdle } from "@/shared/lib/use-idle";
  * products and the people of the studio travelling on them, and the blue moon
  * rising from the bottom edge.
  *
- * The composition is drawn on a 480-wide box. At 3:2 it is exactly the cover;
- * when the box is taller (a long headline beside it) the box grows downwards
- * and the moon stays on the bottom edge, so the picture never letterboxes or
- * crops the body.
+ * The composition is drawn on a 480-wide box. At 3:2 it is exactly the cover.
+ * The body and the orbits hang from the top-right corner and the moon stands
+ * on the bottom edge, by CSS alone, so the first paint is already in place
+ * whatever the box's height.
  *
  * Each orbit is a ring with four places, products and people mixed, turning
  * at its own slow pace (CSS only, see `orbit.tsx`); a quarter of each ring is
@@ -44,7 +44,7 @@ import { useIdle } from "@/shared/lib/use-idle";
  */
 
 const W = 480;
-const BASE_H = 320;
+const H = 320;
 /** The ink body's centre: the top-right corner. */
 const CX = W;
 const BODY_R = 256;
@@ -63,7 +63,6 @@ const ORBITS = [
 
 const PLACES = 4;
 const PERSON = 40;
-const DRIFT_PX = 48;
 const TOUCH = "(hover: none) and (pointer: coarse)";
 
 const onTouchChange = (cb: () => void) => {
@@ -79,13 +78,8 @@ export interface CoverPerson {
   photo?: string;
 }
 
-/** The visible arc of an orbit, top edge to where it leaves the box. */
-function arc(orbit: number, h: number) {
-  const x0 = CX - orbit;
-  if (orbit <= h) return `M${x0} 0 A${orbit} ${orbit} 0 0 0 ${CX} ${orbit}`;
-  const x1 = CX - Math.sqrt(orbit * orbit - h * h);
-  return `M${x0} 0 A${orbit} ${orbit} 0 0 0 ${x1.toFixed(1)} ${h}`;
-}
+/** The quarter of an orbit between the top edge and the right one. */
+const arc = (r: number) => `M${CX - r} 0 A${r} ${r} 0 0 0 ${CX} ${r}`;
 
 export function Cover({
   className,
@@ -101,27 +95,9 @@ export function Cover({
   const touch = useSyncExternalStore(onTouchChange, () => window.matchMedia(TOUCH).matches, () => false);
   const still = reduce || touch;
   const idle = useIdle(ref);
-  /** Height of the drawing in composition units; 320 is the 3:2 cover. */
-  const [h, setH] = useState(BASE_H);
-  /** Composition units per CSS pixel. */
-  const [unit, setUnit] = useState(1);
   const label = useRef<HTMLDivElement>(null);
   const [pointed, setPointed] = useState<HTMLElement | null>(null);
   const [named, setNamed] = useState<CoverPerson | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      if (width > 0) {
-        setH(Math.max(BASE_H, Math.round((W * height) / width)));
-        setUnit(W / width);
-      }
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   // The label lives above every layer, so the moon never covers it. Its side
   // is chosen once, when the pointer arrives, and it wraps only when neither
@@ -212,21 +188,12 @@ export function Cover({
       data-cover
       className={cn("@container relative h-full w-full overflow-hidden", idle && orbitClasses.paused, className)}
     >
-      {/* Taller than the box by the drift, so rising on scroll never shows
-          where the orbits end. */}
-      <motion.div
-        className="absolute inset-x-0 top-0"
-        style={{ bottom: -DRIFT_PX, ...(still ? undefined : { y: systemY }) }}
-      >
-        <svg
-          viewBox={`0 0 ${W} ${h + DRIFT_PX * unit}`}
-          preserveAspectRatio="xMaxYMin slice"
-          className="absolute inset-0 block h-full w-full"
-        >
+      <motion.div className="absolute inset-0" style={still ? undefined : { y: systemY }}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-x-0 top-0 block h-auto w-full overflow-visible">
           {ORBITS.map((o, i) => (
             <path
               key={o.r}
-              d={arc(o.r, h + DRIFT_PX * unit)}
+              d={arc(o.r)}
               pathLength={1}
               className="cover-orbit"
               style={{ animationDelay: `${0.15 + i * 0.22}s` }}
@@ -253,12 +220,8 @@ export function Cover({
       {/* Above the bodies: Omnibus's orbit, and whoever rides it, passes
           behind the moon. */}
       <motion.div className="pointer-events-none absolute inset-0" style={still ? undefined : { y: moonY }}>
-        <svg
-          viewBox={`0 0 ${W} ${h}`}
-          preserveAspectRatio="xMaxYMin slice"
-          className="block h-full w-full"
-        >
-          <circle className="cover-moon" cx={MOON.cx} cy={h + MOON.sink} r={MOON.r} fill="var(--color-comet)" />
+        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-x-0 bottom-0 block h-auto w-full overflow-visible">
+          <circle className="cover-moon" cx={MOON.cx} cy={H + MOON.sink} r={MOON.r} fill="var(--color-comet)" />
         </svg>
       </motion.div>
 
