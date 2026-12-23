@@ -166,8 +166,8 @@ export const PROJECTS: ProjectCase[] = [
     status: "live",
     environment: "production",
     variant: "reader",
-    host: "boovie-kappa.vercel.app",
-    liveUrl: "https://boovie-kappa.vercel.app/",
+    host: "boowie.app",
+    liveUrl: "https://boowie.app/",
     stack: [
       "Next.js",
       "TypeScript",
