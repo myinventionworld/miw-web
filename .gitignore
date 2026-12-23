@@ -50,3 +50,8 @@ next-env.d.ts
 # CI smoke test output (scripts/ci/smoke.mjs)
 /smoke-screenshots
 /next-start.log
+
+# cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*

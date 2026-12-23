@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "./contact";
  * `.env.example`.
  *
  * `RESEND_API_URL` and `TELEGRAM_API_URL` exist so a test can point both at a
- * local mock; leave them unset in Vercel.
+ * local mock; leave them unset in production.
  */
 
 export interface Message {
@@ -47,7 +47,7 @@ async function post(url: string, init: { headers?: Record<string, string>; body:
   });
   if (!res.ok) {
     // The status and the provider's own error name are enough to debug from
-    // the Vercel logs; the visitor's message stays out of them.
+    // the server logs; the visitor's message stays out of them.
     const detail = await res.text().catch(() => "");
     throw new Error(`${new URL(url).hostname} ${res.status} ${detail.slice(0, 200)}`);
   }

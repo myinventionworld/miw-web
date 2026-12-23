@@ -324,7 +324,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e).split("\n")[0]));
 page.on("console", (m) => {
   const text = m.text().split("\n")[0];
-  if (m.type() === "error" && !/_vercel|404 \(Not Found\)/.test(text)) errors.push(text);
+  if (m.type() === "error" && !/404 \(Not Found\)/.test(text)) errors.push(text);
 });
 
 const target = URL_ + (env.BENCH_QUERY ? (URL_.includes("?") ? "&" : "?") + env.BENCH_QUERY : "");
