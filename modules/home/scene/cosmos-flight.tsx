@@ -6,19 +6,20 @@ import * as THREE from "three";
 
 import {
   BODY,
+  DOCKED_FOV,
   FRAME,
   HERO_FRAME,
   damp,
   flight,
   lerp,
   sampleCamera,
+  sampleHeading,
   smoothstep,
   type BodyScreen,
   type Vec3,
 } from "../flight";
 import { STATIONS } from "../stations";
 
-const DOCKED_FOV = 38;
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 const LOOK = new THREE.Vector3();
 const TO_BODY = new THREE.Vector3();
@@ -46,8 +47,6 @@ function project(
   };
 }
 
-const LOOK_AHEAD = 0.022;
-
 /**
  * World distance the camera aims ahead. Fixed, because the pointer parallax
  * below is a world-space offset on the look target: let the target distance
@@ -62,7 +61,6 @@ const LOOK_DISTANCE = 16;
 export function CosmosFlight() {
   const scratchA = useRef<Vec3>([0, 0, 0]);
   const scratchB = useRef<Vec3>([0, 0, 0]);
-  const scratchC = useRef<Vec3>([0, 0, 0]);
 
   const position = useRef(new THREE.Vector3());
   const target = useRef(new THREE.Vector3());
@@ -82,22 +80,7 @@ export function CosmosFlight() {
     position.current.set(...scratchA.current);
     camera.position.copy(position.current);
 
-    // Aim a little further along the track. Sampling `p + LOOK_AHEAD` as the
-    // target directly is what the runway's end punishes: the clamp slides the
-    // aim point into the camera over the last 3% of scroll, so the look vector
-    // decays to zero exactly where the console parks. Taking the heading from a
-    // span that is always LOOK_AHEAD wide, then pushing the target out a fixed
-    // distance, keeps it finite everywhere.
-    const ahead = Math.min(1, p + LOOK_AHEAD);
-    sampleCamera(ahead, scratchB.current);
-    sampleCamera(ahead - LOOK_AHEAD, scratchC.current);
-    heading.current
-      .set(
-        scratchB.current[0] - scratchC.current[0],
-        scratchB.current[1] - scratchC.current[1],
-        scratchB.current[2] - scratchC.current[2],
-      )
-      .normalize();
+    heading.current.set(...sampleHeading(p, scratchB.current));
     target.current
       .copy(position.current)
       .addScaledVector(heading.current, LOOK_DISTANCE);

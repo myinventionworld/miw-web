@@ -81,12 +81,12 @@
 /* Product dots on the cover. The fallbacks are the theme values, in case a
    build ever stops emitting the variables. */
 .omnibus {
-  background: var(--color-omnibus, #00d68f);
+  background: var(--color-omnibus, #f0afcb);
 }
 .boowie {
-  background: var(--color-boowie, #d2693f);
+  background: var(--color-boowie, #ea8a55);
 }
 .wovie {
-  background: var(--color-wovie, #e8454a);
+  background: var(--color-wovie, #f4bc4b);
 }
 

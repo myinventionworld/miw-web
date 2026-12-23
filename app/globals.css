@@ -65,10 +65,10 @@
   --color-signal: var(--color-comet);
   --color-beam: var(--color-comet);
 
-  /* Product colours. Each product keeps the accent it already ships with. */
-  --color-omnibus: #00d68f;
-  --color-boowie: #d2693f;
-  --color-wovie: #e8454a;
+  /* Product colours, the same as `color` in modules/work/projects.ts. */
+  --color-omnibus: #f0afcb;
+  --color-boowie: #ea8a55;
+  --color-wovie: #f4bc4b;
 }
 
 :root {

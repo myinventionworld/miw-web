@@ -13,21 +13,24 @@ import {
 } from "./enquiry";
 import { useTurnstile } from "./turnstile";
 
+/** `need` is what the sentence form asks for on top of the server's rules. */
+export type FormField = EnquiryField | "need";
+
 export type EnquiryStatus =
   | { kind: "idle" }
-  | { kind: "error"; message: string }
+  | { kind: "error"; message: string; field?: FormField }
   | { kind: "sending" }
   /** The server has it and a person on the team will see it. */
   | { kind: "delivered"; email: string }
   /** It did not reach the team. Send retries; the mail app is the way out. */
   | { kind: "failed"; message: string; subject: string; body: string };
 
-const MESSAGE: Record<EnquiryField, string> = {
+const MESSAGE: Record<FormField, string> = {
   name: "form.errName",
-  org: "form.errOrg",
   email: "form.errEmail",
   scope: "form.errScope",
   choice: "form.errScope",
+  need: "form.errNeed",
 };
 
 const FAILURE: Record<Extract<EnquiryResult["status"], "failed" | "limited" | "unverified">, string> = {
@@ -39,13 +42,21 @@ const FAILURE: Record<Extract<EnquiryResult["status"], "failed" | "limited" | "u
 type Fields = Omit<EnquiryInput, "locale" | "website" | "elapsed" | "token">;
 
 /**
- * The contact form's state, shared by the 3D console and the phone page. The
- * message goes through the server action; if it does not get through, the
+ * How an enquiry is sent, shared by every contact form. The message goes through the server action; if it does not get through, the
  * form says why and offers the visitor's mail app with the message ready.
  * `humanCheck` is the ref for the Turnstile box, which stays empty unless
  * Cloudflare asks for a click.
  */
-export function useEnquiry({ theme, onSent }: { theme: "light" | "dark"; onSent?: () => void }) {
+export function useEnquiry({
+  theme,
+  order,
+  onSent,
+}: {
+  theme: "light" | "dark";
+  /** The fields as the visitor reads them: the message points at the first wrong one. */
+  order: readonly FormField[];
+  onSent?: () => void;
+}) {
   const { t, i18n } = useTranslation(["console", "common"]);
   const [status, setStatus] = useState<EnquiryStatus>({ kind: "idle" });
   const [website, setWebsite] = useState("");
@@ -62,8 +73,11 @@ export function useEnquiry({ theme, onSent }: { theme: "light" | "dark"; onSent?
     if (status.kind === "sending") return;
     const input: EnquiryInput = { ...fields, locale: i18n.language };
     const checked = checkEnquiry(input);
-    if (!checked.ok) {
-      setStatus({ kind: "error", message: t(MESSAGE[checked.field]) });
+    const wrong: FormField[] = checked.ok ? [] : [...checked.fields];
+    if (order.includes("need") && !fields.engagement) wrong.push("need");
+    if (!checked.ok || wrong.length > 0) {
+      const field = order.find((f) => wrong.includes(f)) ?? wrong[0];
+      setStatus({ kind: "error", message: t(MESSAGE[field]), field });
       return;
     }
     const { subject, body } = composeEnquiry(checked.value, (key) => t(key));
@@ -87,7 +101,7 @@ export function useEnquiry({ theme, onSent }: { theme: "light" | "dark"; onSent?
         onSent?.();
         setStatus({ kind: "delivered", email: checked.value.email });
       } else if (res.status === "invalid") {
-        setStatus({ kind: "error", message: t(MESSAGE[res.field]) });
+        setStatus({ kind: "error", message: t(MESSAGE[res.field]), field: res.field });
       } else if (res.status === "too-fast") {
         setStatus({ kind: "error", message: t("form.errFast") });
       } else {

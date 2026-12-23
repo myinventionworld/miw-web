@@ -4,8 +4,17 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-import { BODY, WAYPOINTS, damp, flight, smoothstep, type Vec3 } from "../flight";
-import { STATIONS } from "../stations";
+import {
+  BODY,
+  WAYPOINTS,
+  consoleEarthAt,
+  damp,
+  flight,
+  sampleCamera,
+  smoothstep,
+  type Vec3,
+} from "../flight";
+import { CONSOLE_ANCHOR, STATIONS } from "../stations";
 import { bindUniforms } from "./bind-uniforms";
 import { useCull } from "./cull";
 import { airFragment, airVertex, cloudFragment, globeVertex, surfaceFragment } from "./earth-shaders";
@@ -14,7 +23,6 @@ import { usePlanetDrag } from "./use-planet-drag";
 
 const EARTH_ORIGIN = BODY.backend.pos;
 const EARTH_RADIUS = BODY.backend.radius;
-const CENTER = new THREE.Vector3(...EARTH_ORIGIN);
 const DOCK = STATIONS[0].anchor;
 
 function onGlobe(lat: number, lon: number) {
@@ -24,20 +32,30 @@ function onGlobe(lat: number, lon: number) {
 }
 
 /** The turn that puts a point of the globe under the camera, north up, then rolls it. */
-function facing(camera: Vec3, lat: number, lon: number, roll: number) {
+function facing(camera: Vec3, center: Vec3, lat: number, lon: number, roll: number) {
   const basis = (toward: THREE.Vector3) => {
     const x = new THREE.Vector3(0, 1, 0).cross(toward).normalize();
     return new THREE.Matrix4().makeBasis(x, toward.clone().cross(x), toward);
   };
-  const view = new THREE.Vector3(...camera).sub(CENTER).normalize();
+  const view = new THREE.Vector3(...camera).sub(new THREE.Vector3(...center)).normalize();
   const turn = basis(view).multiply(basis(onGlobe(lat, lon)).transpose());
   return new THREE.Quaternion()
     .setFromAxisAngle(view, roll)
     .multiply(new THREE.Quaternion().setFromRotationMatrix(turn));
 }
 
-const AT_HERO = facing(WAYPOINTS[0].pos, 2, 14, 0);
-const AT_DOCK = facing(WAYPOINTS[1].pos, 26, 52, 0.12);
+const AT_HERO = facing(WAYPOINTS[0].pos, EARTH_ORIGIN, 2, 14, 0);
+const AT_DOCK = facing(WAYPOINTS[1].pos, EARTH_ORIGIN, 26, 52, 0.12);
+const AT_CONSOLE = facing(
+  sampleCamera(CONSOLE_ANCHOR, [0, 0, 0]),
+  consoleEarthAt(CONSOLE_ANCHOR, [0, 0, 0]),
+  12,
+  14,
+  0,
+);
+const PRAGUE = onGlobe(50.08, 14.43).multiplyScalar(EARTH_RADIUS);
+/** Between these two Earth is out of sight, so it can change places. */
+const AWAY = 0.6;
 const SUN_ON_GLOBE = onGlobe(57, 140);
 
 const CLOUD_DECKS = [
@@ -55,13 +73,15 @@ export function Earth({ small, fine }: { small: boolean; fine: boolean }) {
   const opacity = useRef(1);
   const reveal = useRef(0);
   const clock = useRef(0);
+  const place = useRef<Vec3>([...EARTH_ORIGIN]);
+  const prague = useRef(new THREE.Vector3());
   const cull = useCull();
   const { maps, loaded } = useEarthMaps(small);
   const drag = usePlanetDrag(DOCK * 1.5);
 
   const uniforms = useMemo(() => {
     const shared = {
-      uCenter: { value: CENTER },
+      uCenter: { value: new THREE.Vector3(...EARTH_ORIGIN) },
       uRadius: { value: EARTH_RADIUS },
       uSunDir: { value: SUN_ON_GLOBE.clone() },
       uOpacity: { value: 1 },
@@ -86,11 +106,17 @@ export function Earth({ small, fine }: { small: boolean; fine: boolean }) {
     };
   }, [maps]);
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, size }, delta) => {
     const p = flight.eased;
     const { shared } = uniforms;
 
-    const target = 1 - smoothstep(0.16, 0.26, p);
+    const atConsole = p > AWAY;
+    if (atConsole) consoleEarthAt(p, place.current);
+    else place.current = [...EARTH_ORIGIN];
+    shared.uCenter.value.set(...place.current);
+    root.current?.position.copy(shared.uCenter.value);
+
+    const target = atConsole ? smoothstep(0.85, 0.89, p) : 1 - smoothstep(0.16, 0.26, p);
     opacity.current = damp(opacity.current, target, 6, delta);
     cull(root.current, opacity.current);
     shared.uOpacity.value = opacity.current;
@@ -103,6 +129,21 @@ export function Earth({ small, fine }: { small: boolean; fine: boolean }) {
 
     const { turn, tilt } = drag(Math.min(delta, 0.1));
     if (!planet.current) return;
+    if (atConsole) {
+      planet.current.quaternion.copy(AT_CONSOLE);
+      shared.uSunDir.value.copy(SUN_ON_GLOBE).applyQuaternion(AT_CONSOLE);
+      const at = prague.current
+        .copy(PRAGUE)
+        .applyQuaternion(AT_CONSOLE)
+        .add(shared.uCenter.value)
+        .project(camera);
+      flight.prague = {
+        x: ((at.x + 1) / 2) * size.width,
+        y: ((1 - at.y) / 2) * size.height,
+      };
+      return;
+    }
+    flight.prague = null;
     const turned = planet.current.quaternion.slerpQuaternions(
       AT_HERO,
       AT_DOCK,

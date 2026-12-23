@@ -9,7 +9,8 @@ export { Device } from "./showcase/device";
 export { ReadListen, SeatRace } from "./showcase/explainers";
 export { AmbientMixer } from "./showcase/ambient-mixer";
 export { PairRace, SizeFinder } from "./showcase/plokhina";
-export { ProjectActions, ShowcaseFrame } from "./showcase/frame";
+export { ShowcaseFrame } from "./showcase/frame";
+export { ProductLines, ProductTicket } from "./showcase/product-buttons";
 export { Reveal } from "./showcase/reveal";
 export {
   BuiltShot,

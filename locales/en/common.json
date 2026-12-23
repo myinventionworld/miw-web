@@ -47,9 +47,6 @@
   },
   "project": {
     "caseStudy": "Case study",
-    "readCaseStudy": "Case study",
-    "readCaseStudyLong": "Read the case study",
-    "liveApp": "Open",
     "budget": "target",
     "measured": "measured",
     "openNamed": "Open {{name}}"

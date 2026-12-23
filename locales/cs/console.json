@@ -1,17 +1,4 @@
 {
-  "tablist": "Pro koho",
-  "tabs": {
-    "business": {
-      "label": "Malá firma",
-      "heading": "Co vaše firma potřebuje?",
-      "note": "Web, e-shop, rezervace nebo evidenci zboží a objednávek."
-    },
-    "startup": {
-      "label": "Startup nebo tech tým",
-      "heading": "Co stavíte?",
-      "note": "MVP, AI funkci, nebo nezávislý pohled na to, co už máte."
-    }
-  },
   "engagements": {
     "website": {
       "label": "Web",
@@ -45,12 +32,6 @@
     "15k-plus": "15+ tis. €",
     "unsure": "Nevím"
   },
-  "stages": {
-    "small-business": "Malá firma",
-    "idea": "Nápad",
-    "startup": "Startup",
-    "company": "Firma"
-  },
   "timelines": {
     "now": "Hned",
     "month": "Do měsíce",
@@ -59,21 +40,15 @@
   },
   "form": {
     "engagement": "Co potřebujete",
-    "engagementHint": "",
-    "stage": "Jste",
     "budget": "Rozpočet",
     "timeline": "Kdy",
-    "identity": "Vaše údaje",
-    "identityHint": "",
     "name": "Jméno",
-    "company": "Firma nebo projekt",
     "email": "E-mail",
     "scope": "O zadání",
-    "scopeHint": "",
     "errName": "Doplňte prosím jméno.",
-    "errOrg": "Doplňte prosím firmu nebo projekt.",
     "errEmail": "Doplňte prosím e-mail, na který odpovíme.",
     "errScope": "Popište prosím zadání jednou dvěma větami.",
+    "errNeed": "Vyberte prosím, co potřebujete.",
     "idle": "Zpráva půjde rovnou týmu. Každou čte člověk.",
     "send": "Odeslat",
     "sending": "Odesíláme…",
@@ -98,5 +73,57 @@
   "team": {
     "line": "Sedm lidí v Praze.",
     "link": "Poznejte tým"
+  },
+  "postcard": {
+    "title": "Napište nám do Prahy",
+    "task": "Co stavíte, nebo co vám dnes zabírá moc času?",
+    "to": "Komu",
+    "team": "MIW Labs, Praha",
+    "from": "Od",
+    "name": "Vaše jméno",
+    "reply": "E-mail",
+    "email": "Kam odpovědět",
+    "send": "Poslat do Prahy",
+    "sentTitle": "Už je v Praze"
+  },
+  "sentence": {
+    "text": "Dobrý den, jmenuji se {name}. Potřebujeme {need}. Rozpočet je {budget} a začít chceme {timeline}. Odpovězte na {email}.",
+    "name": "vaše jméno",
+    "email": "váš e-mail",
+    "need": "co?",
+    "budget": "kolik?",
+    "timeline": "kdy?",
+    "task": "Popište zadání jednou dvěma větami",
+    "needs": {
+      "website": "web",
+      "eshop": "e-shop",
+      "automation": "systém pro sklad, objednávky nebo rezervace",
+      "mvp": "MVP",
+      "ai": "AI funkci",
+      "review": "revizi kódu"
+    },
+    "budgets": {
+      "upto-2k": "do 2 tis. €",
+      "2-5k": "2–5 tis. €",
+      "5-15k": "5–15 tis. €",
+      "15k-plus": "15 tis. € a víc",
+      "unsure": "zatím otevřený"
+    },
+    "timelines": {
+      "now": "hned",
+      "month": "do měsíce",
+      "quarter": "za 3 měsíce",
+      "scoping": "později, zatím se rozhlížíme"
+    }
+  },
+  "questions": {
+    "need": "Co potřebujete?",
+    "needHint": "Vyberte možnost nebo stiskněte její číslo.",
+    "budget": "Jaký je rozpočet?",
+    "budgetHint": "Stačí přibližný rozsah.",
+    "timeline": "Kdy chcete začít?",
+    "contact": "Kam máme odpovědět?",
+    "back": "Zpět",
+    "change": "Změnit: {{answer}}"
   }
 }

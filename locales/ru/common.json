@@ -47,9 +47,6 @@
   },
   "project": {
     "caseStudy": "Кейс",
-    "readCaseStudy": "Кейс",
-    "readCaseStudyLong": "Читать кейс",
-    "liveApp": "Открыть",
     "budget": "цель",
     "measured": "проверено",
     "openNamed": "Открыть {{name}}"

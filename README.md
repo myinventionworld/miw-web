@@ -250,7 +250,8 @@ when it is between you and the star.
 maps (day, night lights, clouds, relief, water; taken from the MIT-licensed `three-globe` package and
 kept in `scene/earth-maps/`). The first frame waits for them for four seconds at most; after that the
 scene opens with a dark globe and the surface fades in when it arrives. Dragging turns the globe on
-the hero and at the first station.
+the hero and at the first station. It rises again under the contact form, turned to Europe, and a sent
+postcard flies to Prague on it (`consoleEarthAt` in `flight.ts`).
 
 **Performance.** Stars are a single instanced draw call with all motion in the vertex shader.
 Rendering quality is picked per device and then held steady; see [Rendering quality](#rendering-quality).
@@ -304,13 +305,14 @@ For testing on a particular machine:
   the lowest quality (see [Rendering quality](#rendering-quality)), `modules/home/fallback.tsx` serves a complete
   document — the hero, the stations with their projects, the team and the contact form —
   instead of the camera flight.
-- The console requires at least one engagement type and a valid return address before it will
-  fire, and reports failures inline.
+- Every contact form requires a name, a valid return address and a sentence about the task, picks no
+  answer for the visitor, and reports failures inline, on the field that is wrong.
 - Decorative layers are marked `aria-hidden`, and controls carry explicit `aria-label` /
   `aria-pressed` / `aria-expanded`.
 
-Both contact forms, the console and the one on the flat page, post to one Server Action,
-`sendEnquiry` in `modules/contact/actions.ts`. It checks the form again, then emails the team
+There are three contact forms in `modules/contact/forms/`: a postcard at the end of the flight, one
+question at a time on the flat page, and a sentence with blanks on `/work` and the case studies. They
+all post to one Server Action, `sendEnquiry` in `modules/contact/actions.ts`. It checks the form again, then emails the team
 through Resend with the visitor as Reply-To (and posts to Telegram, if a bot is set up). Once the
 team has it, the visitor gets a short confirmation in their language from the studio's domain;
 it carries none of their own words, because anyone can type any address into the form. If

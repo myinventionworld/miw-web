@@ -23,6 +23,8 @@ import {
   projectForStation,
   StationPhone,
   StationWindow,
+  ProductLines,
+  ProductTicket,
   type ProjectCase,
 } from "@/modules/work";
 import { cn } from "@/shared/lib/cn";
@@ -53,29 +55,6 @@ const BUTTON = "btn pointer-events-auto";
 const LINK =
   "pointer-events-auto text-lead font-medium text-comet transition-colors hover:text-white";
 
-type Translate = (key: string, options?: Record<string, unknown>) => string;
-
-function Live({ project, t }: { project: ProjectCase; t: Translate }) {
-  return (
-    <a
-      href={project.liveUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={LINK}
-    >
-      {t("common:project.openNamed", { name: project.name })}
-    </a>
-  );
-}
-
-function CaseStudy({ project, t }: { project: ProjectCase; t: Translate }) {
-  return (
-    <LocaleLink href={`/work/${project.slug}`} className={LINK}>
-      {t("common:project.caseStudy")}
-    </LocaleLink>
-  );
-}
-
 function Dot({ color }: { color: string }) {
   return (
     <span
@@ -86,7 +65,7 @@ function Dot({ color }: { color: string }) {
   );
 }
 
-function Startups({ onAction }: { onAction: () => void }) {
+function Startups() {
   const { t } = useTranslation(["stations", "common", "projects"]);
   const project = projectForStation("backend");
   const copy = t("backend.business", { returnObjects: true }) as StationCopy;
@@ -104,14 +83,8 @@ function Startups({ onAction }: { onAction: () => void }) {
         <p className={EYEBROW}>{t("backend.nav")}</p>
         <h2 className={cn(HEADLINE, "mt-3")}>{copy.headline}</h2>
         <p className={cn(LEDE, "mt-5")}>{copy.lede}</p>
-        <button type="button" onClick={onAction} className={cn(BUTTON, "mt-8")}>
-          {t("backend.cta")}
-        </button>
         {project && (
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-            {project.liveUrl && <Live project={project} t={t} />}
-            <CaseStudy project={project} t={t} />
-          </div>
+          <ProductTicket project={project} className="mt-8 deck-short:mt-6" />
         )}
       </div>
 
@@ -215,15 +188,15 @@ function Commerce({ onAction }: { onAction: () => void }) {
       >
         <div className="ml-auto max-w-sm lg:col-start-2 lg:ml-0 lg:max-w-none">
           <p className={EYEBROW}>{t("commerce.nav")}</p>
-          <h2 className="text-lift mt-3 text-[clamp(2rem,3.35vw,3.1rem)] leading-[1.04] font-bold tracking-[-0.045em] text-white">
+          <h2 className="text-lift mt-3 text-[clamp(2rem,3.35vw,3.1rem)] deck-short:mt-2 deck-short:text-[1.85rem] leading-[1.04] font-bold tracking-[-0.045em] text-white">
             {copy.headline}
           </h2>
-          <p className={cn(LEDE, "mt-5 text-copy")}>{copy.lede}</p>
-          <ol className="mt-7 border-t border-white/12">
+          <p className={cn(LEDE, "mt-5 text-copy deck-short:mt-2 deck-short:text-body")}>{copy.lede}</p>
+          <ol className="mt-7 border-t border-white/12 deck-short:mt-3">
             {steps.map((step, i) => (
               <li
                 key={step}
-                className="flex gap-5 border-b border-white/12 py-3"
+                className="flex gap-5 border-b border-white/12 py-3 deck-short:py-1.5"
               >
                 <span className="text-small font-semibold text-comet tabular-nums">
                   {i + 1}
@@ -234,11 +207,11 @@ function Commerce({ onAction }: { onAction: () => void }) {
               </li>
             ))}
           </ol>
-          <button type="button" onClick={onAction} className={cn(BUTTON, "mt-7")}>
+          <button type="button" onClick={onAction} className={cn(BUTTON, "mt-7 deck-short:mt-4")}>
             {t("commerce.cta")}
           </button>
           {client && (
-            <div className="mt-7 border-t border-white/12 pt-4">
+            <div className="mt-7 border-t border-white/12 pt-4 deck-short:mt-4 deck-short:pt-3">
               <p className="text-lift flex items-center gap-2.5 text-body">
                 <Dot color={client.color} />
                 <span className="font-semibold text-white">{client.name}</span>
@@ -246,15 +219,10 @@ function Commerce({ onAction }: { onAction: () => void }) {
                   {t(`projects:environment.${client.environment}`)}
                 </span>
               </p>
-              <p className="text-lift mt-1 text-small leading-snug text-zinc">
+              <p className="text-lift mt-1 text-small leading-snug text-zinc deck-short:hidden">
                 {t("commerce.example")}
               </p>
-              <LocaleLink
-                href={`/work/${client.slug}`}
-                className={cn(LINK, "mt-2 inline-block text-body")}
-              >
-                {t("common:project.caseStudy")}
-              </LocaleLink>
+              <ProductLines project={client} className="mt-3 [--line-h:3.5rem]" />
             </div>
           )}
         </div>
@@ -280,19 +248,7 @@ function ProductNote({ project }: { project: ProjectCase }) {
       <p className="text-lift mt-2 text-copy leading-snug text-white">
         {t(`labs.products.${project.slug}`)}
       </p>
-      <div className="mt-3 flex gap-6">
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={LINK}
-          >
-            {t("common:project.liveApp")}
-          </a>
-        )}
-        <CaseStudy project={project} t={t} />
-      </div>
+      <ProductTicket project={project} className="mt-4 [--ticket-h:5rem]" />
     </div>
   );
 }
@@ -327,7 +283,7 @@ function Products() {
       </h2>
 
       {boowie && wovie && (
-        <div className="relative mt-[min(7vh,64px)] w-full max-w-2xl lg:w-[min(100%,940px,calc((100vh-440px)*2.6))] lg:max-w-none">
+        <div className="relative mt-[min(7vh,64px)] w-full max-w-2xl lg:w-[min(100%,940px,calc((100vh-500px)*2.6))] lg:max-w-none">
           <div className="hidden items-center gap-[4%] lg:flex">
             <div className="flex w-[36%] shrink-0 gap-[5%]">
               <StationPhone
@@ -345,7 +301,7 @@ function Products() {
             </div>
             <StationWindow project={wovie} t={t} className="min-w-0 flex-1" />
           </div>
-          <div className="grid grid-cols-2 gap-8 lg:mt-[min(6vh,56px)] lg:grid-cols-[36%_1fr] lg:gap-[4%]">
+          <div className="grid grid-cols-2 gap-8 lg:relative lg:left-1/2 lg:mt-[min(5vh,48px)] lg:w-[max(100%,44rem)] lg:-translate-x-1/2 lg:grid-cols-[minmax(19rem,36%)_1fr] lg:gap-[4%]">
             <ProductNote project={boowie} />
             <ProductNote project={wovie} />
           </div>
@@ -478,7 +434,7 @@ function View({
   id: StationId;
   onAction: () => void;
 }): ReactNode {
-  if (id === "backend") return <Startups onAction={onAction} />;
+  if (id === "backend") return <Startups />;
   if (id === "commerce") return <Commerce onAction={onAction} />;
   if (id === "labs") return <Products />;
   return <Team />;

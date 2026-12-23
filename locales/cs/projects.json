@@ -55,7 +55,6 @@
   },
   "case": {
     "back": "Všechny práce",
-    "launch": "Otevřít aplikaci",
     "diagramAlt": "Schéma architektury",
     "sections": {
       "problem": "Problém",
@@ -77,9 +76,7 @@
       "after": "Se systémem"
     },
     "cta": {
-      "title": "Potřebujete něco podobného?",
-      "body": "Popište zadání pár řádky. Odpoví člověk z týmu.",
-      "action": "Probrat projekt"
+      "title": "Potřebujete něco podobného?"
     },
     "stage": {
       "done": "Hotovo",
@@ -91,6 +88,8 @@
   "omnibus_nss": {
     "category": "Rezervace míst · týmový projekt na ČVUT FEL",
     "headline": "Dva cestující, jedno místo, žádná dvojí rezervace",
+    "openHint": "Vybrat místo",
+    "caseHint": "Jak funguje zámek místa",
     "pitch": "Rezervační systém autobusů, kde si místo vyberete na plánku autobusu. Když dva lidé sáhnou po stejném místě ve stejnou chvíli, dostane ho jen jeden.",
     "credit": "Týmový semestrální projekt na ČVUT FEL, autoři Mykhailo Plokhin a Ivan Shestachenko. Je to demo, ne skutečný dopravce.",
     "metrics": {
@@ -159,6 +158,8 @@
   "boowie": {
     "category": "Čtečka a přehrávač audioknih · osobní projekt",
     "headline": "Knihy a audioknihy v jedné aplikaci, i offline",
+    "openHint": "Začít číst",
+    "caseHint": "Jak funguje offline",
     "pitch": "Čte EPUB, FB2 a PDF a přehrává audioknihy MP3 a M4B. Knihy zůstávají v telefonu a otevřou se bez internetu; vestavěný obchod nabízí 82 knih zdarma. Stránky se otáčejí jako papírové, při čtení hrají zvuky a rok v knihách přichází jako příběhy ke sdílení.",
     "credit": "Osobní projekt Mykhaila Plokhina. Instaluje se z prohlížeče na Androidu i iPhonu.",
     "metrics": {
@@ -328,6 +329,8 @@
   "wovie_next": {
     "category": "Katalog filmů · osobní projekt",
     "headline": "Najít film a mít seznam po ruce",
+    "openHint": "Najít film",
+    "caseHint": "Jak je to postavené",
     "pitch": "Katalog filmů s žánry, hodnocením z TMDB, oblíbenými a seznamy ke zhlédnutí. Postavený tak, aby zůstal rychlý nad velkým cizím katalogem.",
     "credit": "Osobní projekt Mykhaila Plokhina. Ve vývoji.",
     "metrics": {
@@ -385,6 +388,7 @@
   "jo_plokhina": {
     "category": "E-shop a evidence zásob · klientský projekt",
     "headline": "Od papírového sešitu k jednomu systému",
+    "caseHint": "Od sešitu k jednomu systému",
     "pitch": "Rodinná firma s obuví v Žytomyru přesouvá zásoby, objednávky a doručení z papírového sešitu do jednoho systému. Jeho první viditelnou částí je e-shop se zásobami v každém stánku a doporučením velikosti podle délky chodidla.",
     "credit": "Staví MIW Labs pro tuto firmu. Etapa 0 ze 4 je hotová: systém je postavený a otestovaný na ukázkových datech. Platby a Nová pošta jsou zatím náhradní, dokud nezačne skutečný prodej.",
     "metrics": {

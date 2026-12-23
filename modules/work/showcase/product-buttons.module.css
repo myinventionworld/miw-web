@@ -1,0 +1,268 @@
+.ticketBox,
+.lineBox {
+  container-type: inline-size;
+  width: 100%;
+  text-align: left;
+  pointer-events: auto;
+}
+.ticketBox {
+  max-width: 27.5rem;
+}
+
+.ticket {
+  --h: var(--ticket-h, clamp(5rem, 25cqw, 7rem));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  height: var(--h);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.38));
+}
+:global(.theme-light) .ticket {
+  filter: drop-shadow(0 10px 16px rgba(17, 18, 20, 0.16));
+}
+.ticket[data-solo] {
+  max-width: 19rem;
+}
+.main,
+.stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--c);
+  color: var(--k);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  transform-origin: 0 100%;
+  transition: transform 0.45s var(--ease);
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.75rem 0 clamp(1rem, 5.4cqw, 1.5rem);
+  font-size: clamp(1.0625rem, 5.4cqw, 1.5rem);
+}
+.main small {
+  margin-top: 0.375rem;
+  font-size: clamp(0.8125rem, 3.4cqw, 0.9375rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.stub {
+  position: relative;
+  width: clamp(6.25rem, 31cqw, 8.5rem);
+  padding: 0 0.5rem 0 clamp(0.75rem, 4.4cqw, 1.25rem);
+  font-size: clamp(0.9375rem, 4cqw, 1.125rem);
+}
+.main:active,
+.stub:active {
+  transform: scale(0.97);
+}
+
+.ticket[data-shape="omnibus"] .main {
+  --cut: 100%;
+  border-radius: 12px 0 0 12px;
+}
+.ticket[data-shape="omnibus"] .stub {
+  --cut: 0;
+  border-radius: 0 12px 12px 0;
+}
+.ticket[data-shape="omnibus"] :is(.main, .stub) {
+  --notch: radial-gradient(circle 11px at var(--cut) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at var(--cut) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
+}
+.ticket[data-shape="omnibus"][data-solo] .main {
+  border-radius: 12px;
+}
+.ticket:is([data-shape="omnibus"], [data-shape="wovie"]) .stub::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: -1px;
+  border-left: 2px dashed var(--k);
+  opacity: 0.55;
+}
+
+.ticket[data-shape="boowie"] .main {
+  padding-left: calc(clamp(1rem, 5.4cqw, 1.5rem) + 12px);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: inset 12px 0 0 rgba(33, 14, 4, 0.2);
+}
+.ticket[data-shape="boowie"] .stub {
+  width: clamp(6rem, 27cqw, 7.5rem);
+  height: calc(var(--h) + 20px);
+  margin: -8px 0 0 clamp(6px, 2.7cqw, 12px);
+  padding: 0 0.375rem 1.375rem 0.75rem;
+  background: #ffe9da;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.ticket[data-shape="wovie"] .main {
+  --edge: 0;
+  padding-left: clamp(1.25rem, 6.4cqw, 1.875rem);
+}
+.ticket[data-shape="wovie"] .stub {
+  --edge: 100%;
+}
+.ticket[data-shape="wovie"] :is(.main, .stub) {
+  --teeth: radial-gradient(circle calc(var(--h) / 18.5) at var(--edge) 50%, transparent 97%, #000) 0 0 / 100%
+    calc(var(--h) / 6);
+  -webkit-mask: var(--teeth);
+  mask: var(--teeth);
+}
+
+.ticket[data-shape="jo-plokhina"] {
+  max-width: 21rem;
+  height: calc(var(--h) * 0.86);
+}
+.ticket[data-shape="jo-plokhina"] .main {
+  padding-left: 3.5rem;
+  border-radius: 0 10px 10px 0;
+  clip-path: polygon(1.375rem 0, 100% 0, 100% 100%, 1.375rem 100%, 0 72%, 0 28%);
+  -webkit-mask: radial-gradient(circle 7px at 1.75rem 50%, transparent 95%, #000);
+  mask: radial-gradient(circle 7px at 1.75rem 50%, transparent 95%, #000);
+}
+
+@media (hover: hover) {
+  .main:hover {
+    transform: rotate(-2deg) translateY(-3px);
+  }
+  .stub:hover {
+    transform: translate(9px, 3px) rotate(7deg);
+  }
+  .ticket[data-shape="boowie"] .stub:hover {
+    transform: translateY(12px);
+  }
+}
+.main:focus-visible {
+  transform: rotate(-2deg) translateY(-3px);
+}
+.stub:focus-visible {
+  transform: translate(9px, 3px) rotate(5deg);
+}
+.ticket :focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.lines {
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+}
+.line {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--line-h, clamp(3.75rem, 16cqw, 4.875rem));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+  color: var(--color-white);
+  font-size: clamp(1.35rem, 6.6cqw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  transition:
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s;
+}
+.line[data-lead] {
+  color: var(--c);
+}
+.line small {
+  flex: none;
+  max-width: 50%;
+  color: var(--color-zinc);
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: right;
+  transition: opacity 0.2s;
+}
+.line::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  z-index: -1;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:global(.theme-light) .line[data-lead] {
+  color: var(--color-white);
+}
+:global(.theme-light) .line[data-lead] small {
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--c);
+  color: var(--k);
+}
+.preview {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 128px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 9px;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s;
+}
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+@media (hover: hover) {
+  .line:is(:hover, :focus-visible) {
+    z-index: 1;
+    padding-left: 1.25rem;
+    color: var(--k);
+  }
+  :global(.theme-light) .line[data-lead]:is(:hover, :focus-visible) {
+    color: var(--k);
+  }
+  .line:is(:hover, :focus-visible)::before {
+    transform: none;
+  }
+  .line:is(:hover, :focus-visible):has(.preview) small {
+    opacity: 0;
+  }
+  .line:is(:hover, :focus-visible):not(:has(.preview)) small {
+    padding-right: 1.25rem;
+    background: none;
+    color: var(--k);
+  }
+  .line:is(:hover, :focus-visible) .preview {
+    opacity: 1;
+    transform: translateY(-50%) rotate(4deg);
+  }
+}
+@media (hover: none) {
+  .line[data-lead] {
+    padding: 0 1rem;
+    color: var(--k);
+  }
+  :global(.theme-light) .line[data-lead] {
+    color: var(--k);
+  }
+  .line[data-lead]::before {
+    transform: none;
+  }
+  .line[data-lead] small,
+  :global(.theme-light) .line[data-lead] small {
+    padding: 0;
+    background: none;
+    color: var(--k);
+  }
+}

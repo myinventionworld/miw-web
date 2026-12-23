@@ -30,7 +30,7 @@ const PER_IP = 5;
 const CONFIRMATIONS_PER_ADDRESS = 2;
 
 /**
- * The contact form's server side, for both the 3D console and the phone page.
+ * The server side of every contact form on the site.
  * A Server Action rather than a route handler because the docs for this
  * version recommend them for forms; it is still a public endpoint, so the
  * input is checked again here and nothing the browser composed is trusted.
@@ -47,7 +47,7 @@ export async function sendEnquiry(input: EnquiryInput): Promise<EnquiryResult> {
   }
 
   const checked = checkEnquiry(input);
-  if (!checked.ok) return { status: "invalid", field: checked.field };
+  if (!checked.ok) return { status: "invalid", field: checked.fields[0] };
 
   const ip = await clientIp();
   if (!allow(`ip:${ip}`, PER_IP)) return { status: "limited" };

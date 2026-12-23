@@ -16,7 +16,7 @@ import {
   navForSection,
   siteHeaderText,
 } from "@/modules/layout";
-import { EnquiryForm } from "@/modules/contact";
+import { QuestionForm } from "@/modules/contact";
 
 import {
   CommerceBand,
@@ -26,7 +26,6 @@ import {
 } from "./flat-stations";
 import { STATIONS } from "./stations";
 import { useSectionInView } from "./use-section-in-view";
-import { CONTACT_EMAIL } from "@/modules/contact";
 import { PAGE_TRANSITION } from "@/shared/lib/landing";
 
 /**
@@ -142,38 +141,14 @@ export function Fallback({ className }: { className?: string }) {
             </div>
           </section>
 
-          <section
+          <QuestionForm
             id="transmission"
-            className="mx-auto max-w-3xl scroll-mt-14 px-5 py-24 text-center sm:px-8 md:max-w-5xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-x-16 lg:text-left"
-          >
-            <div className="lg:pt-10">
-              <h2 className="text-[clamp(1.9rem,8vw,2.6rem)] leading-[1.06] font-bold tracking-[-0.04em] text-white lg:text-[clamp(2.4rem,4vw,3.2rem)]">
-                {t("home.transmissionTitle")}
-              </h2>
-              <p className="mt-4 text-copy leading-relaxed text-zinc">
-                {t("home.transmissionBody")}
-              </p>
-              <TeamLine
-                line={t("console:team.line")}
-                link={t("console:team.link")}
-                className="mt-8 justify-center lg:justify-start"
-              />
-            </div>
-            <div className="mx-auto max-w-xl lg:mx-0 lg:max-w-none">
-              <EnquiryForm />
-              {/* The address stays in plain sight for anyone who would rather
-                  write from their own mail. */}
-              <p className="mt-6 text-small text-zinc">
-                {t("console:form.orWrite")}{" "}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="break-all text-comet hover:underline"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </p>
-            </div>
-          </section>
+            aside={
+              <div className="theme-dark">
+                <TeamLine line={t("console:team.line")} link={t("console:team.link")} />
+              </div>
+            }
+          />
         </main>
 
         <BigFooter />

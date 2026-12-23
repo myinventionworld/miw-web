@@ -17,10 +17,12 @@ import {
   hasUpdates,
   UpdateShots,
   LandingMark,
+  ProductTicket,
   PROJECTS,
   projectBySlug,
   STATUS_TONE,
 } from "@/modules/work";
+import { SentenceForm } from "@/modules/contact";
 import { PageLayout } from "@/modules/layout/server";
 import { JsonLd, breadcrumbs, caseStudy } from "@/modules/seo";
 import { initTranslations, alternates, localeHref } from "@/modules/i18n";
@@ -193,21 +195,7 @@ export default async function WorkCasePage(
           {t(`${project.id}.credit`)}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-sm"
-            >
-              {t("case.launch")}
-            </a>
-          )}
-          {project.liveUrl && (
-            <span className="text-label text-steel">{project.host}</span>
-          )}
-        </div>
+        {project.liveUrl && <ProductTicket project={project} solo className="mt-8" />}
 
         <p className="mt-8 text-small text-zinc">{project.stack.join(" · ")}</p>
       </header>
@@ -452,20 +440,10 @@ export default async function WorkCasePage(
         </div>
       </section>
 
-      <section className="mt-24 border-t border-white/12 pt-16">
-        <h2 className="max-w-xl text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.06] font-bold tracking-[-0.04em] text-white">
-          {t("case.cta.title")}
-        </h2>
-        <p className="mt-4 max-w-xl text-lead leading-relaxed text-zinc">
-          {t("case.cta.body")}
-        </p>
-        <Link
-          href={localeHref(locale, "/#transmission")}
-          className="btn mt-8"
-        >
-          {t("case.cta.action")}
-        </Link>
-      </section>
+      <SentenceForm
+        title={t("case.cta.title")}
+        className="mx-[calc(50%-50vw)] mt-24 -mb-14 md:-mb-20"
+      />
     </PageLayout>
   );
 }

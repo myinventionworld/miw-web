@@ -172,6 +172,14 @@ export function hasScreens(project: ProjectCase) {
   return project.slug in BY_PROJECT;
 }
 
+/** Two small pictures for the product's buttons: what "Open" opens, and what the case study shows. */
+export function projectPreviews(project: ProjectCase) {
+  const set = BY_PROJECT[project.slug];
+  if (!set) return [];
+  const [first, second] = [set.desktop, ...set.phones, ...(set.windows ?? [])].filter((id) => id !== undefined);
+  return [first, second].map((id) => SHOTS[id]);
+}
+
 /** The big window of a composition: scrolling when there is a full-page
  *  shot, playing when there is a recording. */
 function MainWindow({

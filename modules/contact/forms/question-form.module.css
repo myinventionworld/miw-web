@@ -1,0 +1,231 @@
+.band {
+  position: relative;
+  scroll-margin-top: 3.5rem;
+  overflow: clip;
+  background: #000;
+  color: #fff;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  background: url("./stars.webp") center / cover;
+  opacity: 0.5;
+  transform: scale(calc(1.05 + var(--s) * 0.32)) translateX(calc(var(--s) * -3.2%));
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 2rem;
+  max-width: 64rem;
+  min-height: calc(100svh - 3.5rem);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 2rem;
+}
+.form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  min-width: 0;
+}
+.receipt {
+  align-self: center;
+}
+
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.trail button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1.4rem;
+  background: var(--c);
+  color: #160d33;
+  font-size: var(--text-body);
+  font-weight: 600;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+  animation: arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.step h2 {
+  font-size: clamp(2.1rem, 9vw, 4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  outline: none;
+  text-wrap: balance;
+}
+.hint {
+  margin-top: 0.75rem;
+  color: #a7b0cc;
+  font-size: var(--text-lead);
+}
+.back {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  color: #a7b0cc;
+  font-weight: 500;
+}
+.back:hover {
+  color: #fff;
+}
+
+.options {
+  display: grid;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.options button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-align: left;
+  transition:
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s;
+}
+.options button::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  z-index: -1;
+  background: var(--c);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.options button[aria-pressed="true"],
+.options button:active,
+.options button:focus-visible {
+  padding-left: 1.25rem;
+  color: #160d33;
+}
+.options button[aria-pressed="true"]::before,
+.options button:active::before,
+.options button:focus-visible::before {
+  transform: none;
+}
+.options button:focus-visible {
+  outline-color: #160d33;
+  outline-offset: -5px;
+}
+.options small {
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.72;
+}
+@media (hover: hover) {
+  .options button:hover {
+    padding-left: 1.25rem;
+    color: #160d33;
+  }
+  .options button:hover::before {
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .options small,
+  .hint[data-keys] {
+    display: none;
+  }
+}
+
+.fields {
+  display: grid;
+  gap: 0.25rem;
+}
+.fields :is(input, textarea) {
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0;
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  resize: none;
+}
+.fields textarea {
+  min-height: 8rem;
+}
+.fields :is(input, textarea)::placeholder {
+  color: #aeb4c6;
+  opacity: 1;
+}
+.fields :is(input, textarea):focus {
+  border-color: #f0afcb;
+  box-shadow: 0 1px 0 #f0afcb;
+  outline: none;
+}
+.fields [aria-invalid="true"] {
+  border-color: #ffc98a;
+}
+.send {
+  margin-top: 1.25rem;
+}
+.notes {
+  margin-top: 0.75rem;
+  --color-zinc: #a7b0cc;
+}
+.aside {
+  margin-top: 1.25rem;
+}
+.write {
+  color: #a7b0cc;
+  font-size: var(--text-small);
+}
+.write a {
+  color: #f0afcb;
+  word-break: break-all;
+}
+.write a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .frame {
+    padding: 3rem 2rem 2.5rem;
+  }
+  .step {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-content: center;
+    align-items: center;
+    gap: 1.5rem 3.5rem;
+  }
+  .send {
+    justify-self: start;
+  }
+}

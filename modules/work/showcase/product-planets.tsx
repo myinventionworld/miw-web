@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, type MotionValue, useTransform } from "motion/react";
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/shared/lib/cn";
 import { dialOffset, useDial } from "@/shared/lib/use-dial";
 import { PROJECTS, type ProjectCase } from "../projects";
+import { ProductLines } from "./product-buttons";
 import { ProductScene } from "./product-scene";
 import s from "./product-planets.module.css";
 
@@ -30,8 +30,8 @@ function Planet({ project, i, pos, selected }: { project: ProjectCase; i: number
 }
 
 /** Three products, three planets on one wide orbit. */
-export function ProductPlanets({ title, workHref }: { title: string; workHref: string }) {
-  const { t } = useTranslation(["projects", "common"]);
+export function ProductPlanets({ title }: { title: string }) {
+  const { t } = useTranslation("projects");
   const dial = useDial(PRODUCTS.length, () => Math.max(220, window.innerWidth * 0.4));
   const product = PRODUCTS[dial.index];
 
@@ -71,20 +71,11 @@ export function ProductPlanets({ title, workHref }: { title: string; workHref: s
         </div>
       </div>
 
-      <div aria-live="polite" className="mx-auto mt-6 min-h-52 max-w-2xl px-4 text-center md:min-h-44">
+      <div aria-live="polite" className="mx-auto mt-6 min-h-44 max-w-2xl px-4 text-center md:min-h-28">
         <p className="text-meta font-medium text-zinc">{t(`environment.${product.environment}`)}</p>
         <p className="mt-3 text-copy leading-relaxed text-zinc">{t(`${product.id}.pitch`)}</p>
-        <p className="mt-5 flex justify-center gap-6 text-lead font-medium">
-          {product.liveUrl && (
-            <a href={product.liveUrl} target="_blank" rel="noreferrer" className="text-comet hover:underline">
-              {t("common:project.openNamed", { name: product.name })}
-            </a>
-          )}
-          <Link href={`${workHref}/${product.slug}`} className="text-comet hover:underline">
-            {t("common:project.readCaseStudy")}
-          </Link>
-        </p>
       </div>
+      <ProductLines key={product.slug} project={product} className="mx-auto mt-6 max-w-xl px-4" />
     </section>
   );
 }

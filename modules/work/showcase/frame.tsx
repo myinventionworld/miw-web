@@ -1,6 +1,5 @@
 "use client";
 
-import { LocaleLink } from "@/modules/i18n";
 import { useTranslation } from "react-i18next";
 
 import type { ProjectCase } from "../projects";
@@ -61,39 +60,5 @@ export function ShowcaseFrame({
         {project.variant && <Prototype variant={project.variant} />}
       </div>
     </div>
-  );
-}
-
-const ACTION = "btn btn-sm btn-ghost";
-
-/**
- * Split out of the frame so the station can put these on the same row as its
- * own call to action. Three buttons stacked in three rows was a third of the
- * card's height spent on chrome, on a card that has to fit a 13" deck.
- *
- * `Live app` is rendered only where there is a deployment a stranger can open,
- * and source is labelled as source. A button that says "Live app" and lands on
- * a repository costs more trust than the case study buys back.
- */
-export function ProjectActions({ project }: { project: ProjectCase }) {
-  const { t } = useTranslation("common");
-
-  return (
-    <>
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={ACTION}
-        >
-          {t("project.liveApp")}
-        </a>
-      )}
-
-      <LocaleLink href={`/work/${project.slug}`} className={ACTION}>
-        {t("project.readCaseStudy")}
-      </LocaleLink>
-    </>
   );
 }

@@ -1,35 +1,28 @@
 import { i18nConfig, type Locale } from "@/modules/i18n";
 import {
   BUDGETS,
-  CONSOLE_TABS,
   ENGAGEMENTS,
-  STAGES,
   TIMELINES,
+  type BudgetId,
+  type EngagementId,
+  type TimelineId,
 } from "./options";
 
 /**
- * One enquiry from the contact form, as both ends see it.
- *
- * The browser checks it before sending so the visitor gets the message next to
- * the button, and the server checks it again with the same function, because
- * the server action is a public endpoint and anything can post to it. The
- * choices travel as ids (`budget: "5-15k"`), never as the words on the
- * buttons, so the same answer reads the same whatever language it came from.
- *
- * The phone page asks for less than the 3D console (no tab, stage or timeline),
- * so those are optional; when present they must be one of the known ids.
+ * One enquiry from any of the contact forms, as both ends see it. The browser
+ * checks it before sending and the server checks it again with the same
+ * function, because the server action is a public endpoint. The choices travel
+ * as ids (`budget: "5-15k"`), never as the words on the buttons. Every choice
+ * is optional: a form never picks an answer for the visitor.
  */
 export interface Enquiry {
   locale: Locale;
   name: string;
-  org: string;
   email: string;
   scope: string;
-  budget: (typeof BUDGETS)[number];
-  tab?: (typeof CONSOLE_TABS)[number]["id"];
-  engagement?: (typeof ENGAGEMENTS)[number];
-  stage?: (typeof STAGES)[number];
-  timeline?: (typeof TIMELINES)[number];
+  engagement?: EngagementId;
+  budget?: BudgetId;
+  timeline?: TimelineId;
 }
 
 /** What the form posts: the fields as typed, plus the two spam signals. */
@@ -43,7 +36,7 @@ export type EnquiryInput = Partial<Record<keyof Enquiry, string>> & {
 };
 
 /** Which field to point at when something is wrong. */
-export type EnquiryField = "name" | "org" | "email" | "scope" | "choice";
+export type EnquiryField = "name" | "email" | "scope" | "choice";
 
 /**
  * Nobody types a name, an address and a sentence about their project in under
@@ -58,39 +51,27 @@ const oneOf = <T extends string>(list: readonly T[], v: string | undefined) =>
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-/**
- * The same rules the console has always had: a name, a company, an address
- * someone can reply to and a sentence about the task. Upper bounds keep a
- * pasted novel out of the inbox. Checked in the order the fields are read, so
- * the message points at the first thing wrong.
- */
+/** A name, an address someone can reply to and a sentence about the task. Upper bounds keep a pasted novel out of the inbox. */
 export function checkEnquiry(
   input: EnquiryInput,
-): { ok: true; value: Enquiry } | { ok: false; field: EnquiryField } {
+): { ok: true; value: Enquiry } | { ok: false; fields: EnquiryField[] } {
   const name = text(input.name);
-  const org = text(input.org);
   const email = text(input.email);
   const scope = text(input.scope);
-
-  if (name.length < 2 || name.length > 120) return { ok: false, field: "name" };
-  if (org.length < 2 || org.length > 160) return { ok: false, field: "org" };
-  if (email.length > 254 || !EMAIL.test(email)) return { ok: false, field: "email" };
-  if (scope.length < 12 || scope.length > 4000) return { ok: false, field: "scope" };
-
-  const locale = oneOf(i18nConfig.locales, input.locale) ?? i18nConfig.defaultLocale;
-  const budget = oneOf(BUDGETS, input.budget);
-  const tab = oneOf(CONSOLE_TABS.map((c) => c.id), input.tab);
   const engagement = oneOf(ENGAGEMENTS, input.engagement);
-  const stage = oneOf(STAGES, input.stage);
+  const budget = oneOf(BUDGETS, input.budget);
   const timeline = oneOf(TIMELINES, input.timeline);
-  if (!budget || tab === null || engagement === null || stage === null || timeline === null) {
-    return { ok: false, field: "choice" };
+
+  const fields: EnquiryField[] = [];
+  if (name.length < 2 || name.length > 120) fields.push("name");
+  if (email.length > 254 || !EMAIL.test(email)) fields.push("email");
+  if (scope.length < 12 || scope.length > 4000) fields.push("scope");
+  if (fields.length > 0 || engagement === null || budget === null || timeline === null) {
+    return { ok: false, fields: fields.length > 0 ? fields : ["choice"] };
   }
 
-  return {
-    ok: true,
-    value: { locale, name, org, email, scope, budget, tab, engagement, stage, timeline },
-  };
+  const locale = oneOf(i18nConfig.locales, input.locale) ?? i18nConfig.defaultLocale;
+  return { ok: true, value: { locale, name, email, scope, engagement, budget, timeline } };
 }
 
 type Translate = (key: string) => string;
@@ -102,14 +83,12 @@ type Translate = (key: string) => string;
  */
 export function composeEnquiry(e: Enquiry, t: Translate) {
   const what = e.engagement ? t(`engagements.${e.engagement}.label`) : t("form.scope");
-  const subject = `MIW · ${what} · ${e.org}`;
+  const subject = `MIW · ${what} · ${e.name}`;
   const lines = [
     `${t("form.name")}: ${e.name}`,
-    `${t("form.company")}: ${e.org}`,
     `${t("form.email")}: ${e.email}`,
     e.engagement && `${t("form.engagement")}: ${what}`,
-    e.stage && `${t("form.stage")}: ${t(`stages.${e.stage}`)}`,
-    `${t("form.budget")}: ${t(`budgets.${e.budget}`)}`,
+    e.budget && `${t("form.budget")}: ${t(`budgets.${e.budget}`)}`,
     e.timeline && `${t("form.timeline")}: ${t(`timelines.${e.timeline}`)}`,
     "",
     e.scope,

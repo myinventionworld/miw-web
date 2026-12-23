@@ -5,6 +5,8 @@ import { useInView, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { LocaleLink } from "@/modules/i18n";
 import {
+  ProductLines,
+  ProductTicket,
   projectBySlug,
   projectForStation,
   Reveal,
@@ -147,30 +149,6 @@ function ProductLine({
   );
 }
 
-function ProductLinks({ project }: { project: ProjectCase }) {
-  const { t } = useTranslation("common");
-
-  return (
-    <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={LINK}
-        >
-          {t("project.liveApp")}
-          <span className="sr-only"> {project.name}</span>
-        </a>
-      )}
-      <LocaleLink href={`/work/${project.slug}`} className={LINK}>
-        {t("project.caseStudy")}
-        <span className="sr-only">: {project.name}</span>
-      </LocaleLink>
-    </div>
-  );
-}
-
 export function StartupsBand() {
   const { t } = useTranslation(["stations", "common", "projects"]);
   const project = projectForStation("backend");
@@ -223,29 +201,7 @@ export function StartupsBand() {
           </>
         )}
 
-        <div className="mt-10 flex flex-col items-center gap-x-7 gap-y-4 sm:flex-row">
-          <a href="#transmission" className={BUTTON}>
-            {t("backend.cta")}
-          </a>
-          {project && (
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={LINK}
-                >
-                  {t("common:project.openNamed", { name: project.name })}
-                </a>
-              )}
-              <LocaleLink href={`/work/${project.slug}`} className={LINK}>
-                {t("common:project.caseStudy")}
-                <span className="sr-only">: {project.name}</span>
-              </LocaleLink>
-            </div>
-          )}
-        </div>
+        {project && <ProductTicket project={project} className="mx-auto mt-8 sm:mx-0" />}
       </div>
     </section>
   );
@@ -450,7 +406,7 @@ export function CommerceBand() {
               <p className="mt-2 text-copy leading-snug text-white">
                 {t("commerce.example")}
               </p>
-              <ProductLinks project={client} />
+              <ProductLines project={client} className="mt-5" />
             </div>
           )}
         </div>
@@ -499,7 +455,7 @@ export function ProductsBand() {
                 <p className="mt-2 text-copy leading-snug text-white">
                   {t("labs.products.boowie")}
                 </p>
-                <ProductLinks project={boowie} />
+                <ProductTicket project={boowie} className="mt-5" />
               </div>
             </div>
             <div>
@@ -511,7 +467,7 @@ export function ProductsBand() {
                 <p className="mt-2 text-copy leading-snug text-white">
                   {t("labs.products.wovie")}
                 </p>
-                <ProductLinks project={wovie} />
+                <ProductTicket project={wovie} className="mt-5" />
               </div>
             </div>
           </div>

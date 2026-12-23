@@ -1,0 +1,76 @@
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.625rem;
+  border-radius: 0.5rem;
+  background: #f0afcb;
+  color: #160d33;
+  font-size: var(--text-copy);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s;
+}
+.send:hover {
+  background: #f8cfe0;
+}
+.send:active {
+  transform: scale(0.97);
+}
+.send:disabled {
+  opacity: 0.7;
+}
+
+.notes {
+  color: var(--color-zinc);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.message[data-bad] {
+  color: #ffc98a;
+  font-weight: 500;
+}
+.privacy {
+  font-size: var(--text-meta);
+  opacity: 0.8;
+}
+.mail {
+  display: inline-block;
+  padding: 0.375rem 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.receipt {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 47rem;
+  outline: none;
+  pointer-events: auto;
+}
+.receipt h3 {
+  color: #fff;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.receipt p {
+  color: #a7b0cc;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+.receipt button {
+  justify-self: start;
+  padding: 0.5rem 0;
+  color: #f0afcb;
+  font-weight: 600;
+}
+.receipt button:hover {
+  color: #fff;
+}

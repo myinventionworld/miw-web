@@ -94,7 +94,7 @@ export default async function AboutPage() {
 
       <PageTone tone="dark">
         <TeamHorizon people={people} title={t("team.title")} lede={t("team.lede")} hint={t("proof.dialHint")} />
-        <ProductPlanets title={t("work.title")} workHref={work} />
+        <ProductPlanets title={t("work.title")} />
         <section className="bg-void">
           <div className={`${FRAME} py-24 md:py-36`}>
             <h2 className="mb-10 text-copy-lg font-semibold text-zinc">{t("values.title")}</h2>

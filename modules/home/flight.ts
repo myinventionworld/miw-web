@@ -40,6 +40,8 @@ export interface FlightState {
   diveScreen: BodyScreen | null;
   /** Where the nearest station's body is on screen, for the labels pinned to it. */
   bodyScreen: (BodyScreen & { id: StationId }) | null;
+  /** Where Prague is on screen under the contact form, in CSS pixels. */
+  prague: { x: number; y: number } | null;
 }
 
 export interface BodyScreen {
@@ -64,6 +66,7 @@ export const flight: FlightState = {
   diveBody: null,
   diveScreen: null,
   bodyScreen: null,
+  prague: null,
 };
 
 export function firePulse() {
@@ -122,6 +125,8 @@ export const FRAME: Record<StationId, { x: number; y: number }> = {
 
 export const HERO_FRAME = { x: 0, y: -1.91 } as const;
 
+export const DOCKED_FOV = 38;
+
 /* ── camera track ─────────────────────────────────────────────────────── */
 
 /**
@@ -178,6 +183,40 @@ export function sampleCamera(p: number, out: Vec3): Vec3 {
   out[0] = catmull(w0.pos[0], w1.pos[0], w2.pos[0], w3.pos[0], t);
   out[1] = catmull(w0.pos[1], w1.pos[1], w2.pos[1], w3.pos[1], t);
   out[2] = catmull(w0.pos[2], w1.pos[2], w2.pos[2], w3.pos[2], t);
+  return out;
+}
+
+export const LOOK_AHEAD = 0.022;
+
+/** Unit vector the camera flies along at `p`. The span is always LOOK_AHEAD wide, so it stays finite at the end of the track. */
+export function sampleHeading(p: number, out: Vec3): Vec3 {
+  const ahead = Math.min(1, clamp01(p) + LOOK_AHEAD);
+  const to = sampleCamera(ahead, [0, 0, 0]);
+  const from = sampleCamera(ahead - LOOK_AHEAD, [0, 0, 0]);
+  const x = to[0] - from[0];
+  const y = to[1] - from[1];
+  const z = to[2] - from[2];
+  const length = Math.hypot(x, y, z);
+  out[0] = x / length;
+  out[1] = y / length;
+  out[2] = z / length;
+  return out;
+}
+
+const CONSOLE_EARTH = { gap: 43, from: -4.4, to: -1.78 } as const;
+
+/** Earth rises under the contact form: it keeps its place in the frame instead of in the world, because the camera is still moving there. */
+export function consoleEarthAt(p: number, out: Vec3): Vec3 {
+  const eye = sampleCamera(p, [0, 0, 0]);
+  const [fx, fy, fz] = sampleHeading(p, [0, 0, 0]);
+  const flat = Math.hypot(fx, fz);
+  const up: Vec3 = [(-fx * fy) / flat, flat, (-fz * fy) / flat];
+  const rise = lerp(CONSOLE_EARTH.from, CONSOLE_EARTH.to, smootherstep(0.86, 0.96, p));
+  const y = rise * Math.tan((DOCKED_FOV * Math.PI) / 360);
+  const k = CONSOLE_EARTH.gap / Math.hypot(1, y);
+  out[0] = eye[0] + (fx + up[0] * y) * k;
+  out[1] = eye[1] + (fy + up[1] * y) * k;
+  out[2] = eye[2] + (fz + up[2] * y) * k;
   return out;
 }
 
@@ -257,8 +296,10 @@ export function sectionAt(p: number): StationId | "transmission" | null {
   return i < 0 ? "transmission" : STATIONS[i].id;
 }
 
-/** The body a landing dives into: the station's, Earth over the hero, the pulsar at the console. */
-export function diveBodyAt(p: number) {
+/** The body a landing dives into: the station's, Earth over the hero and at the console. */
+export function diveBodyAt(p: number): { pos: Vec3; radius: number } {
   const section = sectionAt(p);
-  return section === "transmission" ? PULSAR : BODY[section ?? "backend"];
+  return section === "transmission"
+    ? { pos: consoleEarthAt(p, [0, 0, 0]), radius: BODY.backend.radius }
+    : BODY[section ?? "backend"];
 }

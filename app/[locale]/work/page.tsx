@@ -1,9 +1,17 @@
-import Link from "next/link";
 import { locale as currentLocale } from "next/root-params";
 
 import { PageLayout } from "@/modules/layout/server";
 import { JsonLd, breadcrumbs } from "@/modules/seo";
-import { Device, LandingMark, ProductShots, hasScreens, PROJECTS } from "@/modules/work";
+import { SentenceForm } from "@/modules/contact";
+import {
+  Device,
+  LandingMark,
+  ProductLines,
+  ProductShots,
+  ProductTicket,
+  hasScreens,
+  PROJECTS,
+} from "@/modules/work";
 import { initTranslations, alternates, localeHref } from "@/modules/i18n";
 import { clsx } from "clsx";
 
@@ -76,25 +84,12 @@ export default async function WorkIndexPage() {
               {t(`environment.${p.environment}`)} · {t(`${p.id}.category`)}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-lead font-medium">
-              {p.liveUrl && (
-                <a
-                  href={p.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-comet hover:underline"
-                >
-                  {t("common:project.liveApp")}
-                  <span className="sr-only"> {p.name}</span>
-                </a>
+            <div className="mt-10 flex justify-center">
+              {i % 2 === 0 ? (
+                <ProductLines project={p} className="max-w-xl" />
+              ) : (
+                <ProductTicket project={p} />
               )}
-              <Link
-                href={localeHref(locale, `/work/${p.slug}`)}
-                className="text-comet hover:underline"
-              >
-                {t("common:project.readCaseStudyLong")}
-                <span className="sr-only">: {p.name}</span>
-              </Link>
             </div>
 
             {hasScreens(p) ? (
@@ -112,20 +107,7 @@ export default async function WorkIndexPage() {
         </section>
       ))}
 
-      <section className={`${FRAME} py-24 text-center md:py-32`}>
-        <h2 className="text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.04] font-bold tracking-[-0.045em] text-white">
-          {t("common:home.transmissionTitle")}
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-[1.1875rem] leading-relaxed text-zinc">
-          {t("common:home.transmissionBody")}
-        </p>
-        <Link
-          href={localeHref(locale, "/#transmission")}
-          className="btn mt-9"
-        >
-          {t("common:home.ctaContact")}
-        </Link>
-      </section>
+      <SentenceForm title={t("common:home.transmissionTitle")} />
     </PageLayout>
   );
 }

@@ -47,9 +47,6 @@
   },
   "project": {
     "caseStudy": "Případová studie",
-    "readCaseStudy": "Případová studie",
-    "readCaseStudyLong": "Číst případovou studii",
-    "liveApp": "Otevřít",
     "budget": "cíl",
     "measured": "ověřeno",
     "openNamed": "Otevřít {{name}}"

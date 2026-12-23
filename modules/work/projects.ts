@@ -98,8 +98,10 @@ export interface ProjectCase {
   slug: string;
   /** Display name. A proper noun, so it does not travel to the locale files. */
   name: string;
-  /** The product's own accent — the one it already ships with. */
+  /** The product's colour on this site: its dot, its moon, its buttons. */
   color: string;
+  /** Text on that colour. */
+  ink: string;
   /** Monospace short form used on the deck and in diagrams. */
   codename: string;
   station: StationId;
@@ -122,7 +124,8 @@ export const PROJECTS: ProjectCase[] = [
     id: "omnibus_nss",
     slug: "omnibus",
     name: "Omnibus",
-    color: "#00d68f",
+    color: "#f0afcb",
+    ink: "#160d33",
     codename: "OMNIBUS",
     station: "backend",
     status: "live",
@@ -160,7 +163,8 @@ export const PROJECTS: ProjectCase[] = [
     id: "boowie",
     slug: "boowie",
     name: "Boowie",
-    color: "#d2693f",
+    color: "#ea8a55",
+    ink: "#210e04",
     codename: "BOOWIE",
     station: "labs",
     status: "live",
@@ -208,7 +212,8 @@ export const PROJECTS: ProjectCase[] = [
     id: "wovie_next",
     slug: "wovie",
     name: "Wovie",
-    color: "#e8454a",
+    color: "#f4bc4b",
+    ink: "#1d1503",
     codename: "WOVIE",
     station: "labs",
     status: "build",
@@ -242,7 +247,8 @@ export const PROJECTS: ProjectCase[] = [
     id: "jo_plokhina",
     slug: "jo-plokhina",
     name: "J.O.Plokhina",
-    color: "#7a2233",
+    color: "#b9a5f0",
+    ink: "#1a1033",
     codename: "PLOKHINA",
     station: "commerce",
     client: true,

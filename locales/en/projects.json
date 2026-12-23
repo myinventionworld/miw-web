@@ -55,7 +55,6 @@
   },
   "case": {
     "back": "All work",
-    "launch": "Open the live app",
     "diagramAlt": "Architecture diagram",
     "sections": {
       "problem": "The problem",
@@ -77,9 +76,7 @@
       "after": "With the system"
     },
     "cta": {
-      "title": "Need something similar?",
-      "body": "Tell us what you need in a few lines. A person from the team replies.",
-      "action": "Start a project"
+      "title": "Need something similar?"
     },
     "stage": {
       "done": "Done",
@@ -91,6 +88,8 @@
   "omnibus_nss": {
     "category": "Seat booking · team project at CTU FEL",
     "headline": "Two passengers, one seat, no double booking",
+    "openHint": "Pick a seat",
+    "caseHint": "How the seat lock works",
     "pitch": "A bus booking system where you pick your seat on a plan of the coach. When two people grab the same seat at the same moment, only one of them gets it.",
     "credit": "Team semester project at CTU FEL by Mykhailo Plokhin and Ivan Shestachenko. A demo, not a real carrier.",
     "metrics": {
@@ -159,6 +158,8 @@
   "boowie": {
     "category": "Reader & audiobook player · personal project",
     "headline": "Books and audiobooks in one app, even offline",
+    "openHint": "Read a page",
+    "caseHint": "How it works offline",
     "pitch": "Reads EPUB, FB2 and PDF and plays MP3 and M4B audiobooks. Books stay on the phone and open without internet; the built-in store has 82 free books. Pages turn like paper, sounds play while you read, and the year in books comes as stories to share.",
     "credit": "Personal project by Mykhailo Plokhin. Installs from the browser on Android and iPhone.",
     "metrics": {
@@ -328,6 +329,8 @@
   "wovie_next": {
     "category": "Film catalogue · personal project",
     "headline": "Find a film, keep a watchlist",
+    "openHint": "Find a film",
+    "caseHint": "How it is built",
     "pitch": "A film catalogue with genres, TMDB ratings, favourites and watchlists, built to stay fast on top of a large third-party catalogue.",
     "credit": "Personal project by Mykhailo Plokhin. Work in progress.",
     "metrics": {
@@ -385,6 +388,7 @@
   "jo_plokhina": {
     "category": "Online store and stock system · client project",
     "headline": "From a paper notebook to one system",
+    "caseHint": "From a notebook to one system",
     "pitch": "A family shoe business in Zhytomyr moves its stock, orders and delivery from a paper notebook into one system. Its first visible part is the online store, with stock in each market stall and size advice by foot length.",
     "credit": "Built by MIW Labs for the business. Stage 0 of 4 is done: the system is built and tested on demo data. Payments and Nova Poshta are stand-ins until real sales start.",
     "metrics": {

@@ -1,17 +1,4 @@
 {
-  "tablist": "Who is this for",
-  "tabs": {
-    "business": {
-      "label": "Small business",
-      "heading": "What does your business need?",
-      "note": "A website, an online store, booking, or a tool for stock and orders."
-    },
-    "startup": {
-      "label": "Startup or tech team",
-      "heading": "What are you building?",
-      "note": "An MVP, an AI feature, or a second opinion on what you already have."
-    }
-  },
   "engagements": {
     "website": {
       "label": "Website",
@@ -45,12 +32,6 @@
     "15k-plus": "€15k+",
     "unsure": "Not sure"
   },
-  "stages": {
-    "small-business": "Small business",
-    "idea": "An idea",
-    "startup": "Startup",
-    "company": "Company"
-  },
   "timelines": {
     "now": "Right away",
     "month": "Within a month",
@@ -59,21 +40,15 @@
   },
   "form": {
     "engagement": "What do you need",
-    "engagementHint": "",
-    "stage": "You are",
     "budget": "Budget",
     "timeline": "When",
-    "identity": "Your details",
-    "identityHint": "",
     "name": "Name",
-    "company": "Company or project",
     "email": "Email",
     "scope": "About the task",
-    "scopeHint": "",
     "errName": "Please add your name.",
-    "errOrg": "Please add a company or project name.",
     "errEmail": "Please add an email we can reply to.",
     "errScope": "Please describe the task in a sentence or two.",
+    "errNeed": "Please pick what you need.",
     "idle": "Goes straight to the team. A person reads every message.",
     "send": "Send",
     "sending": "Sending…",
@@ -98,5 +73,57 @@
   "team": {
     "line": "Seven people in Prague.",
     "link": "Meet the team"
+  },
+  "postcard": {
+    "title": "Write to us in Prague",
+    "task": "What are you building, or what takes too long today?",
+    "to": "To",
+    "team": "MIW Labs, Prague",
+    "from": "From",
+    "name": "Your name",
+    "reply": "Reply",
+    "email": "Your email",
+    "send": "Send to Prague",
+    "sentTitle": "It’s in Prague"
+  },
+  "sentence": {
+    "text": "Hi, I’m {name}. We need {need}. The budget is {budget} and we’d like to start {timeline}. Write back to {email}.",
+    "name": "your name",
+    "email": "your email",
+    "need": "what?",
+    "budget": "how much?",
+    "timeline": "when?",
+    "task": "Tell us about the task in a sentence or two",
+    "needs": {
+      "website": "a website",
+      "eshop": "an online store",
+      "automation": "a system for stock, orders or booking",
+      "mvp": "an MVP",
+      "ai": "an AI feature",
+      "review": "a code review"
+    },
+    "budgets": {
+      "upto-2k": "up to €2k",
+      "2-5k": "€2–5k",
+      "5-15k": "€5–15k",
+      "15k-plus": "€15k or more",
+      "unsure": "still open"
+    },
+    "timelines": {
+      "now": "right away",
+      "month": "within a month",
+      "quarter": "in 3 months",
+      "scoping": "later, just exploring for now"
+    }
+  },
+  "questions": {
+    "need": "What do you need?",
+    "needHint": "Pick one, or press its number.",
+    "budget": "What is the budget?",
+    "budgetHint": "A rough range is enough.",
+    "timeline": "When do you want to start?",
+    "contact": "Where do we write back?",
+    "back": "Back",
+    "change": "Change: {{answer}}"
   }
 }
