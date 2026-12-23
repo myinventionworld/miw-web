@@ -55,7 +55,6 @@ your `Accept-Language`. See [Languages](#languages).
 | `i18next` + `react-i18next` | Translation lookup, server and client |
 | `next-i18n-router` | Locale detection and the `/` → `/en` redirect, run from `proxy.ts` |
 | `@i18nexus/cli` | Pulls translated JSON down from i18nexus (dev dependency) |
-| `@vercel/analytics` | Vercel Web Analytics: page views, no cookies |
 | `playwright` | The CI smoke test (dev dependency) |
 
 Tailwind v4 is configured entirely in `app/globals.css` via `@theme`, including the colour
@@ -194,6 +193,21 @@ npm run i18n:import    # push the English source strings up, one namespace at a 
 `build` deliberately does **not** pull. The committed JSON is the source of truth for a
 deployment, and a missing environment variable should not be able to take a production build
 down — or, worse, quietly ship a half-translated page.
+
+---
+
+## Deploy
+
+Cloudflare Workers, through the [OpenNext](https://opennext.js.org/cloudflare) adapter
+(`wrangler.jsonc`, `open-next.config.ts`). In the dashboard: Workers & Pages → *Create* →
+*Import a repository*, build command `npm run cf:build`, deploy command `npm run cf:deploy`. Every
+push to `master` redeploys.
+
+- Build variables: `NEXT_PUBLIC_SITE_URL` (without it the sitemap and link previews point at
+  localhost) and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+- Runtime secrets: the rest of the contact form's variables in `.env.example`.
+
+`npm run cf:preview` builds and runs the Worker locally.
 
 ---
 

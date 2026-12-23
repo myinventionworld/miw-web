@@ -22,7 +22,7 @@ export function allow(key: string, limit: number): boolean {
 
 export async function clientIp(): Promise<string | undefined> {
   const h = await headers();
-  return h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? undefined;
+  return h.get("cf-connecting-ip") ?? h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? undefined;
 }
 
 /**
