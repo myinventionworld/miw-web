@@ -5,6 +5,13 @@
   background: #000;
   color: #fff;
 }
+/* Starts above the band, so the header is already dark when an anchor parks
+   the band right under it. */
+.reach {
+  position: absolute;
+  inset: -2rem 0 0;
+  pointer-events: none;
+}
 .sky {
   position: absolute;
   inset: 0;
@@ -213,6 +220,26 @@
 }
 .write a:hover {
   text-decoration: underline;
+}
+
+/* On a phone the answers grow into the height the question leaves free. */
+@media (max-width: 47.99rem) {
+  .trail:empty {
+    display: none;
+  }
+  .form:has(.trail:empty) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .step:has(.options) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .options {
+    grid-auto-rows: minmax(3.75rem, 1fr);
+    max-height: 36rem;
+  }
+  .options button {
+    font-size: 1.5rem;
+  }
 }
 
 @media (min-width: 48rem) {

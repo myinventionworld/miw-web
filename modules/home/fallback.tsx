@@ -3,7 +3,6 @@
 import { ViewTransition } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Cover,
   TeamLine,
   TeamOrbit,
   type TeamMember,
@@ -41,9 +40,8 @@ import { PAGE_TRANSITION } from "@/shared/lib/landing";
  *
  * Laid out like the light pages: white and grey bands instead of cards, one
  * big statement per section, and each product shown in the device it runs on.
- * The same moving pieces as About: on a phone the cover is a banner under the
- * header; from tablet width up the opening is About's, words beside the cover,
- * in About's 64rem frame.
+ * It opens on the same night sky and the same Earth as the flight, drawn as
+ * pictures.
  */
 const SECTIONS = [...STATIONS.map((s) => s.id), "transmission"];
 
@@ -82,35 +80,28 @@ export function Fallback({ className }: { className?: string }) {
             text={siteHeaderText(t)}
           />
 
-          <div className="sky relative flex min-h-[calc(100svh-3.5rem)] flex-col md:contents">
-            <span aria-hidden data-band="dark" className="absolute inset-x-0 -top-14 bottom-0 md:hidden" />
-            <div className="sky-stars relative md:mt-5 md:grid md:grid-cols-[max(2rem,calc((100%_-_64rem)/2_+_2rem))_minmax(0,1fr)_46%]">
-              {/* The cover as a banner between two rules: the body bleeds off the
-                  top one and the moon rises from the bottom one. */}
-              <div className="hidden md:col-start-3 md:row-start-1 md:block md:min-h-[28rem] md:self-stretch">
-                <div className="mx-auto aspect-[3/2] w-full max-w-3xl md:aspect-auto md:h-full md:max-w-none">
-                  <Cover people={people} />
-                </div>
-              </div>
-
-              <section className="mx-auto max-w-3xl px-5 pt-12 pb-[clamp(1rem,(27rem-100vw)*0.95,6.5rem)] text-center sm:px-8 md:col-start-2 md:row-start-1 md:mx-0 md:max-w-none md:self-center md:px-0 md:py-16 md:pr-12 md:text-left">
-                <h1 className="text-[clamp(2.4rem,10vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white max-md:bg-void md:text-[clamp(2.5rem,4.4vw,4rem)]">
+          <div data-sky className="theme-dark relative flex min-h-[calc(100svh-3.5rem)] flex-col bg-void">
+            <span aria-hidden data-band="dark" className="absolute inset-x-0 -top-14 bottom-0" />
+            <div className="sky-stars relative md:flex md:grow md:items-center">
+              <section className="mx-auto max-w-3xl px-5 pt-12 pb-[clamp(1rem,(27rem-100vw)*0.95,6.5rem)] text-center sm:px-8 md:py-14">
+                <h1 className="bg-void text-[clamp(2.4rem,10vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white md:text-[clamp(3.4rem,7vw,4.9rem)]">
                   {t("home.titleTop")} {t("home.titleBottom")}
                 </h1>
-                <p className="mt-5 text-copy-lg leading-relaxed text-zinc max-md:bg-void">
+                <p className="mt-5 bg-void text-copy-lg leading-relaxed text-zinc md:mx-auto md:max-w-2xl">
                   {t("home.lede")}
                 </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                   <a href="#transmission" className="btn max-sm:pr-5">
                     {t("home.ctaContact")}
                   </a>
-                  <LocaleLink href="/work" className="btn btn-ghost max-md:bg-void">
+                  <LocaleLink href="/work" className="btn btn-ghost bg-void">
                     {t("home.ctaWork")}
                   </LocaleLink>
                 </div>
               </section>
             </div>
-            <HeroMap className="mt-auto md:hidden" />
+            <HeroMap shape="phone" className="mt-auto md:hidden" />
+            <HeroMap shape="wide" className="hidden md:block" />
           </div>
 
           <StartupsBand />

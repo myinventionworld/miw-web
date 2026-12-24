@@ -847,6 +847,9 @@ html[data-tone="blue"] .theme-light > header {
   color: #ffffff;
 }
 
+/* A page that opens on a night sky has a dark header before any script has
+   run; HeaderTone takes over from there. */
+html:not([data-tone]) .theme-light:has(> [data-sky]) > header,
 html[data-tone="dark"] .theme-light > header {
   --color-white: #ffffff;
   --color-platinum: #e7eaf6;
@@ -863,48 +866,26 @@ html[data-tone="dark"] .theme-light > header {
   --color-glide: #1b243a;
 }
 
+html:not([data-tone]) .theme-light:has(> [data-sky]) > header,
 html:is([data-tone="dark"], [data-tone="blue"]) .theme-light > header {
   background-color: var(--color-void);
 }
 
-/* The opening of the flat home is a night sky on a phone and a light page from
-   tablet width up. Its header is dark before any script has run, and keeps the
-   sky's colour until HeaderTone reports another band. */
-@media (width < 48rem) {
-  .sky,
-  html:not([data-tone]) .theme-light:has(> .sky) > header {
-    --color-white: #ffffff;
-    --color-platinum: #e7eaf6;
-    --color-zinc: #a7b0cc;
-    --color-steel: #707a9b;
-    --color-void: #05070f;
-    --color-carbon: #0b1124;
-    --color-space-800: #131b38;
-    --color-line: #27315c;
-    --color-comet: #7fa8ff;
-    --color-comet-soft: #a9c3ff;
-    --color-action: #8fb0ff;
-    --color-on-action: #0a1230;
-    --color-glide: #1b243a;
-  }
-  .sky {
-    background: var(--color-void);
-  }
-  .sky-stars {
-    background-image:
-      radial-gradient(circle at 6% 12%, rgb(255 255 255 / 0.8) 0.7px, transparent 1.4px),
-      radial-gradient(circle at 93% 7%, rgb(255 255 255 / 0.55) 0.9px, transparent 1.6px),
-      radial-gradient(circle at 78% 31%, rgb(255 255 255 / 0.4) 0.6px, transparent 1.3px),
-      radial-gradient(circle at 3% 47%, rgb(255 255 255 / 0.5) 0.8px, transparent 1.5px),
-      radial-gradient(circle at 97% 58%, rgb(169 195 255 / 0.8) 0.8px, transparent 1.5px),
-      radial-gradient(circle at 34% 3%, rgb(255 255 255 / 0.45) 0.6px, transparent 1.3px),
-      radial-gradient(circle at 57% 72%, rgb(255 255 255 / 0.4) 0.6px, transparent 1.3px),
-      radial-gradient(circle at 14% 83%, rgb(255 255 255 / 0.7) 0.9px, transparent 1.6px),
-      radial-gradient(circle at 88% 91%, rgb(255 255 255 / 0.6) 0.7px, transparent 1.4px);
-    background-size:
-      211px 263px, 241px 307px, 173px 229px, 263px 199px, 283px 251px,
-      197px 281px, 229px 317px, 307px 223px, 251px 293px;
-  }
+/* The night sky behind the opening of the flat home. */
+.sky-stars {
+  background-image:
+    radial-gradient(circle at 6% 12%, rgb(255 255 255 / 0.8) 0.7px, transparent 1.4px),
+    radial-gradient(circle at 93% 7%, rgb(255 255 255 / 0.55) 0.9px, transparent 1.6px),
+    radial-gradient(circle at 78% 31%, rgb(255 255 255 / 0.4) 0.6px, transparent 1.3px),
+    radial-gradient(circle at 3% 47%, rgb(255 255 255 / 0.5) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 97% 58%, rgb(169 195 255 / 0.8) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 34% 3%, rgb(255 255 255 / 0.45) 0.6px, transparent 1.3px),
+    radial-gradient(circle at 57% 72%, rgb(255 255 255 / 0.4) 0.6px, transparent 1.3px),
+    radial-gradient(circle at 14% 83%, rgb(255 255 255 / 0.7) 0.9px, transparent 1.6px),
+    radial-gradient(circle at 88% 91%, rgb(255 255 255 / 0.6) 0.7px, transparent 1.4px);
+  background-size:
+    211px 263px, 241px 307px, 173px 229px, 263px 199px, 283px 251px,
+    197px 281px, 229px 317px, 307px 223px, 251px 293px;
 }
 
 .theme-light > header {
