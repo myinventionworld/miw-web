@@ -74,7 +74,7 @@ export function QuestionForm({ id, aside }: { id: string; aside?: ReactNode }) {
   );
 
   return (
-    <section ref={band} id={id} className={s.band} style={{ "--s": at } as CSSProperties}>
+    <section ref={band} id={id} data-band="dark" className={s.band} style={{ "--s": at } as CSSProperties}>
       <div aria-hidden className={s.sky} />
       <div className={s.frame}>
         {sent ? (

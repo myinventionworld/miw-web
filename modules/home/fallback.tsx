@@ -12,6 +12,7 @@ import {
 import { LocaleLink } from "@/modules/i18n";
 import {
   BigFooter,
+  HeaderTone,
   SiteHeader,
   navForSection,
   siteHeaderText,
@@ -20,10 +21,10 @@ import { QuestionForm } from "@/modules/contact";
 
 import {
   CommerceBand,
-  HeroMap,
   ProductsBand,
   StartupsBand,
 } from "./flat-stations";
+import { HeroMap } from "./hero-map";
 import { STATIONS } from "./stations";
 import { useSectionInView } from "./use-section-in-view";
 import { PAGE_TRANSITION } from "@/shared/lib/landing";
@@ -73,6 +74,7 @@ export function Fallback({ className }: { className?: string }) {
     <ViewTransition {...PAGE_TRANSITION.light} default="none">
       <div className={className}>
         <main className="theme-light min-h-screen bg-void">
+          <HeaderTone />
           <SiteHeader
             locale={i18n.language}
             onHome
@@ -80,33 +82,36 @@ export function Fallback({ className }: { className?: string }) {
             text={siteHeaderText(t)}
           />
 
-          <div className="md:mt-5 md:grid md:grid-cols-[max(2rem,calc((100%_-_64rem)/2_+_2rem))_minmax(0,1fr)_46%]">
-            {/* The cover as a banner between two rules: the body bleeds off the
-                top one and the moon rises from the bottom one. */}
-            <div className="hidden md:col-start-3 md:row-start-1 md:block md:min-h-[28rem] md:self-stretch">
-              <div className="mx-auto aspect-[3/2] w-full max-w-3xl md:aspect-auto md:h-full md:max-w-none">
-                <Cover people={people} />
+          <div className="sky relative flex min-h-[calc(100svh-3.5rem)] flex-col md:contents">
+            <span aria-hidden data-band="dark" className="absolute inset-x-0 -top-14 bottom-0 md:hidden" />
+            <div className="sky-stars relative md:mt-5 md:grid md:grid-cols-[max(2rem,calc((100%_-_64rem)/2_+_2rem))_minmax(0,1fr)_46%]">
+              {/* The cover as a banner between two rules: the body bleeds off the
+                  top one and the moon rises from the bottom one. */}
+              <div className="hidden md:col-start-3 md:row-start-1 md:block md:min-h-[28rem] md:self-stretch">
+                <div className="mx-auto aspect-[3/2] w-full max-w-3xl md:aspect-auto md:h-full md:max-w-none">
+                  <Cover people={people} />
+                </div>
               </div>
-            </div>
 
-            <section className="mx-auto max-w-3xl px-5 pt-12 pb-4 text-center sm:px-8 md:col-start-2 md:row-start-1 md:mx-0 md:max-w-none md:self-center md:px-0 md:py-16 md:pr-12 md:text-left">
-              <h1 className="text-[clamp(2.4rem,10vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white md:text-[clamp(2.5rem,4.4vw,4rem)]">
-                {t("home.titleTop")} {t("home.titleBottom")}
-              </h1>
-              <p className="mt-5 text-copy-lg leading-relaxed text-zinc">
-                {t("home.lede")}
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-                <a href="#transmission" className="btn">
-                  {t("home.ctaContact")}
-                </a>
-                <LocaleLink href="/work" className="btn btn-ghost">
-                  {t("home.ctaWork")}
-                </LocaleLink>
-              </div>
-            </section>
+              <section className="mx-auto max-w-3xl px-5 pt-12 pb-[clamp(1rem,(27rem-100vw)*0.95,6.5rem)] text-center sm:px-8 md:col-start-2 md:row-start-1 md:mx-0 md:max-w-none md:self-center md:px-0 md:py-16 md:pr-12 md:text-left">
+                <h1 className="text-[clamp(2.4rem,10vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white max-md:bg-void md:text-[clamp(2.5rem,4.4vw,4rem)]">
+                  {t("home.titleTop")} {t("home.titleBottom")}
+                </h1>
+                <p className="mt-5 text-copy-lg leading-relaxed text-zinc max-md:bg-void">
+                  {t("home.lede")}
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+                  <a href="#transmission" className="btn max-sm:pr-5">
+                    {t("home.ctaContact")}
+                  </a>
+                  <LocaleLink href="/work" className="btn btn-ghost max-md:bg-void">
+                    {t("home.ctaWork")}
+                  </LocaleLink>
+                </div>
+              </section>
+            </div>
+            <HeroMap className="mt-auto md:hidden" />
           </div>
-          <HeroMap className="md:hidden" />
 
           <StartupsBand />
           <CommerceBand />

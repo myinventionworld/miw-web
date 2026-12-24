@@ -1,0 +1,53 @@
+.earth {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0b2550;
+  box-shadow:
+    0 0 0 1px rgba(150, 200, 255, 0.5),
+    0 0 22px 2px rgba(80, 150, 255, 0.7),
+    0 0 70px 8px rgba(50, 110, 235, 0.4);
+}
+
+.land,
+.clouds,
+.air {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.land {
+  animation: turn 420s linear infinite;
+}
+
+.clouds {
+  animation: turn 330s linear infinite;
+}
+
+/* The shade and the rim stay put while the pictures turn under them. */
+.air {
+  background:
+    radial-gradient(
+      circle,
+      transparent 84%,
+      rgba(142, 190, 240, 0.28) 94%,
+      rgba(176, 214, 250, 0.85) 99.4%
+    ),
+    radial-gradient(circle at 50% 14%, transparent 22%, rgba(2, 5, 16, 0.62) 62%);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .land,
+  .clouds {
+    animation: none;
+  }
+}

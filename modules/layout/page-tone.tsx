@@ -20,13 +20,12 @@ export function HeaderTone() {
     let raf = 0;
     const read = () => {
       raf = 0;
-      let tone = "";
+      let tone = "light";
       document.querySelectorAll<HTMLElement>("[data-band]").forEach((el) => {
         const { top, bottom } = el.getBoundingClientRect();
-        if (top <= 28 && bottom > 28) tone = el.dataset.band ?? "";
+        if (top <= 28 && bottom > 28) tone = el.dataset.band ?? tone;
       });
-      if (tone) root.dataset.tone = tone;
-      else delete root.dataset.tone;
+      root.dataset.tone = tone;
     };
     const queue = () => {
       raf ||= requestAnimationFrame(() => {

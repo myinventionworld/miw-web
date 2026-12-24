@@ -23,7 +23,7 @@ const EYEBROW = "text-small font-semibold text-zinc";
 const HEADLINE =
   "mt-3 text-[clamp(1.9rem,8vw,2.6rem)] leading-[1.06] font-bold tracking-[-0.04em] text-white md:max-w-3xl md:text-[clamp(2.4rem,4vw,3.2rem)]";
 const LEDE = "mt-4 text-copy leading-relaxed text-zinc md:max-w-2xl";
-const BUTTON = "btn w-full sm:w-auto";
+const BUTTON = "btn w-full max-sm:pr-5 sm:w-auto";
 const LINK = "text-lead font-medium text-comet hover:underline";
 
 /** Starts the draw-in once the picture is on screen; with reduced motion it is simply there. */
@@ -36,95 +36,6 @@ function useDrawIn() {
     animationPlayState: seen || reduce ? "running" : "paused",
   });
   return { ref, play };
-}
-
-const MAP = { w: 390, h: 300, r: 320, orbit: 338 };
-const MAP_CY = 170 + MAP.r;
-const limb = (x: number, r: number) =>
-  MAP_CY - Math.sqrt(r * r - (x - MAP.w / 2) ** 2);
-const ORBIT_EDGE = Math.sqrt(MAP.orbit ** 2 - (MAP_CY - MAP.h) ** 2);
-
-const MAP_PINS = [
-  { to: "backend", x: 48, high: false },
-  { to: "commerce", x: 145, high: true },
-  { to: "labs", x: 245, high: true },
-  { to: "transmission", x: 342, high: false },
-] as const;
-
-const MAP_PRODUCTS = [
-  { id: "omnibus", x: 96, r: 5 },
-  { id: "boowie", x: 195, r: 6.5 },
-  { id: "wovie", x: 294, r: 4 },
-];
-
-/** The opening picture on a phone: the planet under the headline, a pin per part of the page. */
-export function HeroMap({ className }: { className?: string }) {
-  const { t } = useTranslation(["common", "stations"]);
-
-  return (
-    <div className={cn("relative w-full overflow-hidden", className)}>
-      <svg
-        viewBox={`0 0 ${MAP.w} ${MAP.h}`}
-        aria-hidden
-        className="block h-auto w-full"
-      >
-        <circle
-          className="cover-moon"
-          cx={MAP.w / 2}
-          cy={MAP_CY}
-          r={MAP.r}
-          fill="var(--color-comet)"
-          style={{ animationDelay: "0.1s" }}
-        />
-        <path
-          d={`M${MAP.w / 2 - ORBIT_EDGE} ${MAP.h} A${MAP.orbit} ${MAP.orbit} 0 0 1 ${MAP.w / 2 + ORBIT_EDGE} ${MAP.h}`}
-          pathLength={1}
-          className="cover-orbit"
-          style={{ animationDelay: "0.3s" }}
-          fill="none"
-          stroke="var(--color-white)"
-          strokeWidth={1.2}
-        />
-        {MAP_PRODUCTS.map((p, i) => (
-          <circle
-            key={p.id}
-            className={cn("cover-planet", `cover-${p.id}`)}
-            cx={p.x}
-            cy={limb(p.x, MAP.orbit)}
-            r={p.r}
-            style={{ animationDelay: `${1.2 + i * 0.15}s` }}
-          />
-        ))}
-      </svg>
-      {MAP_PINS.map(({ to, x, high }, i) => (
-        <a
-          key={to}
-          href={`#${to}`}
-          className="cover-planet group absolute flex w-[25%] -translate-x-1/2 -translate-y-[calc(100%-5px)] flex-col items-center text-center"
-          style={{
-            left: `${(x / MAP.w) * 100}%`,
-            top: `${(limb(x, MAP.orbit) / MAP.h) * 100}%`,
-            animationDelay: `${0.9 + i * 0.12}s`,
-          }}
-        >
-          <span className="bg-void px-1 text-meta leading-tight font-semibold text-white group-hover:text-comet">
-            {to === "transmission" ? t("nav.contact") : t(`stations:${to}.nav`)}
-          </span>
-          <span className="mt-0.5 bg-void px-1 text-label leading-tight text-balance text-zinc">
-            {t(`home.pins.${to}`).replaceAll(" · ", "\u00a0· ")}
-          </span>
-          <span
-            aria-hidden
-            className={cn("mt-1.5 w-px bg-white/30", high ? "h-10" : "h-4")}
-          />
-          <span
-            aria-hidden
-            className="size-2.5 rounded-full border-[1.5px] border-white bg-void"
-          />
-        </a>
-      ))}
-    </div>
-  );
 }
 
 function ProductLine({
