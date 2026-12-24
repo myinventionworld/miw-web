@@ -16,7 +16,7 @@
       },
       {
         "label": "The result",
-        "body": "The second booking is refused on the spot. Target: zero double bookings."
+        "body": "In a test, 50 passengers go for one seat. One gets it, the rest are refused on the spot."
       }
     ]
   },

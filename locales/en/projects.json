@@ -88,22 +88,26 @@
   "omnibus_nss": {
     "category": "Seat booking · team project at CTU FEL",
     "headline": "Two passengers, one seat, no double booking",
-    "openHint": "Pick a seat",
+    "openHint": "Watch the live map",
     "caseHint": "How the seat lock works",
-    "pitch": "A bus booking system where you pick your seat on a plan of the coach. When two people grab the same seat at the same moment, only one of them gets it.",
+    "pitch": "A bus booking system for routes across Europe. You find a ride on a live map, pick your seat on a plan of the coach and get a boarding pass with a QR code. When two people grab the same seat at the same moment, only one of them gets it.",
     "credit": "Team semester project at CTU FEL by Mykhailo Plokhin and Ivan Shestachenko. A demo, not a real carrier.",
     "metrics": {
-      "overbooking": {
-        "label": "Double bookings",
-        "note": "The design target: the second booking is refused on the spot instead of a cleanup job fixing it later."
+      "race": {
+        "label": "Passengers after one seat",
+        "note": "A test sends 50 bookings for the same seat at the same moment to a real PostgreSQL. One goes through, the other 49 are refused."
       },
-      "lock": {
-        "label": "Seat lock",
-        "note": "A PostgreSQL advisory lock on the trip and seat, taken before the seat is checked (ReservationPassengerRepository)."
+      "hold": {
+        "label": "Seat hold",
+        "note": "The seat is yours while you pay. If the payment does not come, it goes back on sale by itself."
+      },
+      "network": {
+        "label": "Routes in the demo",
+        "note": "Between 124 cities in 26 countries. The timetable and the passengers are generated, and new days are added every hour."
       },
       "deploy": {
         "label": "Runs on",
-        "note": "Containers on a k3s cluster, at the address linked from this page."
+        "note": "One ARM server in Oracle Cloud holds every part. Manifests for k3s with autoscaling are written as well."
       }
     },
     "problem": {
@@ -111,23 +115,25 @@
       "points": [
         "If the app reads a seat and then writes it, two requests can both see it free and both book it.",
         "Overbooking is often repaired afterwards with a nightly job and an apology, instead of being impossible in the first place.",
-        "Passengers and dispatchers need different rights, not the same endpoint behind a different screen."
+        "A seat nobody paid for has to come back on its own, and the money for a cancelled booking must not get lost between services."
       ]
     },
     "design": {
-      "lede": "One service owns reservations and nothing else writes a seat. A contested seat goes through one short transaction that holds a lock on that seat.",
+      "lede": "Every request passes one gateway. Only the booking service writes seats, and payment runs on its own. PostgreSQL has the final word: its change log goes through Kafka, which tells both services what happened.",
       "nodes": {
-        "ingress": "Ingress",
-        "api": "Spring REST API",
-        "rbac": "Roles · JWT",
-        "booking": "Booking service",
-        "routes": "Routes & fleet",
-        "pg": "PostgreSQL · locks"
+        "gateway": "API gateway",
+        "booking": "Search and booking",
+        "payment": "Payment service",
+        "redis": "Redis · deadlines",
+        "pg": "PostgreSQL · locks",
+        "kafka": "Kafka · events"
       },
       "edges": {
-        "rbac-booking": "token",
-        "api-booking": "reserve",
-        "booking-pg": "seat lock"
+        "gateway-booking": "reserve",
+        "gateway-payment": "pay",
+        "booking-redis": "10 min",
+        "booking-pg": "seat lock",
+        "pg-kafka": "changes"
       }
     },
     "solutions": [
@@ -136,16 +142,20 @@
         "why": "A seat is sold for a stretch of the route, and two bookings clash only where their stretches overlap. A unique key cannot express an overlap, so the schema alone would accept the second row. The lock turns check-then-insert into one step for that seat, and other seats keep booking in parallel."
       },
       {
-        "choice": "One write path for reservations",
-        "why": "The timetable, the seat map and the dispatcher only read. With a single writer, \"one seat, one passenger\" is a rule the system can actually check."
+        "choice": "An unpaid seat returns by itself",
+        "why": "The ten-minute deadline sits in Redis and one server claims it, so a seat is released once. If Redis loses its data, the deadlines are rebuilt from the database."
       },
       {
-        "choice": "Roles checked at the endpoint",
-        "why": "Spring Security resolves the role before the handler runs, so a dispatcher action cannot be reached from a passenger URL."
+        "choice": "A refund cannot get lost",
+        "why": "Cancelling a paid booking writes the refund in the same transaction. The payment service picks it up from Kafka and carries it out once, even if the message comes twice."
+      },
+      {
+        "choice": "A map without a map service",
+        "why": "The outlines and roads ship with the page, so opening the map calls no outside service. Coaches are drawn on a canvas and placed by the timetable, not by GPS."
       }
     ],
     "results": {
-      "lede": "Omnibus is a university project with a live demo, not a commercial service. Measured figures are checked in the code; a target is what it is designed for."
+      "lede": "Omnibus is a university project with a live demo, not a commercial service. Card payment is switched off there, so a new booking stops at that step. The demo account already has bookings with tickets."
     },
     "race": {
       "a": "Passenger A books seat 12. The database locks that seat.",
@@ -153,6 +163,25 @@
       "c": "A's booking commits. B is told the seat is taken, not double-booked.",
       "waiting": "waiting",
       "taken": "taken"
+    },
+    "updates": {
+      "lede": "Added in December: a map you can watch, a new home page and a demo account that opens in one click.",
+      "map": {
+        "title": "Every coach on a live map",
+        "body": "The timetable puts each coach on the real road between its stops. Time runs by itself, and you can drag it up to a day ahead."
+      },
+      "ride": {
+        "title": "Ride along",
+        "body": "Pick two cities and the map follows the next coach from stop to stop, with its times, distance and a button to its departures."
+      },
+      "seats": {
+        "title": "Your seat on the plan",
+        "body": "The front row costs a little more, and the total changes the moment you tap. Seats also work from a keyboard and a screen reader."
+      },
+      "ticket": {
+        "title": "A ticket in the phone",
+        "body": "Platforms, times, the driver and a QR code for every passenger. It prints as well."
+      }
     }
   },
   "boowie": {
@@ -525,13 +554,13 @@
     }
   },
   "screens": {
-    "omnibusDesktop": "Omnibus home page: route search over an illustration of a coach driving past Prague",
-    "omnibusFlowStart": "Omnibus home page, signed in: route search over an illustration of a coach driving past Prague",
-    "omnibusMobile": "Omnibus on a phone: journey details for route 501 from Prague to Brno",
-    "omnibusResults": "Omnibus search results: seven trips from Prague to Brno on 29 October, with times, price per seat and free seats",
-    "omnibusBooking": "Omnibus booking page: passenger name, the seat map of the coach and a booking summary with a countdown",
-    "omnibusSeats": "Omnibus seat map on a phone: free, taken and panoramic seats row by row",
-    "omnibusHomeMobile": "Omnibus home page on a phone: route search and popular routes from the Czech Republic",
+    "omnibusDesktop": "Omnibus home page: route search over a coach driving past Prague, with featured trips below",
+    "omnibusFlowStart": "Omnibus home page, signed in: route search over a coach driving past Prague, with featured routes below",
+    "omnibusMobile": "Omnibus on a phone: journey details for route 501 from Prague to Brno with the ride on a map",
+    "omnibusResults": "Omnibus search results: trips from Prague to Brno on 30 December for two, with times, price per seat and free seats",
+    "omnibusBooking": "Omnibus booking page: the seat plan with seats 3 and 4 chosen and the total for two passengers",
+    "omnibusSeats": "Omnibus seat plan on a phone: seats 3 and 4 in the panoramic front row are chosen",
+    "omnibusHomeMobile": "Omnibus home page on a phone: route search and featured trips",
     "boowieStore": "Boowie store: free classics, from Jane Eyre and A Christmas Carol to Moby Dick, each with its format",
     "boowieBook": "A book's card in the Boowie store: Flatland with its rating, genres, description and a button to download it to the library",
     "boowieReading": "Boowie's Reading tab: A Christmas Carol at 3%, with buttons to continue reading or listen and the audiobook in the mini player",
@@ -552,6 +581,9 @@
     "wovieFilm": "Wovie film page: poster, TMDB score, Rotten Tomatoes rating, genres and running time",
     "wovieFilmHero": "Wovie film page for Project Hail Mary: poster, title, TMDB rating and genres over the film's backdrop",
     "wovieTrailer": "Wovie trailer player on a film page",
-    "wovieSignup": "Wovie sign-up: avatar, username, email and password, with Google and Apple sign-in"
+    "wovieSignup": "Wovie sign-up: avatar, username, email and password, with Google and Apple sign-in",
+    "omnibusMap": "Omnibus route map of Europe: more than a hundred coaches on the road in the evening, with the next departures and a time slider",
+    "omnibusRide": "Omnibus map on a phone: a coach on its way from Prague to Budapest and its stops with times",
+    "omnibusTicket": "Omnibus boarding ticket on a phone: Prague to Vienna, platforms, and a QR code for the passenger"
   }
 }

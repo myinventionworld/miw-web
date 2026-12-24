@@ -21,8 +21,11 @@ import omnibusDesktop from "../screens/omnibus-desktop.webp";
 import omnibusFlowStart from "../screens/omnibus-flow-start.webp";
 import omnibusHomeMobile from "../screens/omnibus-home-mobile.webp";
 import omnibusMobile from "../screens/omnibus-mobile.webp";
+import omnibusMap from "../screens/omnibus-map.webp";
 import omnibusResults from "../screens/omnibus-results.webp";
+import omnibusRide from "../screens/omnibus-ride.webp";
 import omnibusSeats from "../screens/omnibus-seats.webp";
+import omnibusTicket from "../screens/omnibus-ticket.webp";
 import wovieFilm from "../screens/wovie-film.webp";
 import wovieFilmHero from "../screens/wovie-film-hero.webp";
 import wovieHome from "../screens/wovie-home.webp";
@@ -61,6 +64,9 @@ const SHOTS = {
   omnibusBooking: omnibusBooking,
   omnibusSeats: omnibusSeats,
   omnibusHomeMobile: omnibusHomeMobile,
+  omnibusMap: omnibusMap,
+  omnibusRide: omnibusRide,
+  omnibusTicket: omnibusTicket,
   boowieStore: boowieStore,
   boowieBook: boowieBook,
   boowieReading: boowieReading,
@@ -114,23 +120,28 @@ const BY_PROJECT: Record<
     /** A scroll story for the Work page: one screen per step, its copy under
      *  `projects:<id>.story.<key>`. */
     story?: { shot: ShotId; key: string }[];
-    updates?: { shots: ShotId[]; key: string }[];
+    /** `video` plays over the first shot, on the phone itself. */
+    updates?: { shots: ShotId[]; key: string; video?: LoopVideo }[];
+    /** The one update that needs the width of a window. Phones leave it out. */
+    wideUpdate?: { shot: ShotId; key: string; video: LoopVideo };
     /** A silent screen recording laid over the main window's screenshot, in
      *  `public/screens/`. Its first frame should be that screenshot. */
     video?: LoopVideo;
   }
 > = {
   omnibus: {
-    // The still is the first frame of the recording: a whole booking, from
-    // the search on the home page to the boarding pass.
+    // The still is the first frame of the recording: the home page, a ride
+    // picked on the live map, its departures and a seat.
     desktop: "omnibusFlowStart",
-    phones: ["omnibusSeats", "omnibusHomeMobile", "omnibusMobile"],
+    phones: ["omnibusRide", "omnibusSeats", "omnibusHomeMobile", "omnibusMobile"],
     windows: ["omnibusResults", "omnibusBooking"],
-    built: ["omnibusSeats"],
-    video: {
-      mp4: "/screens/omnibus-flow.mp4",
-      webm: "/screens/omnibus-flow.webm",
-    },
+    video: { mp4: "/screens/omnibus-tour.mp4" },
+    wideUpdate: { shot: "omnibusMap", key: "map", video: { mp4: "/screens/omnibus-map.mp4" } },
+    updates: [
+      { shots: ["omnibusRide"], key: "ride", video: { mp4: "/screens/omnibus-ride.mp4" } },
+      { shots: ["omnibusSeats"], key: "seats", video: { mp4: "/screens/omnibus-seats.mp4" } },
+      { shots: ["omnibusTicket"], key: "ticket", video: { mp4: "/screens/omnibus-ticket.mp4" } },
+    ],
   },
   boowie: {
     phones: ["boowieReading", "boowieReader", "boowiePlayer"],
@@ -319,14 +330,11 @@ export function ProductShots({
     );
   }
 
-  // A case study shows its `built` screen further down, under "How it is
-  // built", so here the window leans on another phone and the swipe row leaves
-  // that screen out. The Work page has no such section and leads with it.
-  const built = set.built ?? [];
-  const others =
-    gallery && built.length
-      ? set.phones.filter((id) => !built.includes(id)).map((id) => shot(id, t))
-      : phones;
+  // A case study plays some of these screens further down, under "What's
+  // new", so here the window leans on another phone and the swipe row leaves
+  // them out. The Work page has no such section and leads with them.
+  const later = gallery ? (set.updates ?? []).flatMap((u) => u.shots) : [];
+  const others = set.phones.filter((id) => !later.includes(id)).map((id) => shot(id, t));
   const lead = others[0] ?? phones[0];
   const windows = gallery ? (set.windows ?? []).map((id) => shot(id, t)) : [];
 
@@ -496,10 +504,33 @@ export function UpdateShots({
   project: ProjectCase;
   t: Translate;
 }) {
-  const items = BY_PROJECT[project.slug]?.updates;
+  const { updates: items, wideUpdate: wide } = BY_PROJECT[project.slug] ?? {};
   if (!items?.length) return null;
+  const copy = (key: string) => (
+    <>
+      <h3 className="text-copy leading-snug font-semibold text-white">
+        {t(`projects:${project.id}.updates.${key}.title`)}
+      </h3>
+      <p className="mt-2 text-body leading-relaxed text-zinc">
+        {t(`projects:${project.id}.updates.${key}.body`)}
+      </p>
+    </>
+  );
   return (
-    <div className="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pt-2 pb-6 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-16 md:overflow-visible md:px-0 lg:grid-cols-3">
+    <>
+      {wide && (
+        <Reveal className="mb-20 hidden md:block">
+          <figure>
+            <BrowserFrame
+              shot={shot(wide.shot, t)}
+              host={project.host}
+              overlay={<WindowVideo video={wide.video} />}
+            />
+            <figcaption className="mt-6 max-w-2xl">{copy(wide.key)}</figcaption>
+          </figure>
+        </Reveal>
+      )}
+      <div className="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pt-2 pb-6 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-16 md:overflow-visible md:px-0 lg:grid-cols-3">
       {items.map((u, i) => {
         const shots = u.shots.map((id) => shot(id, t));
         return (
@@ -519,21 +550,16 @@ export function UpdateShots({
                 <PhoneFrame
                   shot={shots[0]}
                   className="mx-auto w-full max-w-[250px]"
+                  overlay={u.video && <WindowVideo video={u.video} />}
                 />
               )}
-              <figcaption className="mt-6 md:mx-auto md:max-w-[300px]">
-                <h3 className="text-copy leading-snug font-semibold text-white">
-                  {t(`projects:${project.id}.updates.${u.key}.title`)}
-                </h3>
-                <p className="mt-2 text-body leading-relaxed text-zinc">
-                  {t(`projects:${project.id}.updates.${u.key}.body`)}
-                </p>
-              </figcaption>
+              <figcaption className="mt-6 md:mx-auto md:max-w-[300px]">{copy(u.key)}</figcaption>
             </figure>
           </Reveal>
         );
       })}
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -542,8 +568,7 @@ export function hasBuiltShot(project: ProjectCase) {
 }
 
 /** The screen that shows the mechanism a case study's "How it is built" is
- *  about: Boowie's same book read and then listened, one place for both;
- *  Omnibus's seat map, the thing two passengers race for. */
+ *  about: Boowie's same book read and then listened, one place for both. */
 export function BuiltShot({
   project,
   t,

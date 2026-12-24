@@ -88,22 +88,26 @@
   "omnibus_nss": {
     "category": "Rezervace míst · týmový projekt na ČVUT FEL",
     "headline": "Dva cestující, jedno místo, žádná dvojí rezervace",
-    "openHint": "Vybrat místo",
+    "openHint": "Podívat se na živou mapu",
     "caseHint": "Jak funguje zámek místa",
-    "pitch": "Rezervační systém autobusů, kde si místo vyberete na plánku autobusu. Když dva lidé sáhnou po stejném místě ve stejnou chvíli, dostane ho jen jeden.",
+    "pitch": "Rezervační systém autobusů po celé Evropě. Spoj najdete na živé mapě, místo si vyberete na plánku autobusu a dostanete palubní lístek s QR kódem. Když dva lidé sáhnou po stejném místě ve stejnou chvíli, dostane ho jen jeden.",
     "credit": "Týmový semestrální projekt na ČVUT FEL, autoři Mykhailo Plokhin a Ivan Shestachenko. Je to demo, ne skutečný dopravce.",
     "metrics": {
-      "overbooking": {
-        "label": "Dvojí rezervace",
-        "note": "Cíl návrhu: druhá rezervace je odmítnuta hned, ne dodatečně nočním skriptem."
+      "race": {
+        "label": "Cestujících na jedno místo",
+        "note": "Test pošle do skutečné PostgreSQL 50 rezervací na stejné místo ve stejnou chvíli. Projde jedna, zbylých 49 je odmítnuto."
       },
-      "lock": {
-        "label": "Zámek místa",
-        "note": "Advisory zámek PostgreSQL na spoj a místo, který se vezme před kontrolou místa (ReservationPassengerRepository)."
+      "hold": {
+        "label": "Držení místa",
+        "note": "Než zaplatíte, místo je vaše. Když platba nepřijde, samo se vrátí do prodeje."
+      },
+      "network": {
+        "label": "Linek v demu",
+        "note": "Mezi 124 městy ve 26 zemích. Jízdní řád a cestující jsou vygenerovaní, nové dny přibývají každou hodinu."
       },
       "deploy": {
         "label": "Běží na",
-        "note": "Kontejnery na clusteru k3s, adresa je v odkazu na této stránce."
+        "note": "Všechny části jsou na jednom ARM serveru v Oracle Cloud. Manifesty pro k3s s automatickým škálováním jsou napsané také."
       }
     },
     "problem": {
@@ -111,23 +115,25 @@
       "points": [
         "Když aplikace místo nejdřív přečte a pak zapíše, dva požadavky ho můžou oba vidět volné a oba ho zarezervovat.",
         "Přeprodání se často řeší až dodatečně nočním skriptem a omluvou, místo aby bylo vůbec nemožné.",
-        "Cestující a dispečer potřebují různá práva, ne stejný endpoint za jinou obrazovkou."
+        "Nezaplacené místo se musí vrátit samo a peníze za zrušenou rezervaci se nesmí mezi službami ztratit."
       ]
     },
     "design": {
-      "lede": "Rezervace vlastní jedna služba a nic jiného místa nezapisuje. Sporné místo projde jednou krátkou transakcí, která ho drží zamčené.",
+      "lede": "Každý požadavek projde jednou bránou. Místa zapisuje jen rezervační služba a platby běží zvlášť. Poslední slovo má PostgreSQL: její záznam změn jde přes Kafku, ze které se obě služby dozví, co se stalo.",
       "nodes": {
-        "ingress": "Ingress",
-        "api": "Spring REST API",
-        "rbac": "Role · JWT",
-        "booking": "Rezervační služba",
-        "routes": "Trasy a vozový park",
-        "pg": "PostgreSQL · zámky"
+        "gateway": "API brána",
+        "booking": "Hledání a rezervace",
+        "payment": "Platební služba",
+        "redis": "Redis · lhůty",
+        "pg": "PostgreSQL · zámky",
+        "kafka": "Kafka · události"
       },
       "edges": {
-        "rbac-booking": "token",
-        "api-booking": "rezervace",
-        "booking-pg": "zámek místa"
+        "gateway-booking": "rezervace",
+        "gateway-payment": "platba",
+        "booking-redis": "10 min",
+        "booking-pg": "zámek místa",
+        "pg-kafka": "změny"
       }
     },
     "solutions": [
@@ -136,16 +142,20 @@
         "why": "Místo se prodává na úsek trasy a dvě rezervace se střetnou, jen když se jejich úseky překrývají. Překryv nejde vyjádřit unikátním klíčem, takže samotné schéma by druhý řádek přijalo. Zámek udělá z „ověřit a zapsat“ jeden krok pro to jedno místo a ostatní místa se rezervují souběžně."
       },
       {
-        "choice": "Jedna cesta zápisu pro rezervace",
-        "why": "Jízdní řád, mapa míst i dispečer jen čtou. S jediným zapisovatelem je pravidlo „jedno místo, jeden cestující“ něco, co systém umí skutečně ověřit."
+        "choice": "Nezaplacené místo se vrátí samo",
+        "why": "Desetiminutová lhůta je v Redisu a převezme ji jeden server, takže se místo uvolní právě jednou. Když Redis přijde o data, lhůty se obnoví z databáze."
       },
       {
-        "choice": "Role ověřené na endpointu",
-        "why": "Spring Security určí roli dřív, než se spustí handler, takže akce dispečera není dostupná z URL cestujícího."
+        "choice": "Vrácení peněz se neztratí",
+        "why": "Zrušení zaplacené rezervace zapíše vrácení peněz ve stejné transakci. Platební služba si ho vezme z Kafky a provede ho jednou, i když zpráva přijde dvakrát."
+      },
+      {
+        "choice": "Mapa bez mapové služby",
+        "why": "Obrysy i silnice přijdou se stránkou, takže mapa nevolá žádnou cizí službu. Autobusy se kreslí na canvas a stojí tam, kde mají být podle jízdního řádu, ne podle GPS."
       }
     ],
     "results": {
-      "lede": "Omnibus je univerzitní projekt se živým demem, ne komerční služba. Ověřené údaje jsou zkontrolované v kódu; cíl je to, na co je navržen."
+      "lede": "Omnibus je univerzitní projekt se živým demem, ne komerční služba. Platba kartou je v něm vypnutá, takže nová rezervace skončí u tohoto kroku. Demo účet už má rezervace s lístky."
     },
     "race": {
       "a": "Cestující A rezervuje místo 12. Databáze to místo zamkne.",
@@ -153,6 +163,25 @@
       "c": "Rezervace A se uloží. B dostane „místo obsazeno“, ne dvojí rezervaci.",
       "waiting": "čeká",
       "taken": "obsazeno"
+    },
+    "updates": {
+      "lede": "Přibylo v prosinci: mapa, kterou můžete sledovat, nová úvodní stránka a demo účet na jedno kliknutí.",
+      "map": {
+        "title": "Všechny autobusy na živé mapě",
+        "body": "Jízdní řád umístí každý autobus na skutečnou silnici mezi zastávkami. Čas běží sám a dá se posunout až o den dopředu."
+      },
+      "ride": {
+        "title": "Jeďte s autobusem",
+        "body": "Vyberte dvě města a mapa pojede za nejbližším autobusem od zastávky k zastávce, s časy, vzdáleností a tlačítkem k odjezdům."
+      },
+      "seats": {
+        "title": "Vaše místo na plánku",
+        "body": "První řada stojí o něco víc a cena se změní hned po klepnutí. Místa jde vybrat i z klávesnice a se čtečkou obrazovky."
+      },
+      "ticket": {
+        "title": "Lístek v telefonu",
+        "body": "Nástupiště, časy, řidič a QR kód pro každého cestujícího. Dá se i vytisknout."
+      }
     }
   },
   "boowie": {
@@ -525,13 +554,13 @@
     }
   },
   "screens": {
-    "omnibusDesktop": "Úvodní stránka Omnibusu: vyhledání spoje na pozadí ilustrace s autobusem a Prahou",
-    "omnibusFlowStart": "Úvodní stránka Omnibusu po přihlášení: vyhledání spoje na pozadí ilustrace s autobusem a Prahou",
-    "omnibusMobile": "Omnibus v telefonu: detail cesty na lince 501 z Prahy do Brna",
-    "omnibusResults": "Výsledky hledání v Omnibusu: sedm spojů z Prahy do Brna 29. října s časy, cenou za místo a volnými místy",
-    "omnibusBooking": "Rezervace v Omnibusu: jméno cestujícího, plánek míst v autobusu a souhrn objednávky s odpočtem",
-    "omnibusSeats": "Plánek míst Omnibusu v telefonu: volná, obsazená a panoramatická místa po řadách",
-    "omnibusHomeMobile": "Úvodní stránka Omnibusu v telefonu: vyhledání spoje a oblíbené trasy z Česka",
+    "omnibusDesktop": "Úvodní stránka Omnibusu: vyhledání spoje na pozadí autobusu a Prahy, pod ním oblíbené cesty",
+    "omnibusFlowStart": "Úvodní stránka Omnibusu po přihlášení: vyhledání spoje na pozadí autobusu a Prahy, pod ním oblíbené trasy",
+    "omnibusMobile": "Omnibus v telefonu: detail cesty na lince 501 z Prahy do Brna s mapou",
+    "omnibusResults": "Výsledky hledání v Omnibusu: spoje z Prahy do Brna 30. prosince pro dva s časy, cenou za místo a volnými místy",
+    "omnibusBooking": "Rezervace v Omnibusu: plánek autobusu s vybranými místy 3 a 4 a cena pro dva cestující",
+    "omnibusSeats": "Plánek míst Omnibusu v telefonu: vybraná místa 3 a 4 v panoramatické první řadě",
+    "omnibusHomeMobile": "Úvodní stránka Omnibusu v telefonu: vyhledání spoje a oblíbené cesty",
     "boowieStore": "Obchod Boowie: klasika zdarma, od Jany Eyrové a Vánoční koledy po Bílou velrybu, u každé knihy formát",
     "boowieBook": "Karta knihy v obchodě Boowie: Plochozemě s hodnocením, žánry, popisem a tlačítkem pro stažení do knihovny",
     "boowieReading": "Karta Čtu v Boowie: Vánoční koleda na 3 %, tlačítka pro pokračování ve čtení a poslech, audiokniha v mini přehrávači",
@@ -552,6 +581,9 @@
     "wovieFilm": "Stránka filmu ve Wovie: plakát, skóre TMDB, hodnocení Rotten Tomatoes, žánry a délka",
     "wovieFilmHero": "Stránka filmu Project Hail Mary ve Wovie: plakát, název, hodnocení TMDB a žánry na pozadí záběru z filmu",
     "wovieTrailer": "Přehrávač traileru na stránce filmu ve Wovie",
-    "wovieSignup": "Registrace ve Wovie: avatar, uživatelské jméno, e-mail a heslo, přihlášení přes Google a Apple"
+    "wovieSignup": "Registrace ve Wovie: avatar, uživatelské jméno, e-mail a heslo, přihlášení přes Google a Apple",
+    "omnibusMap": "Mapa linek Omnibusu: večer je na cestě přes sto autobusů, vedle nejbližší odjezdy a posuvník času",
+    "omnibusRide": "Mapa Omnibusu v telefonu: autobus na cestě z Prahy do Budapešti a jeho zastávky s časy",
+    "omnibusTicket": "Palubní lístek Omnibusu v telefonu: Praha – Vídeň, nástupiště a QR kód cestujícího"
   }
 }

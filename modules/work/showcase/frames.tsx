@@ -65,10 +65,13 @@ export function PhoneFrame({
   shot,
   className,
   sizes = "(min-width: 768px) 260px, 60vw",
+  overlay,
 }: {
   shot: Shot;
   className?: string;
   sizes?: string;
+  /** Laid over the screenshot, same size: the product's own motion. */
+  overlay?: ReactNode;
 }) {
   return (
     <div
@@ -77,13 +80,16 @@ export function PhoneFrame({
         className,
       )}
     >
-      <Image
-        src={shot.src}
-        alt={shot.alt}
-        sizes={sizes}
-        quality={90}
-        className="block h-auto w-full rounded-[2.1rem]"
-      />
+      <div className="relative overflow-hidden rounded-[2.1rem]">
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          sizes={sizes}
+          quality={90}
+          className="block h-auto w-full"
+        />
+        {overlay}
+      </div>
     </div>
   );
 }
