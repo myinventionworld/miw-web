@@ -31,7 +31,7 @@ export function ProductScene({ project, playing }: { project: ProjectCase; playi
         />
         <PhoneFrame
           shot={{ src: omnibusRide, alt: alt("omnibusRide") }}
-          className="absolute right-0 bottom-0 w-[36%] max-md:rounded-[1.6rem] max-md:border-[5px] md:w-[22%]"
+          className="absolute right-0 bottom-0 w-[36%] md:w-[22%]"
         />
       </div>
     );
@@ -50,7 +50,7 @@ export function ProductScene({ project, playing }: { project: ProjectCase; playi
             key={p.id}
             shot={{ src: p.src, alt: alt(p.id) }}
             className={cn(
-              "shrink-0 max-md:rounded-[1.4rem] max-md:border-[4px]",
+              "shrink-0",
               i === 1 ? "w-[38%] md:w-[23.5%]" : "w-[29%] md:w-[19%]",
             )}
           />

@@ -349,7 +349,6 @@ export function ProductsBand() {
                     project={boowie}
                     t={t}
                     index={0}
-                    className="rounded-[2.2rem] border-[6px]"
                   />
                 </Reveal>
                 <Reveal delay={0.1} className="w-1/2 max-w-[220px]">
@@ -357,7 +356,6 @@ export function ProductsBand() {
                     project={boowie}
                     t={t}
                     index={2}
-                    className="rounded-[2.2rem] border-[6px]"
                   />
                 </Reveal>
               </div>

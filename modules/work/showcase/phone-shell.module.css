@@ -1,0 +1,27 @@
+/* Every measure is a share of the phone's own width, so a phone 80px wide and
+   one 300px wide are the same phone. The screen's radius is the body's radius
+   less the bezel: any other pair leaves wedges of black in the corners. The
+   first value of each pair is for browsers without container units. */
+.shell {
+  container-type: inline-size;
+}
+
+.body {
+  padding: 7px;
+  padding: 2.8cqw;
+  border-radius: 2.6rem;
+  border-radius: 16.6cqw;
+  background: #111214;
+}
+
+/* Safari drops the rounded clip while something inside fades or plays;
+   `isolation` and `clip-path` keep it. */
+.screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 2.15rem;
+  border-radius: 13.8cqw;
+  clip-path: inset(0 round 2.15rem);
+  clip-path: inset(0 round 13.8cqw);
+}

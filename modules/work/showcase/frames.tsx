@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
 import { cn } from "@/shared/lib/cn";
+import { PhoneShell } from "./phone-shell";
 
 /**
  * The two device frames every product screenshot sits in. No client code, so
@@ -74,22 +75,15 @@ export function PhoneFrame({
   overlay?: ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        "device-shadow overflow-hidden rounded-[2.6rem] border-[7px] border-[#111214] bg-[#111214]",
-        className,
-      )}
-    >
-      <div className="relative overflow-hidden rounded-[2.1rem]">
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          sizes={sizes}
-          quality={90}
-          className="block h-auto w-full"
-        />
-        {overlay}
-      </div>
-    </div>
+    <PhoneShell className={className}>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        sizes={sizes}
+        quality={90}
+        className="block h-auto w-full"
+      />
+      {overlay}
+    </PhoneShell>
   );
 }

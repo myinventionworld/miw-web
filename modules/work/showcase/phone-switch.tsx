@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/shared/lib/cn";
 import { useIdle } from "@/shared/lib/use-idle";
 import type { Shot } from "./frames";
+import { PhoneShell } from "./phone-shell";
 
 export function PhoneSwitch({
   shots,
@@ -29,13 +30,7 @@ export function PhoneSwitch({
   }, [idle, reduce, shots.length, interval]);
 
   return (
-    <div
-      ref={frame}
-      className={cn(
-        "device-shadow relative overflow-hidden rounded-[2.6rem] border-[7px] border-[#111214] bg-[#111214]",
-        className,
-      )}
-    >
+    <PhoneShell ref={frame} className={className}>
       {shots.map((s, i) => (
         <Image
           key={s.alt}
@@ -45,12 +40,12 @@ export function PhoneSwitch({
           sizes="(min-width: 768px) 300px, 64vw"
           quality={90}
           className={cn(
-            "block h-auto w-full rounded-[2.1rem] transition-opacity duration-700 ease-out",
+            "block h-auto w-full transition-opacity duration-700 ease-out",
             i === 0 ? "relative" : "absolute inset-0",
             i === active ? "opacity-100" : "opacity-0",
           )}
         />
       ))}
-    </div>
+    </PhoneShell>
   );
 }

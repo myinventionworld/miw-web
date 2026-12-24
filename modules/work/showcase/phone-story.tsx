@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/shared/lib/cn";
+import { PhoneShell } from "./phone-shell";
 
 export interface StoryStep {
   src: StaticImageData;
@@ -45,7 +46,7 @@ export function PhoneStory({ steps }: { steps: StoryStep[] }) {
     <div className="grid grid-cols-2 gap-16 text-left">
       <div>
         <div className="sticky top-[14vh]">
-          <div className="device-shadow relative mx-auto w-[300px] overflow-hidden rounded-[2.6rem] border-[7px] border-[#111214] bg-[#111214]">
+          <PhoneShell className="mx-auto w-[300px]">
             {/* The first screen sets the frame's height; the rest stack on it. */}
             {steps.map((s, i) => (
               <Image
@@ -56,13 +57,13 @@ export function PhoneStory({ steps }: { steps: StoryStep[] }) {
                 sizes="300px"
                 quality={90}
                 className={cn(
-                  "block h-auto w-full rounded-[2.1rem] transition-opacity duration-500 ease-out",
+                  "block h-auto w-full transition-opacity duration-500 ease-out",
                   i === 0 ? "relative" : "absolute inset-0",
                   i === active ? "opacity-100" : "opacity-0",
                 )}
               />
             ))}
-          </div>
+          </PhoneShell>
         </div>
       </div>
 

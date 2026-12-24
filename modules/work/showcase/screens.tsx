@@ -34,6 +34,7 @@ import wovieTrailer from "../screens/wovie-trailer.webp";
 import type { ProjectCase } from "../projects";
 import { BrowserFrame, PhoneFrame, type Shot } from "./frames";
 import { PhoneFan } from "./phone-fan";
+import { PhoneShell } from "./phone-shell";
 import { PhoneStory } from "./phone-story";
 import { PhoneSwitch } from "./phone-switch";
 import { Reveal } from "./reveal";
@@ -632,7 +633,7 @@ export function StationPhone({
   return (
     <PhoneFrame
       shot={shot(id, t)}
-      className={cn("rounded-[1.8rem] border-[5px]", className)}
+      className={className}
     />
   );
 }
@@ -658,12 +659,14 @@ export function ProjectThumb({
       className="object-cover object-top"
     />
   ) : (
-    <Image
-      src={s.src}
-      alt={s.alt}
-      sizes="(min-width: 768px) 260px, 60vw"
-      quality={90}
-      className="absolute top-[6%] left-1/2 h-[88%] w-auto -translate-x-1/2 rounded-[14px] border-[3px] border-[#1c1c20]"
-    />
+    <PhoneShell className="absolute top-[6%] left-1/2 aspect-[9/19] h-[88%] -translate-x-1/2">
+      <Image
+        src={s.src}
+        alt={s.alt}
+        sizes="(min-width: 768px) 260px, 60vw"
+        quality={90}
+        className="block h-auto w-full"
+      />
+    </PhoneShell>
   );
 }
