@@ -70,7 +70,7 @@ export function ProductScene({ project, playing }: { project: ProjectCase; playi
         shot={{ src: wovieFilmHero, alt: alt("wovieFilmHero") }}
         host={project.host}
         className="absolute bottom-0 left-0 w-[88%] md:w-[76%]"
-        overlay={<WindowVideo playing={playing} video={{ mp4: "/screens/wovie-hero.mp4", webm: "/screens/wovie-hero.webm" }} />}
+        overlay={<WindowVideo playing={playing} video={{ mp4: "/screens/wovie-hero.mp4" }} />}
       />
     </div>
   );

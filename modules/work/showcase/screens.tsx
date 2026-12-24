@@ -170,7 +170,7 @@ const BY_PROJECT: Record<
     desktop: "wovieFilmHero",
     phones: [],
     windows: ["wovieHome", "wovieTrailer", "wovieSignup"],
-    video: { mp4: "/screens/wovie-hero.mp4", webm: "/screens/wovie-hero.webm" },
+    video: { mp4: "/screens/wovie-hero.mp4" },
   },
 };
 

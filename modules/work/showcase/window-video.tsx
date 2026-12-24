@@ -6,7 +6,23 @@ import { useEffect, useRef, useState } from "react";
 /** A silent screen recording of the product, in `public/screens/`. */
 export interface LoopVideo {
   mp4: string;
-  webm?: string;
+}
+
+const clips = new Map<string, Promise<string>>();
+
+/**
+ * Workers static assets answer a range request with the whole file, and Safari
+ * does not play a video served that way. Read into memory, it plays everywhere.
+ */
+function clip(url: string) {
+  const known = clips.get(url);
+  if (known) return known;
+  const loading = fetch(url)
+    .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(`${res.status} ${url}`))))
+    .then((blob) => URL.createObjectURL(blob));
+  loading.catch(() => clips.delete(url));
+  clips.set(url, loading);
+  return loading;
 }
 
 /**
@@ -45,13 +61,24 @@ export function WindowVideo({ video, playing = true }: { video: LoopVideo; playi
       v.pause();
       return;
     }
+    let wanted = true;
     const wait = started.current ? 0 : 1600;
-    const id = window.setTimeout(() => {
-      started.current = true;
-      v.play().catch(() => {});
+    const id = window.setTimeout(async () => {
+      try {
+        const src = await clip(video.mp4);
+        if (!wanted) return;
+        if (v.src !== src) v.src = src;
+        started.current = true;
+        await v.play();
+      } catch {
+        // The screenshot stays.
+      }
     }, wait);
-    return () => window.clearTimeout(id);
-  }, [inView, playing, reduce]);
+    return () => {
+      wanted = false;
+      window.clearTimeout(id);
+    };
+  }, [inView, playing, reduce, video.mp4]);
 
   useEffect(() => {
     if (shown || !playing) return;
@@ -76,11 +103,6 @@ export function WindowVideo({ video, playing = true }: { video: LoopVideo; playi
       onEnded={() => setShown(false)}
       className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ease-out"
       style={{ opacity: shown && playing ? 1 : 0 }}
-    >
-      {/* H.264 first: every current browser plays it, and for these screen
-          recordings it is the smaller file. */}
-      <source src={video.mp4} type="video/mp4" />
-      {video.webm && <source src={video.webm} type="video/webm" />}
-    </video>
+    />
   );
 }
