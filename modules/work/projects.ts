@@ -131,8 +131,8 @@ export const PROJECTS: ProjectCase[] = [
     status: "live",
     environment: "demo",
     variant: "booking",
-    host: "omnibus.79.72.58.230.nip.io",
-    liveUrl: "https://omnibus.79.72.58.230.nip.io/",
+    host: "omnibus.myinventionworld.com",
+    liveUrl: "https://omnibus.myinventionworld.com/",
     stack: ["Java", "Spring Boot", "PostgreSQL", "Kafka", "Redis", "React", "Docker"],
     metrics: [
       { id: "race", value: "50 : 1", basis: "observed" },
