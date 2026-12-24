@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MIW: weby, produkty a AI nástroje z Prahy",
-    "description": "MIW je sedmičlenný tým v Praze. Děláme weby, e-shopy a automatizaci pro malé firmy, MVP a AI funkce pro startupy a také vlastní produkty."
+    "description": "MIW je sedmičlenný tým z Prahy. Malým firmám děláme weby, e-shopy a automatizaci, startupům MVP a funkce s AI. A k tomu vlastní produkty."
   },
   "brand": {
     "tagline": "MIW Labs · Praha",
@@ -15,43 +15,43 @@
   },
   "nav": {
     "services": "Služby",
-    "work": "Práce",
+    "work": "Projekty",
     "bookCall": "Probrat projekt",
     "contact": "Kontakt",
     "menu": "Menu",
     "language": "Jazyk",
-    "about": "O nás",
-    "aboutUs": "O nás",
+    "about": "O nás",
+    "aboutUs": "O nás",
     "drawer": {
-      "services": "Weby a e-shopy pro malé firmy. MVP a AI funkce pro startupy.",
-      "team": "Sedm lidí v Praze."
+      "services": "Weby a e-shopy pro malé firmy. MVP a funkce s AI pro startupy.",
+      "team": "Sedm lidí v Praze."
     }
   },
   "footer": {
     "back": "Zpět na úvod",
     "legal": "Právní informace",
     "terms": "Podmínky užívání",
-    "allWork": "Všechny práce",
+    "allWork": "Všechny projekty",
     "copyEmail": "Zkopírovat adresu",
     "copied": "Zkopírováno",
     "replyIn": "Odpovídáme do jednoho pracovního dne."
   },
   "project": {
-    "caseStudy": "Případová studie",
+    "caseStudy": "O projektu",
     "budget": "cíl",
     "measured": "ověřeno",
     "openNamed": "Otevřít {{name}}"
   },
   "home": {
     "titleTop": "Malý tým.",
-    "titleBottom": "Hotový software.",
-    "lede": "Sedm lidí v Praze. Děláme weby, e-shopy a automatizaci pro malé firmy a MVP a AI funkce pro startupy.",
+    "titleBottom": "Dotažený software.",
+    "lede": "Je nás sedm a jsme v Praze. Malým firmám děláme weby, e-shopy a automatizaci, startupům MVP a funkce s AI.",
     "ctaContact": "Probrat projekt",
     "ctaStations": "Co děláme",
-    "ctaWork": "Naše práce",
+    "ctaWork": "Naše projekty",
     "transmissionTitle": "Napište, co potřebujete",
-    "transmissionBody": "Stačí pár řádků. Každou zprávu čte člověk z týmu a odpoví.",
-    "ctaFlight": "Začít let",
+    "transmissionBody": "Stačí pár řádků. Každou zprávu si přečteme a osobně na ni odpovíme.",
+    "ctaFlight": "Vzlétnout",
     "pins": {
       "backend": "Omnibus",
       "commerce": "Web · e-shop · sklad",
@@ -65,19 +65,19 @@
   },
   "notFound": {
     "title": "Tahle stránka na naší mapě není.",
-    "body": "Odkaz je možná starý, nebo je v adrese překlep. Všechno, co děláme, je odsud na jeden klik."
+    "body": "Odkaz je možná starý nebo je v adrese překlep. Zbytek webu máte na jedno kliknutí."
   },
   "cookies": {
     "label": "Cookies",
-    "question": "Cookie pro váš jazyk?",
+    "question": "Uložit jazyk do cookie?",
     "accept": "Ano",
     "decline": "Ne"
   },
   "error": {
     "label": "Chyba",
-    "title": "Něco se pokazilo na naší straně.",
-    "body": "Stránku se nepodařilo zobrazit. Zkuste to znovu, a pokud to nepůjde ani podruhé, zbytek webu je odsud na jedno kliknutí.",
+    "title": "Něco se u nás pokazilo.",
+    "body": "Stránka se nenačetla. Zkuste to znovu. Když to nepomůže, zbytek webu máte na jedno kliknutí.",
     "retry": "Zkusit znovu"
   },
-  "signalLost": "Spojení s 3D scénou se přerušilo. Připojujeme se znovu…"
+  "signalLost": "Ztratili jsme spojení s 3D scénou. Připojujeme se znovu…"
 }

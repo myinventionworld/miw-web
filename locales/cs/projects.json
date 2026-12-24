@@ -15,20 +15,20 @@
       "read": "Číst",
       "listen": "Poslouchat",
       "chapter": "Kap. {{n}}",
-      "position": "Pozice v kapitole",
-      "idle": "> simulace: posuňte pozici a přepněte mezi čtením a poslechem.",
+      "position": "Místo v kapitole",
+      "idle": "> simulace: posuňte jezdec a přepněte mezi čtením a poslechem.",
       "toListen": "> kapitola {{n}}, strana {{page}} z {{pages}} odpovídá audiu v {{at}} z {{total}}. Stejné místo.",
       "toRead": "> kapitola {{n}}, audio v {{at}} odpovídá straně {{page}} z {{pages}}. Stejné místo."
     }
   },
   "status": {
-    "live": "V provozu",
+    "live": "V provozu",
     "beta": "Beta",
     "build": "Ve vývoji",
     "internal": "Interní"
   },
   "environment": {
-    "production": "V provozu",
+    "production": "V provozu",
     "demo": "Živé demo",
     "staging": "Staging",
     "internal": "Interní",
@@ -38,32 +38,32 @@
   "basis": {
     "observed": {
       "label": "Ověřeno",
-      "note": "Ověřeno v kódu nebo na běžící verzi"
+      "note": "Ověřeno v kódu nebo na běžící verzi"
     },
     "target": {
       "label": "Cíl",
-      "note": "Na co je systém navržen, ne naměřený výsledek"
+      "note": "Cíl návrhu, zatím nezměřený"
     }
   },
   "index": {
-    "metaTitle": "Práce · MIW",
-    "metaDescription": "Projekty týmu MIW: rezervace míst v autobusech, offline čtečka a přehrávač audioknih, katalog filmů a e-shop s obuví pro klienta. Co každý dělá a jak je postavený.",
-    "title": "Co jsme postavili",
-    "body": "Ty, které běží, si můžete otevřít a vyzkoušet. U klientského projektu je napsané, v jaké je fázi."
+    "metaTitle": "Projekty · MIW",
+    "metaDescription": "Projekty týmu MIW: rezervace míst v autobusech, offline čtečka s přehrávačem audioknih, katalog filmů a e-shop s obuví pro klienta. Co umí a jak fungují.",
+    "title": "Co jsme vytvořili",
+    "body": "Spuštěné projekty si můžete otevřít a vyzkoušet. U klientského je napsáno, v jaké je fázi."
   },
   "case": {
-    "back": "Všechny práce",
+    "back": "Všechny projekty",
     "diagramAlt": "Schéma architektury",
     "sections": {
       "problem": "Problém",
-      "design": "Jak je to postavené",
+      "design": "Jak to funguje",
       "solutions": "Klíčová rozhodnutí",
-      "solutionsNote": "Každé rozhodnutí a alternativa, kterou porazilo.",
+      "solutionsNote": "Co jsme zvolili a proč.",
       "results": "Čísla",
       "changes": "Co se změní",
-      "changesNote": "Stejná práce teď a se systémem.",
+      "changesNote": "Stejná práce teď a se systémem.",
       "stages": "Etapy",
-      "stagesNote": "Další etapa začne, až předchozí splní podmínky přechodu.",
+      "stagesNote": "Další etapa začne, až předchozí splní své podmínky.",
       "updates": "Co je nového"
     },
     "table": {
@@ -86,42 +86,42 @@
   "omnibus_nss": {
     "category": "Rezervace míst · týmový projekt na ČVUT FEL",
     "headline": "Dva cestující, jedno místo, žádná dvojí rezervace",
-    "short": "Autobusové jízdenky po Evropě a každý spoj na živé mapě.",
-    "openHint": "Podívat se na živou mapu",
-    "caseHint": "Jak funguje zámek místa",
-    "pitch": "Rezervační systém autobusů po celé Evropě. Spoj najdete na živé mapě, místo si vyberete na plánku autobusu a dostanete palubní lístek s QR kódem. Když dva lidé sáhnou po stejném místě ve stejnou chvíli, dostane ho jen jeden.",
-    "credit": "Týmový semestrální projekt na ČVUT FEL, autoři Mykhailo Plokhin a Ivan Shestachenko. Je to demo, ne skutečný dopravce.",
+    "short": "Jízdenky na autobusy po Evropě a každý spoj na živé mapě.",
+    "openHint": "Otevřít živou mapu",
+    "caseHint": "Jak hlídáme místa",
+    "pitch": "Jízdenky na autobusy po celé Evropě. Spoj najdete na živé mapě, místo si vyberete na plánku autobusu a dostanete jízdenku s QR kódem. Když si dva lidé ve stejnou chvíli vyberou totéž místo, dostane ho jen jeden.",
+    "credit": "Týmový semestrální projekt na ČVUT FEL. Autoři: Mykhailo Plokhin a Ivan Shestachenko. Je to demo, ne skutečný dopravce.",
     "metrics": {
       "race": {
-        "label": "Cestujících na jedno místo",
-        "note": "Test pošle do skutečné PostgreSQL 50 rezervací na stejné místo ve stejnou chvíli. Projde jedna, zbylých 49 je odmítnuto."
+        "label": "Zájemců o jedno místo",
+        "note": "Test pošle do skutečné PostgreSQL naráz 50 rezervací stejného místa. Projde jedna, zbylých 49 dostane odmítnutí."
       },
       "hold": {
-        "label": "Držení místa",
-        "note": "Než zaplatíte, místo je vaše. Když platba nepřijde, samo se vrátí do prodeje."
+        "label": "Držíme místo",
+        "note": "Dokud platíte, je místo vaše. Když platba nepřijde, samo se vrátí do prodeje."
       },
       "network": {
-        "label": "Linek v demu",
-        "note": "Mezi 124 městy ve 26 zemích. Jízdní řád a cestující jsou vygenerovaní, nové dny přibývají každou hodinu."
+        "label": "Linek v demu",
+        "note": "Mezi 124 městy ve 26 zemích. Jízdní řád i cestující jsou vygenerovaní, nové dny přibývají každou hodinu."
       },
       "deploy": {
         "label": "Běží na",
-        "note": "Všechny části jsou na jednom ARM serveru v Oracle Cloud. Manifesty pro k3s s automatickým škálováním jsou napsané také."
+        "note": "Všechno běží na jednom ARM serveru v Oracle Cloud. Napsané jsou i manifesty pro k3s s automatickým škálováním."
       }
     },
     "problem": {
-      "lede": "Rezervační systémy selhávají přesně ve chvíli, kdy dva lidé chtějí totéž ve stejný okamžik. A to je zároveň chvíle, kdy firma vydělává.",
+      "lede": "Rezervační systémy selhávají, když dva lidé chtějí totéž ve stejnou chvíli. Tedy přesně tehdy, když firma vydělává.",
       "points": [
-        "Když aplikace místo nejdřív přečte a pak zapíše, dva požadavky ho můžou oba vidět volné a oba ho zarezervovat.",
-        "Přeprodání se často řeší až dodatečně nočním skriptem a omluvou, místo aby bylo vůbec nemožné.",
-        "Nezaplacené místo se musí vrátit samo a peníze za zrušenou rezervaci se nesmí mezi službami ztratit."
+        "Když aplikace místo nejdřív ověří a až pak zapíše, dva požadavky ho můžou vidět volné a oba ho zaberou.",
+        "Dvojí prodej se často řeší až dodatečně, nočním skriptem a omluvou. Lepší je, když vůbec nemůže nastat.",
+        "Nezaplacené místo se musí samo vrátit do prodeje a peníze za zrušenou rezervaci se nesmí mezi službami ztratit."
       ]
     },
     "design": {
-      "lede": "Každý požadavek projde jednou bránou. Místa zapisuje jen rezervační služba a platby běží zvlášť. Poslední slovo má PostgreSQL: její záznam změn jde přes Kafku, ze které se obě služby dozví, co se stalo.",
+      "lede": "Všechny požadavky jdou přes jednu bránu. Místa zapisuje jen rezervační služba, platby běží zvlášť. Poslední slovo má PostgreSQL: její záznam změn putuje přes Kafku, takže se obě služby dozvědí, co se stalo.",
       "nodes": {
         "gateway": "API brána",
-        "booking": "Hledání a rezervace",
+        "booking": "Hledání a rezervace",
         "payment": "Platební služba",
         "redis": "Redis · lhůty",
         "pg": "PostgreSQL · zámky",
@@ -130,196 +130,196 @@
       "edges": {
         "gateway-booking": "rezervace",
         "gateway-payment": "platba",
-        "booking-redis": "10 min",
+        "booking-redis": "10 min",
         "booking-pg": "zámek místa",
         "pg-kafka": "změny"
       }
     },
     "solutions": [
       {
-        "choice": "Zamknout sporné místo",
-        "why": "Místo se prodává na úsek trasy a dvě rezervace se střetnou, jen když se jejich úseky překrývají. Překryv nejde vyjádřit unikátním klíčem, takže samotné schéma by druhý řádek přijalo. Zámek udělá z „ověřit a zapsat“ jeden krok pro to jedno místo a ostatní místa se rezervují souběžně."
+        "choice": "Zamknout místo, dokud se rezervuje",
+        "why": "Místo se prodává na úsek trasy a dvě rezervace si překážejí, jen když se úseky překrývají. Unikátní klíč to neohlídá, databáze by druhou rezervaci přijala. Zámek spojí ověření a zápis do jednoho kroku a ostatní místa se mezitím rezervují dál."
       },
       {
         "choice": "Nezaplacené místo se vrátí samo",
-        "why": "Desetiminutová lhůta je v Redisu a převezme ji jeden server, takže se místo uvolní právě jednou. Když Redis přijde o data, lhůty se obnoví z databáze."
+        "why": "Desetiminutová lhůta je v Redisu a vyřídí ji vždy jen jeden server, takže se místo uvolní právě jednou. Když Redis přijde o data, lhůty se obnoví z databáze."
       },
       {
-        "choice": "Vrácení peněz se neztratí",
-        "why": "Zrušení zaplacené rezervace zapíše vrácení peněz ve stejné transakci. Platební služba si ho vezme z Kafky a provede ho jednou, i když zpráva přijde dvakrát."
+        "choice": "Vrácené peníze se neztratí",
+        "why": "Při zrušení zaplacené rezervace se vrácení peněz zapíše ve stejné transakci. Platební služba ho převezme z Kafky a provede jen jednou, i když zpráva přijde dvakrát."
       },
       {
-        "choice": "Mapa bez mapové služby",
-        "why": "Obrysy i silnice přijdou se stránkou, takže mapa nevolá žádnou cizí službu. Autobusy se kreslí na canvas a stojí tam, kde mají být podle jízdního řádu, ne podle GPS."
+        "choice": "Mapa bez cizí služby",
+        "why": "Obrysy i silnice se načtou se stránkou, takže mapa žádnou cizí službu nevolá. Autobusy se kreslí na canvas a jsou tam, kde mají být podle jízdního řádu, ne podle GPS."
       }
     ],
     "results": {
-      "lede": "Omnibus je univerzitní projekt se živým demem, ne komerční služba. Platba kartou je v něm vypnutá, takže nová rezervace skončí u tohoto kroku. Demo účet už má rezervace s lístky."
+      "lede": "Omnibus je univerzitní projekt se živým demem, ne komerční služba. Platba kartou je v něm vypnutá, takže nová rezervace skončí u tohoto kroku. Hotové rezervace s jízdenkami najdete v demo účtu."
     },
     "race": {
-      "a": "Cestující A rezervuje místo 12. Databáze to místo zamkne.",
-      "b": "Cestující B ve stejnou chvíli chce místo 12 a čeká, až se zámek uvolní.",
-      "c": "Rezervace A se uloží. B dostane „místo obsazeno“, ne dvojí rezervaci.",
+      "a": "Cestující A rezervuje místo 12. Databáze to místo zamkne.",
+      "b": "Cestující B si ve stejnou chvíli vybere místo 12 a čeká, až se zámek uvolní.",
+      "c": "Rezervace A se uloží. B se dozví, že je místo obsazené, a dvojí rezervace nevznikne.",
       "waiting": "čeká",
       "taken": "obsazeno"
     },
     "updates": {
-      "lede": "Přibylo v prosinci: mapa, kterou můžete sledovat, nová úvodní stránka a demo účet na jedno kliknutí.",
+      "lede": "Novinky z prosince: mapa, kterou můžete sledovat, nová úvodní stránka a demo účet na jedno kliknutí.",
       "map": {
         "title": "Všechny autobusy na živé mapě",
-        "body": "Jízdní řád umístí každý autobus na skutečnou silnici mezi zastávkami. Čas běží sám a dá se posunout až o den dopředu."
+        "body": "Každý autobus jede po skutečné silnici a je tam, kde má být podle jízdního řádu. Čas běží sám a můžete ho posunout až o den dopředu."
       },
       "ride": {
-        "title": "Jeďte s autobusem",
-        "body": "Vyberte dvě města a mapa pojede za nejbližším autobusem od zastávky k zastávce, s časy, vzdáleností a tlačítkem k odjezdům."
+        "title": "Svezte se s autobusem",
+        "body": "Vyberte dvě města a mapa pojede s nejbližším autobusem od zastávky k zastávce. Vedle jsou časy, vzdálenost a tlačítko k odjezdům."
       },
       "seats": {
         "title": "Vaše místo na plánku",
-        "body": "První řada stojí o něco víc a cena se změní hned po klepnutí. Místa jde vybrat i z klávesnice a se čtečkou obrazovky."
+        "body": "První řada stojí o něco víc a cena se hned přepočítá. Místo vyberete i z klávesnice nebo se čtečkou obrazovky."
       },
       "ticket": {
-        "title": "Lístek v telefonu",
-        "body": "Nástupiště, časy, řidič a QR kód pro každého cestujícího. Dá se i vytisknout."
+        "title": "Jízdenka v telefonu",
+        "body": "Nástupiště, časy, řidič a QR kód pro každého cestujícího. Můžete si ji i vytisknout."
       }
     }
   },
   "boowie": {
-    "category": "Čtečka a přehrávač audioknih · osobní projekt",
-    "headline": "Knihy a audioknihy v jedné aplikaci, i offline",
-    "short": "Začněte číst a pokračujte v poslechu od stejného místa.",
+    "category": "Čtečka a přehrávač audioknih · osobní projekt",
+    "headline": "Knihy a audioknihy v jedné aplikaci, i bez internetu",
+    "short": "Začněte číst a pak poslouchejte od stejného místa.",
     "openHint": "Začít číst",
-    "caseHint": "Jak funguje offline",
-    "pitch": "Čte EPUB, FB2 a PDF a přehrává audioknihy MP3 a M4B. Knihy zůstávají v telefonu a otevřou se bez internetu; vestavěný obchod nabízí 82 knih zdarma. Stránky se otáčejí jako papírové, při čtení hrají zvuky a rok v knihách přichází jako příběhy ke sdílení.",
-    "credit": "Osobní projekt Mykhaila Plokhina. Instaluje se z prohlížeče na Androidu i iPhonu.",
+    "caseHint": "Jak funguje bez internetu",
+    "pitch": "Čte EPUB, FB2 a PDF a přehrává audioknihy MP3 a M4B. Knihy zůstávají v telefonu a otevřou se i bez internetu, ve vestavěném obchodě je jich 82 zdarma. Stránky se otáčejí jako papírové, ke čtení si pustíte déšť nebo krb a shrnutí roku můžete sdílet.",
+    "credit": "Osobní projekt Mykhaila Plokhina. Na Android i iPhone se instaluje z prohlížeče.",
     "metrics": {
       "formats": {
         "label": "Formáty",
-        "note": "EPUB, FB2, PDF, MP3 a M4B, plus jejich ZIP archivy."
+        "note": "EPUB, FB2, PDF, MP3, M4B a ZIP archivy s nimi."
       },
       "store": {
         "label": "Knih zdarma",
-        "note": "Volná díla v ruštině a angličtině ve vestavěném obchodě, čtyři z nich jako audioknihy namluvené hlasem RHVoice."
+        "note": "Volná díla v ruštině a angličtině. Čtyři z nich jsou audioknihy namluvené hlasem RHVoice."
       },
       "offline": {
         "label": "Funguje",
-        "note": "Service worker ukládá aplikaci do mezipaměti a knihy jsou uložené v zařízení."
+        "note": "Aplikaci drží v mezipaměti service worker, knihy jsou uložené v zařízení."
       },
       "sounds": {
         "label": "Zvuky ke čtení",
-        "note": "Déšť, bouřka, krb, moře, les, letní noc a vlak, syntetizované v zařízení ze šumu, bez zvukových souborů."
+        "note": "Déšť, bouřka, krb, moře, les, letní noc a vlak. Zařízení je vytváří samo ze šumu, bez zvukových souborů."
       },
       "achievements": {
         "label": "Úspěchy",
-        "note": "Odznaky s úrovněmi, dva z nich tajné, spočítané v zařízení ze statistik čtení."
+        "note": "Odznaky s úrovněmi, dva z nich tajné. Počítají se v zařízení ze statistik čtení."
       }
     },
     "problem": {
-      "lede": "Většina čteček zvládne buď text, nebo audio, chce účet, nebo se rozbije na skutečných souborech: divná kódování, zazipované složky, MP3 bez kapitol.",
+      "lede": "Většina čteček umí buď text, nebo audio, chce účet nebo si neporadí se skutečnými soubory: s divným kódováním, zazipovanými složkami, MP3 bez kapitol.",
       "points": [
-        "Ruské FB2 soubory bývají ve windows-1251 nebo koi8-r a často špatně označené.",
-        "Audiokniha je obvykle složka souborů nebo ZIP z aplikace Soubory na iPhonu.",
-        "Číst a poslouchat stejnou knihu znamená udržet v souladu dvě pozice."
+        "Ruské FB2 bývají ve windows-1251 nebo koi8-r a v souboru je to často uvedené špatně.",
+        "Audiokniha bývá složka souborů nebo ZIP z aplikace Soubory na iPhonu.",
+        "Když knihu čtete i posloucháte, máte dvě záložky a ty musí souhlasit."
       ]
     },
     "design": {
-      "lede": "Všechno běží v zařízení; účet je nepovinný a jen přenáší knihovnu a statistiky do vašich dalších zařízení. Soubory procházejí stejnými parsery, ať přijdou z telefonu, nebo z obchodu; záznamy jdou do IndexedDB, velké soubory do soukromého souborového systému prohlížeče.",
+      "lede": "Všechno běží v zařízení. Účet je nepovinný, jen přenáší knihovnu a statistiky do vašich dalších zařízení. Soubory z telefonu i z obchodu se zpracují stejně. Záznamy se ukládají do IndexedDB, velké soubory do soukromého souborového systému prohlížeče.",
       "nodes": {
         "files": "Soubory · složky · ZIP",
         "store": "Vestavěný obchod",
         "parsers": "Parsery",
         "dexie": "IndexedDB",
         "opfs": "Soukromý FS",
-        "reader": "Čtečka a přehrávač",
+        "reader": "Čtečka a přehrávač",
         "sw": "Service worker"
       },
       "edges": {}
     },
     "solutions": [
       {
-        "choice": "Zpracovat knihy v zařízení",
-        "why": "Kniha se otevře a čte bez internetu i bez účtu. Přihlášení je nepovinné a jen přenáší knihovnu, rozečtená místa a statistiky do vašich dalších zařízení."
+        "choice": "Zpracovat knihy v zařízení",
+        "why": "Knihu otevřete a čtete bez internetu i bez účtu. Přihlášení je nepovinné, jen přenáší knihovnu, rozečtená místa a statistiky do vašich dalších zařízení."
       },
       {
-        "choice": "Streamované čtení ZIPu",
-        "why": "Složka audioknihy zazipovaná na iPhonu může mít gigabajty. Čtení položek jako proud je nedrží v paměti, a to ani u archivů ZIP64 a ruských názvů souborů."
+        "choice": "Číst ZIP po částech",
+        "why": "Složka audioknihy zazipovaná na iPhonu může mít gigabajty. Archiv se čte postupně a nezabírá paměť, i když je to ZIP64 nebo má ruské názvy souborů."
       },
       {
-        "choice": "Velké soubory v soukromém souborovém systému",
-        "why": "Origin Private File System pojme velké soubory bez limitů starších úložišť; starší iOS Safari se vrátí k IndexedDB."
+        "choice": "Velké soubory v soukromém souborovém systému",
+        "why": "Origin Private File System uloží velké soubory bez limitů starších úložišť. Ve starším Safari na iOS místo něj slouží IndexedDB."
       },
       {
-        "choice": "Jedna pozice pro text i audio",
-        "why": "Když má kniha zvukovou verzi, přepnutí přenese místo podle kapitoly a podle toho, jak daleko v ní jste byli."
+        "choice": "Jedna záložka pro text i audio",
+        "why": "Když má kniha i zvukovou verzi, po přepnutí jste ve stejné kapitole a zhruba na stejném místě."
       },
       {
-        "choice": "Zvuky syntetizované, ne nahrané",
-        "why": "Každý zvuk je filtrovaný šum a drobné události: kapky, praskání, vlny, spoje kolejí. Web worker z nich vyrobí smyčku o délce 20 až 40 sekund, jejíž konec přechází do začátku. Nic se nestahuje a funguje to offline."
+        "choice": "Zvuky vytvořené, ne nahrané",
+        "why": "Každý zvuk je filtrovaný šum a drobnosti navíc: kapky, praskání, vlny, spoje kolejí. Web worker z nich složí smyčku dlouhou 20 až 40 sekund, jejíž konec plynule přejde do začátku. Nic se nestahuje a funguje to i offline."
       },
       {
         "choice": "Stránka se ohne tam, kde ji držíte",
-        "why": "List se ohýbá podél čáry v polovině mezi rohem a prstem, s rubem a stínem ohybu na další stránce. Pustíte-li ho za čtvrtinou, otočí se; jinak spadne zpět."
+        "why": "List se ohýbá v polovině mezi rohem a prstem a nad další stránkou je vidět jeho rub a stín. Když ho pustíte za čtvrtinou, otočí se. Jinak se vrátí zpět."
       },
       {
-        "choice": "Všechno spočítané z jedněch denních záznamů",
-        "why": "Mapa čtení, úspěchy i roční shrnutí vycházejí ze stejných záznamů po dnech a knihách. Nic navíc se neukládá ani nesynchronizuje a všechna zařízení účtu ukazují totéž."
+        "choice": "Všechny statistiky ze stejných záznamů",
+        "why": "Mapa čtení, úspěchy i roční shrnutí se počítají ze stejných záznamů o dnech a knihách. Nic navíc se neukládá ani nesynchronizuje a čísla sedí na všech zařízeních účtu."
       },
       {
-        "choice": "Obrázky kreslené v telefonu",
-        "why": "Sdílená pasáž i shrnutí roku se kreslí v canvasu a předají se systémové nabídce sdílení. Nikam se nenahrávají."
+        "choice": "Obrázky kreslí sám telefon",
+        "why": "Citát i shrnutí roku se nakreslí v canvasu a předají do nabídky sdílení. Nikam se nenahrávají."
       }
     ],
     "results": {
-      "lede": "Boowie běží: otevřete ho v telefonu a přidejte na plochu. Každý údaj tady je ověřený v kódu nebo v běžící aplikaci."
+      "lede": "Boowie už běží: otevřete ho v telefonu a přidejte si ho na plochu. Všechna čísla jsou ověřená v kódu nebo přímo v aplikaci."
     },
     "story": {
       "reader": {
-        "title": "Čtečka, která si pamatuje",
-        "body": "EPUB, FB2 a PDF se otevřou bez internetu, na stránce, kde jste skončili."
+        "title": "Čtečka s dobrou pamětí",
+        "body": "EPUB, FB2 i PDF otevřete bez internetu, přesně tam, kde jste skončili."
       },
       "pageTurn": {
-        "title": "Stránky jako z papíru",
-        "body": "Vezměte stránku za okraj a ohne se tam, kde ji držíte. Prst provází šustění a otočený list měkce dopadne."
+        "title": "Stránky jako z papíru",
+        "body": "Vezměte stránku za okraj a ohne se tam, kde ji držíte. Při otáčení šustí a pak měkce dosedne."
       },
       "sounds": {
         "title": "Zvuky ke čtení",
-        "body": "Déšť, krb, moře nebo vlak, dokud je kniha otevřená. Sedm zvuků se míchá jako posuvníky hlasitosti a vznikají přímo v telefonu, bez zvukových souborů."
+        "body": "Déšť, krb, moře nebo vlak, dokud máte knihu otevřenou. Sedm zvuků si namícháte posuvníky. Telefon je vytváří sám, bez zvukových souborů."
       },
       "player": {
-        "title": "Nebo poslouchejte",
-        "body": "Audioknihy MP3 a M4B s kapitolami, rychlostí přehrávání a časovačem spánku."
+        "title": "Nebo si ji poslechněte",
+        "body": "Audioknihy MP3 a M4B s kapitolami, volbou rychlosti a časovačem spánku."
       }
     },
     "updates": {
-      "lede": "Přibylo v listopadu: to, díky čemu je čtečka jako kniha. Stránky se otáčejí jako papírové, při čtení hrají zvuky, pasáž se promění v obrázek pro přátele a čtení se skládá do mapy, odznaků a roku vyprávěného v příbězích.",
+      "lede": "Novinky z listopadu, díky kterým je aplikace víc jako kniha. Stránky se otáčejí jako papírové, ke čtení hraje déšť nebo krb, citát pošlete jako obrázek a z přečteného vzniká mapa, odznaky a shrnutí roku.",
       "pageTurn": {
-        "title": "Stránky jako z papíru",
-        "body": "Vezměte stránku za okraj a ohne se tam, kde ji držíte, s rubem a stínem. Provází ji šelest, šustění a měkký dopad, vyrobené na místě ze šumu."
+        "title": "Stránky jako z papíru",
+        "body": "Vezměte stránku za okraj a ohne se tam, kde ji držíte, i s rubem a stínem. Šelest, šustění a měkké dosednutí vznikají rovnou ze šumu."
       },
       "sounds": {
         "title": "Zvuky ke čtení",
-        "body": "Déšť, bouřka, krb, moře, les, letní noc a vlak. Zvuk zapnete tažením nahoru, smícháte jich několik a každá kniha začíná v tichu."
+        "body": "Déšť, bouřka, krb, moře, les, letní noc a vlak. Zvuk zapnete tažením nahoru a můžete jich smíchat několik. Každá kniha začíná v tichu."
       },
       "select": {
-        "title": "Slovo vysvětlené, pasáž sdílená",
-        "body": "Označte slovo a nad stránkou se otevře jeho význam z Wikislovníku. Označte větu a stane se z ní obrázek: čtyři vzhledy, tři tvary, nakreslené v telefonu."
+        "title": "Význam slova a citát jako obrázek",
+        "body": "Označte slovo a nad stránkou se otevře jeho význam z Wikislovníku. Označte větu a stane se z ní obrázek: čtyři vzhledy, tři formáty, kreslí ho sám telefon."
       },
       "map": {
-        "title": "Mapa čtení a statistiky",
-        "body": "Čas poslechu a čtení, stránky, knihy a dny v řadě, za týden, měsíc nebo celou dobu. Rok ukazuje dvanáct kalendářů, každý den vybarvený podle času s knihami."
+        "title": "Mapa čtení a statistiky",
+        "body": "Kolik jste četli a poslouchali, stránky, knihy a dny v řadě: za týden, měsíc nebo celou dobu. Rok ukazuje dvanáct kalendářů a barva dne závisí na čase s knihami."
       },
       "achievements": {
         "title": "Úspěchy",
-        "body": "Sedmnáct odznaků s úrovněmi, od bronzu po rubín, dva z nich tajné. Počítají se ze stejných statistik, takže všechna zařízení účtu se shodnou."
+        "body": "Sedmnáct odznaků s úrovněmi od bronzu po rubín, dva z nich tajné. Počítají se ze stejných statistik, takže jsou na všech zařízeních účtu stejné."
       },
       "year": {
-        "title": "Váš rok v knihách",
-        "body": "Čas s knihami, nejdelší série, kniha a autor roku, typ čtenáře, vyprávěné v příbězích. Na konci obrázek ke sdílení."
+        "title": "Váš rok v knihách",
+        "body": "Čas s knihami, nejdelší série dní, kniha a autor roku, váš typ čtenáře. Všechno v krátkých příbězích a na konci obrázek ke sdílení."
       }
     },
     "mixer": {
       "title": "Vyzkoušejte zvuky tady",
-      "body": "Čtyři ze sedmi zvuků aplikace, vyrobené přímo v prohlížeči ze šumu, na stejném principu jako v Boowie: bez zvukových souborů. Posunutím jezdce zvuk zapnete a nastavíte hlasitost, posunutím zpět ho vypnete. Zvuky se míchají, takže déšť může hrát s krbem.",
-      "note": "Nic nehraje, dokud zvuk nezesílíte. Klepnutí ho zapne nebo vypne; odchodem ze stránky se zastaví.",
+      "body": "Čtyři ze sedmi zvuků aplikace. Prohlížeč je vytváří ze šumu stejně jako Boowie, bez zvukových souborů. Posunutím jezdce zvuk zapnete a nastavíte hlasitost, posunutím zpět ho vypnete. Zvuky se míchají, takže k dešti můžete přidat krb.",
+      "note": "Dokud zvuk nepřidáte, je ticho. Klepnutím ho zapnete nebo vypnete, po odchodu ze stránky se zastaví.",
       "group": "Zvuky ke čtení",
       "stop": "Ticho",
       "sounds": {
@@ -331,41 +331,41 @@
     },
     "morph": {
       "read": "Čtení · strana 6 ze 14",
-      "listen": "Poslech · 4:40 z 11:40",
-      "caption": "Přepínáte mezi čtením a poslechem a zůstáváte na stejném místě kapitoly."
+      "listen": "Poslech · 4:40 z 11:40",
+      "caption": "Čtěte, nebo poslouchejte: místo v kapitole zůstane stejné."
     }
   },
   "wovie_next": {
     "category": "Katalog filmů · osobní projekt",
-    "headline": "Najít film a mít seznam po ruce",
-    "short": "Katalog filmů s žánry, hodnocením z TMDB a oblíbenými.",
+    "headline": "Najít film a uložit na později",
+    "short": "Katalog filmů s žánry, hodnocením z TMDB a oblíbenými.",
     "openHint": "Najít film",
-    "caseHint": "Jak je to postavené",
-    "pitch": "Katalog filmů s žánry, hodnocením z TMDB, oblíbenými a seznamy ke zhlédnutí. Postavený tak, aby zůstal rychlý nad velkým cizím katalogem.",
+    "caseHint": "Jak to funguje",
+    "pitch": "Katalog filmů s žánry, hodnocením z TMDB, oblíbenými a seznamy ke zhlédnutí. Data bere z velkého cizího katalogu a je postavený tak, aby přitom zůstal rychlý.",
     "credit": "Osobní projekt Mykhaila Plokhina. Ve vývoji.",
     "metrics": {
       "route": {
         "label": "Přechod mezi stránkami",
-        "note": "Cílová doba přechodu, zatím nezměřená."
+        "note": "Náš cíl, zatím nezměřený."
       },
       "revalidate": {
         "label": "Obnova katalogu",
-        "note": "Stránky katalogu se vykreslí jednou a obnovují se každou hodinu."
+        "note": "Stránky katalogu se připraví jednou a každou hodinu se obnoví."
       }
     },
     "problem": {
-      "lede": "Katalog filmů jsou hlavně cizí data. Práce spočívá v tom, aby zůstal rychlý a spolehlivý, i když je zdroj pomalý nebo se mění.",
+      "lede": "Katalog filmů stojí hlavně na cizích datech. Musí zůstat rychlý a spolehlivý, i když je zdroj pomalý nebo se mění.",
       "points": [
-        "Dotaz na TMDB při každé návštěvě udělá ze špatného dne TMDB váš špatný den.",
-        "Když se všechno vykresluje v prohlížeči, pomalý telefon dlouho čeká na první plakát.",
-        "Seznamy patří jednomu člověku, takže se nedají cachovat jako katalog."
+        "Když se TMDB ptáte při každé návštěvě, je každý její výpadek i váš výpadek.",
+        "Když se všechno skládá v prohlížeči, na pomalém telefonu se na první plakát čeká.",
+        "Seznamy má každý své, takže se nedají držet ve společné cache jako katalog."
       ]
     },
     "design": {
-      "lede": "Stránky katalogu se vykreslují na serveru a hodinu se drží v cache. Z databáze se čtou jen osobní data, tedy oblíbené a seznamy.",
+      "lede": "Stránky katalogu se připraví na serveru a hodinu zůstanou v cache. Z databáze se čtou jen osobní data: oblíbené a seznamy.",
       "nodes": {
         "visitor": "Návštěvník",
-        "rsc": "Serverové vykreslení",
+        "rsc": "Vykreslení na serveru",
         "isr": "Cache stránek · 1 h",
         "prisma": "Prisma",
         "pg": "PostgreSQL · seznamy",
@@ -379,57 +379,57 @@
     },
     "solutions": [
       {
-        "choice": "Držet stránky katalogu hodinu v cache",
-        "why": "Katalog je pro všechny stejný, takže se vykreslí jednou za hodinu, ne při každé návštěvě. Když TMDB nejede, návštěvníci uvidí o něco starší data místo chyby."
+        "choice": "Držet stránky katalogu hodinu v cache",
+        "why": "Katalog je pro všechny stejný, takže se připraví jednou za hodinu, ne při každé návštěvě. Když TMDB nejede, lidé uvidí o něco starší data, ne chybu."
       },
       {
-        "choice": "Stránky filmů vykreslené na serveru",
-        "why": "Stránky filmů, Top Rated a New Releases přijdou jako hotové HTML, takže pomalý telefon nečeká na JavaScript. Hlavní stránka katalogu se zatím vykresluje v prohlížeči, to je další na řadě."
+        "choice": "Připravit stránky filmů na serveru",
+        "why": "Stránky filmů, Top Rated a New Releases přijdou jako hotové HTML, takže pomalý telefon nečeká na JavaScript. Hlavní stránka katalogu se zatím skládá v prohlížeči, ta přijde na řadu příště."
       },
       {
         "choice": "Databáze jen pro osobní data",
-        "why": "Oblíbené a seznamy potřebují skutečné čtení podle uživatele; všechno ostatní do databáze nechodí."
+        "why": "Oblíbené a seznamy má každý své, proto se čtou z databáze. Všechno ostatní se bez ní obejde."
       }
     ],
     "results": {
-      "lede": "Wovie je ve vývoji, má veřejné demo a otevřený zdrojový kód."
+      "lede": "Wovie je ještě ve vývoji, ale demo i zdrojový kód jsou veřejné."
     }
   },
   "jo_plokhina": {
-    "category": "E-shop a evidence zásob · klientský projekt",
-    "headline": "Od papírového sešitu k jednomu systému",
-    "short": "Sklad, objednávky a doručení rodinné firmy s obuví v jednom systému.",
-    "caseHint": "Od sešitu k jednomu systému",
-    "pitch": "Rodinná firma s obuví v Žytomyru přesouvá zásoby, objednávky a doručení z papírového sešitu do jednoho systému. Jeho první viditelnou částí je e-shop se zásobami v každém stánku a doporučením velikosti podle délky chodidla.",
-    "credit": "Staví MIW Labs pro tuto firmu. Etapa 0 ze 4 je hotová: systém je postavený a otestovaný na ukázkových datech. Platby a Nová pošta jsou zatím náhradní, dokud nezačne skutečný prodej.",
+    "category": "E-shop a evidence skladu · projekt pro klienta",
+    "headline": "Od papírového sešitu k jednomu systému",
+    "short": "Sklad, objednávky a doručení rodinného obchodu s obuví v jednom systému.",
+    "caseHint": "Od sešitu k jednomu systému",
+    "pitch": "Rodinný obchod s obuví v Žytomyru přechází z papírového sešitu na jeden systém pro sklad, objednávky a doručení. Jako první je z něj vidět e-shop, který ukáže zásoby na každém stánku a poradí velikost podle délky chodidla.",
+    "credit": "Pro tuto firmu ho dělá MIW Labs. Etapa 0 ze 4 je hotová: systém funguje a je otestovaný na ukázkových datech. Platby a Nová pošta jsou do začátku skutečného prodeje jen simulované.",
     "metrics": {
       "race": {
         "label": "Poslední páry",
-        "note": "V testu 12 zákaznic soupeří o 4 páry a projdou přesně 4 objednávky."
+        "note": "V testu chce 12 zákaznic naráz 4 páry. Projdou přesně 4 objednávky."
       },
       "tests": {
         "label": "Automatických testů",
-        "note": "110 jednotkových a integračních testů a 30 end-to-end testů na telefonu i notebooku, včetně přístupnosti."
+        "note": "110 jednotkových a integračních a 30 end-to-end na telefonu i notebooku, včetně kontroly přístupnosti."
       },
       "locations": {
         "label": "Míst se zbožím",
-        "note": "Dva stánky na tržišti a tři garáže v jedné tabulce zásob."
+        "note": "Dva stánky na tržišti a tři garáže, všechny zásoby v jedné tabulce."
       },
       "threats": {
-        "label": "Popsaných hrozeb",
-        "note": "Ke každé hrozbě pro zásoby, ceny, platby a data zákaznic je zapsaná ochrana a místo, kde se testuje."
+        "label": "Ošetřených hrozeb",
+        "note": "U každé hrozby pro zásoby, ceny, platby a data zákaznic je zapsané, jak se jí bráníme a kde se to testuje."
       }
     },
     "problem": {
-      "lede": "Firma prodává dámskou obuv ze dvou stánků na tržišti a tří garáží, často po jednom páru v každé velikosti. Vše o zásobách a prodeji je v jednom papírovém sešitu, takže se rozhoduje po paměti.",
+      "lede": "Firma prodává dámskou obuv ze dvou stánků na tržišti a tří garáží, často jen jeden pár od velikosti. Všechno o zásobách a prodeji je v jednom papírovém sešitu, takže se rozhoduje po paměti.",
       "points": [
-        "Nedá se hned zjistit, jestli je velikost v druhém stánku nebo v garáži.",
-        "Každý model padne jinak a online samotné číslo velikosti zákaznici neřekne, co jí padne.",
-        "Nákup se řídí odhadem a sešit je jediná kopie dat."
+        "Na první pohled nikdo neví, jestli je velikost na druhém stánku nebo v garáži.",
+        "Každý model padne jinak a na internetu samotné číslo velikosti neřekne, jestli bota sedne.",
+        "Nakupuje se od oka a sešit je jediná kopie všech dat."
       ]
     },
     "design": {
-      "lede": "Jedna databáze drží zásoby všech pěti míst. Změny zadávají ti, kdo mají zboží v ruce; web, doručení, platby, upozornění i nákup čtou stejná čísla a nevedou vlastní záznamy.",
+      "lede": "Zásoby všech pěti míst jsou v jedné databázi. Změny zadávají ti, kdo mají zboží v ruce. Web, doručení, platby, upozornění i nákup z ní berou stejná čísla a vlastní záznamy nevedou.",
       "nodes": {
         "stalls": "Stánky na tržišti",
         "garages": "Garáže",
@@ -437,10 +437,10 @@
         "db": "Jedna databáze zásob",
         "site": "Web",
         "delivery": "Nová pošta",
-        "payments": "Platby a účtenky",
-        "notify": "Viber a Telegram",
+        "payments": "Platby a účtenky",
+        "notify": "Viber a Telegram",
         "analytics": "Analýza nákupu",
-        "markets": "Tržiště, později"
+        "markets": "Marketplace, později"
       },
       "edges": {
         "stalls-db": "prodeje",
@@ -450,109 +450,109 @@
     },
     "changes": [
       {
-        "process": "Kde je velikost",
-        "now": "Po paměti nebo v sešitu",
-        "after": "Na webu, v administraci i v botu, pro všech pět míst najednou"
+        "process": "Kde je která velikost",
+        "now": "Z paměti nebo ze sešitu",
+        "after": "Na webu, v administraci i v botu, hned pro všech pět míst"
       },
       {
         "process": "Prodej na tržišti",
         "now": "Zápis do sešitu",
-        "after": "Jedno ťuknutí v telefonu a zásoba je aktuální všude"
+        "after": "Jedno klepnutí v telefonu a zásoby jsou všude aktuální"
       },
       {
-        "process": "Objednávka s doručením",
-        "now": "Není",
-        "after": "Web zarezervuje pár, přepravní štítek se vytvoří sám a jeho číslo odejde přes Viber"
+        "process": "Objednávka s doručením",
+        "now": "Nejde",
+        "after": "Web zarezervuje pár, přepravní štítek se vytvoří sám a jeho číslo přijde přes Viber"
       },
       {
         "process": "Příjem zboží",
         "now": "Zápis do sešitu",
-        "after": "Zadaný v telefonu, páry jsou hned vidět na webu"
+        "after": "Zadá se v telefonu a páry jsou hned vidět na webu"
       },
       {
         "process": "Podklady pro účetní",
-        "now": "Ručně ze sešitu",
-        "after": "Export prodejů a účtenek z databáze"
+        "now": "Sčítá se ručně ze sešitu",
+        "after": "Export prodejů a účtenek z databáze"
       },
       {
         "process": "Nákup",
-        "now": "Podle zkušenosti a odhadu",
-        "after": "Prodeje podle velikostí a tip, co doobjednat"
+        "now": "Podle zkušeností a od oka",
+        "after": "Prodeje podle velikostí a tip, co doobjednat"
       },
       {
         "process": "Zákaznice",
-        "now": "Neukládají se",
-        "after": "Seznam podle telefonu se souhlasem a zpráva, když je velikost zpět"
+        "now": "Nikde nejsou zapsané",
+        "after": "Seznam podle telefonu, se souhlasem, a zpráva, když je velikost zpátky"
       }
     ],
     "solutions": [
       {
-        "choice": "Jeden zdroj pravdy",
-        "why": "Zásoby žijí v jedné databázi. Web, administrace, bot i budoucí tržiště ji čtou a nikdy nevedou vlastní počty."
+        "choice": "Všechna čísla z jednoho místa",
+        "why": "Zásoby jsou v jedné databázi. Web, administrace, bot a později i marketplace je čtou odtud a vlastní počty nevedou."
       },
       {
-        "choice": "Rezervace v jedné transakci",
-        "why": "Řádky zásob se zamykají vždy ve stejném pořadí, takže dvě objednávky posledního páru nemohou projít obě. Test pošle 12 zákaznic pro 4 páry: projdou přesně 4 objednávky."
+        "choice": "Rezervovat pár v jedné transakci",
+        "why": "Řádky zásob se zamykají vždy ve stejném pořadí, takže ze dvou objednávek posledního páru projde jen jedna. V testu chce 12 zákaznic 4 páry: projdou přesně 4 objednávky."
       },
       {
-        "choice": "Padnutí jako produkt",
-        "why": "Web doporučí velikost podle délky chodidla v každém modelu. Se skutečným katalogem přibudou změřené vložky, šířka, nárt a poznámka majitelky, jak model padne."
+        "choice": "Velikost, která padne",
+        "why": "Web u každého modelu poradí velikost podle délky chodidla. Se skutečným katalogem přibudou změřené vložky, šířka, nárt a poznámka majitelky, jak model sedí."
       },
       {
-        "choice": "Peníze až při přesných zásobách",
-        "why": "Práce jde ve čtyřech etapách s podmínkami přechodu. Online platby přijímáme až poté, co inventura souhlasí s databází."
+        "choice": "Peníze, až když sedí zásoby",
+        "why": "Práce má čtyři etapy a každý přechod svou podmínku. Online platby zapneme, až inventura potvrdí, že databáze odpovídá regálům."
       },
       {
-        "choice": "Jednoduché pro ty, kdo s tím pracují",
-        "why": "Telefon, pár tlačítek, bot v Telegramu. Pokud něco trvá déle než zápis do sešitu, je to chyba systému."
+        "choice": "Jednoduché pro ty, kdo s tím pracují",
+        "why": "Telefon, pár tlačítek a bot v Telegramu. Když něco trvá déle než zápis do sešitu, je chyba v systému."
       }
     ],
     "stages": [
       {
         "name": "Základ",
         "status": "done",
-        "goal": "Základ pro prodej: e-shop podle prototypu v ukrajinštině a angličtině, zásoby pro pět míst, objednávky bez přeprodeje, administrace s rolemi, 140 automatických testů."
+        "goal": "Vše, na čem se dá začít prodávat: e-shop podle prototypu v ukrajinštině a angličtině, zásoby pro pět míst, objednávky bez přeprodeje, administrace s rolemi a 140 automatických testů."
       },
       {
-        "name": "Spuštění jako ukázka",
+        "name": "Spuštění webu",
         "status": "next",
-        "goal": "Živý web se skutečným sortimentem a digitální evidencí, bez online plateb: fotky a vložky 10–20 modelů, stránky o doručení, výměně a velikostech, inventura z telefonu.",
-        "gate": "Přechod: inventura souhlasí s databází a poskytovatel plateb je vybraný."
+        "goal": "Živý web se skutečným sortimentem a evidence v systému, zatím bez online plateb: fotky a vložky 10–20 modelů, stránky o doručení, výměně a velikostech, inventura z telefonu.",
+        "gate": "Podmínka: inventura souhlasí s databází a poskytovatel plateb je vybraný."
       },
       {
         "name": "Skutečný prodej",
         "status": "later",
-        "goal": "Objednávka projde od platby po přepravní štítek bez ruční práce: platby a vratky, fiskální účtenky, Nová pošta, přehled objednávek, zprávy přes Viber a bot v Telegramu pro majitelku.",
-        "gate": "Přechod: objednávky jdou bez ručních kroků a jsou nasbíraná 2–3 měsíce dat o prodeji."
+        "goal": "Objednávka projde od platby po přepravní štítek bez ruční práce: platby a vratky, fiskální účtenky, Nová pošta, přehled objednávek, Viber pro zákaznice a bot v Telegramu pro majitelku.",
+        "gate": "Podmínka: objednávky běží bez ručních kroků a máme data o prodeji za 2–3 měsíce."
       },
       {
-        "name": "Automatizace a růst",
+        "name": "Automatizace a růst",
         "status": "later",
-        "goal": "Nákup podle dat a nové kanály nad stejnou databází: tipy na doobjednání podle velikostí, přesuny s QR kódy na krabicích, seznam zákaznic, řada Vyrobeno v Žytomyru, Prom a Rozetka."
+        "goal": "Nákup podle dat a nové kanály nad stejnou databází: tipy, které velikosti doobjednat, přesuny s QR kódy na krabicích, seznam zákaznic, řada Vyrobeno v Žytomyru, Prom a Rozetka."
       }
     ],
     "results": {
-      "lede": "Etapa 0 ze 4 je uzavřená a ověřená automatickými testy na GitHubu. Úspěch tu znamená méně rutiny a méně ztracených prodejů, ne jen návštěvnost. Výchozí hodnoty změříme v prvním měsíci digitální evidence, takže cílová čísla zatím nemáme."
+      "lede": "Etapa 0 ze 4 je hotová a ověřená automatickými testy na GitHubu. Úspěch tu znamená méně rutiny a ztracených prodejů, ne jen návštěvnost. Výchozí čísla změříme v prvním měsíci evidence v systému, takže cíle zatím nemáme."
     },
     "race": {
       "shoppers": "12 zákaznic",
       "pairs": "4 páry",
       "result": "4 objednávky · 8 vyprodáno",
-      "alt": "Dvanáct zákaznic soupeří o čtyři páry a projdou přesně čtyři objednávky",
-      "a": "Dvanáct zákaznic klikne na nákup ve stejnou chvíli a zbývají čtyři páry.",
-      "b": "Každá objednávka zamkne potřebné řádky zásob vždy ve stejném pořadí, takže objednávky čekají ve frontě a nesrazí se.",
-      "c": "Projdou přesně čtyři objednávky. Zbylých osm uvidí, že je pár vyprodaný, a žádný pár se neprodá dvakrát."
+      "alt": "Dvanáct zákaznic chce naráz čtyři páry a projdou přesně čtyři objednávky",
+      "a": "Dvanáct zákaznic klikne ve stejnou chvíli na Koupit, ale zbývají jen čtyři páry.",
+      "b": "Každá objednávka zamkne potřebné zásoby vždy ve stejném pořadí, takže objednávky čekají ve frontě a nepřekážejí si.",
+      "c": "Projdou přesně čtyři objednávky. Zbylých osm uvidí, že je vyprodáno. Žádný pár se neprodá dvakrát."
     },
     "fit": {
       "foot": "Délka chodidla",
-      "model": "Jak model padne",
-      "small": "Je menší",
-      "true": "Odpovídá velikosti",
-      "large": "Je větší",
+      "model": "Jak model sedí",
+      "small": "Menší",
+      "true": "Přesně",
+      "large": "Větší",
       "yours": "Vaše velikost",
-      "result": "Chodidlu {{foot}} cm v tomto modelu padne velikost {{size}}: vložka má {{insole}} cm.",
-      "none": "Žádná velikost od 36 do 41 není pro toto chodidlo dost dlouhá.",
-      "note": "Pravidlo, podle kterého obchod funguje: nejmenší velikost, jejíž vložka není kratší než chodidlo. Změřená vložka odhad nahradí."
+      "result": "Na chodidlo {{foot}} cm potřebujete v tomto modelu velikost {{size}}: její vložka má {{insole}} cm.",
+      "none": "Na takové chodidlo není žádná velikost od 36 do 41 dost dlouhá.",
+      "note": "Obchod to počítá takhle: nejmenší velikost, jejíž vložka není kratší než chodidlo. Změřená vložka nahradí odhad."
     }
   },
   "screens": {
@@ -586,6 +586,6 @@
     "wovieSignup": "Registrace ve Wovie: avatar, uživatelské jméno, e-mail a heslo, přihlášení přes Google a Apple",
     "omnibusMap": "Mapa linek Omnibusu: večer je na cestě přes sto autobusů, vedle nejbližší odjezdy a posuvník času",
     "omnibusRide": "Mapa Omnibusu v telefonu: autobus na cestě z Prahy do Budapešti a jeho zastávky s časy",
-    "omnibusTicket": "Palubní lístek Omnibusu v telefonu: Praha – Vídeň, nástupiště a QR kód cestujícího"
+    "omnibusTicket": "Jízdenka Omnibusu v telefonu: Praha – Vídeň, nástupiště a QR kód cestujícího"
   }
 }

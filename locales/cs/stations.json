@@ -2,50 +2,50 @@
   "backend": {
     "nav": "Pro startupy",
     "business": {
-      "headline": "První verze, které lidé používají.",
-      "lede": "MVP, backendy a AI funkce pro startupy a technické týmy. Omnibus postavil náš tým."
+      "headline": "První verze, která se dá používat.",
+      "lede": "MVP, backend a funkce s AI pro startupy a technické týmy. Omnibus je naše práce."
     }
   },
   "commerce": {
     "nav": "Pro malé firmy",
     "cta": "Chci web nebo e-shop",
     "business": {
-      "headline": "Web, e-shop nebo nástroj, který ušetří hodiny.",
-      "lede": "Pro obchody, dílny a místní služby v Česku."
+      "headline": "Web, e-shop nebo nástroj, který vám ušetří hodiny.",
+      "lede": "Pro obchody, dílny a místní služby v Česku."
     },
     "program": [
       {
         "label": "Web",
-        "body": "Přehledné stránky, kontakty a mapa. Funguje na mobilu."
+        "body": "Přehledný web s kontakty a mapou, i na mobil."
       },
       {
         "label": "E-shop",
-        "body": "Katalog, košík a objednávky na jednom místě."
+        "body": "Katalog, košík a objednávky na jednom místě."
       },
       {
-        "label": "Sklad a rezervace",
-        "body": "Zboží, objednávky nebo termíny bez papírového sešitu."
+        "label": "Sklad a rezervace",
+        "body": "Zboží, objednávky a termíny místo sešitu."
       }
     ],
     "steps": [
       "Napíšete, co potřebujete. Stačí pár řádků.",
-      "Člověk z týmu odpoví do jednoho pracovního dne.",
-      "Domluvíme rozpočet a termín, od projektů do 2 tis. €."
+      "Do jednoho pracovního dne vám odpovíme.",
+      "Domluvíme cenu a termín, i u projektů do 2 tis. €."
     ]
   },
   "labs": {
     "nav": "Naše produkty",
     "cta": "Napište nám",
-    "door": "Všechny naše práce",
+    "door": "Všechny naše projekty",
     "business": {
-      "headline": "Děláme i vlastní produkty."
+      "headline": "Máme i vlastní produkty."
     },
-    "land": "Přistát na stránce Práce"
+    "land": "Přistát v projektech"
   },
   "team": {
     "nav": "Tým",
-    "headline": "Sedm lidí, jeden tým.",
-    "lede": "Inženýři, analytik a designér v Praze. Mluvíte přímo s lidmi, kteří váš projekt staví.",
+    "headline": "Sedm lidí, jeden tým.",
+    "lede": "Vývojáři, analytik a designér v Praze. Mluvíte přímo s lidmi, kteří na vašem projektu pracují.",
     "link": "Poznejte tým"
   }
 }
