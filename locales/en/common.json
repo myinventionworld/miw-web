@@ -82,11 +82,9 @@
   },
   "cookies": {
     "label": "Cookies",
-    "channel": "Incoming transmission",
-    "title": "A small request from the crew",
-    "body": "May we keep one cookie in the cargo hold? It only remembers your language. No tracking, no analytics.",
-    "accept": "Accept",
-    "decline": "Decline"
+    "question": "One cookie for your language?",
+    "accept": "Yes",
+    "decline": "No"
   },
   "error": {
     "label": "Error",

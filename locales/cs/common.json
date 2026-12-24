@@ -82,11 +82,9 @@
   },
   "cookies": {
     "label": "Cookies",
-    "channel": "Příchozí přenos",
-    "title": "Malá prosba od posádky",
-    "body": "Smíme si v nákladovém prostoru nechat jeden soubor cookie? Pamatuje si jen váš jazyk. Žádné sledování ani analytika.",
-    "accept": "Přijmout",
-    "decline": "Odmítnout"
+    "question": "Cookie pro váš jazyk?",
+    "accept": "Ano",
+    "decline": "Ne"
   },
   "error": {
     "label": "Chyba",

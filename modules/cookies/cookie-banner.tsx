@@ -7,10 +7,10 @@ import { cn } from "@/shared/lib/cn";
 import { useAside } from "./aside";
 import { setConsent, useConsent } from "./consent";
 
-import { Alien } from "./alien";
-import { ConsoleKey } from "./console-key";
-import { StationPanel } from "./station-panel";
 import s from "./cookie-banner.module.css";
+
+const ANSWER =
+  "h-10 min-w-12 shrink-0 rounded-md px-3.5 font-semibold transition-colors duration-300";
 
 export function CookieBanner() {
   const locale = useLocale();
@@ -21,38 +21,29 @@ export function CookieBanner() {
   if (consent !== null) return null;
 
   return (
-    <StationPanel
-      label={t("cookies.label")}
-      channel={t("cookies.channel")}
-      station="DOCK-03"
+    <section
+      aria-label={t("cookies.label")}
       className={cn(
-        "fixed inset-x-4 bottom-4 z-[100] sm:bottom-6 sm:left-auto sm:right-6 sm:w-[25rem]",
+        "theme-dark fixed inset-x-3 bottom-3 z-[100] flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#11131c] p-1.5 pl-4 text-small text-white sm:right-6 sm:bottom-6 sm:left-auto",
+        s.dock,
         aside && s.stowed,
       )}
-      actions={
-        <>
-          <ConsoleKey
-            code="01"
-            tone="primary"
-            onClick={() => setConsent("accepted", locale)}
-          >
-            {t("cookies.accept")}
-          </ConsoleKey>
-          <ConsoleKey code="00" onClick={() => setConsent("declined", locale)}>
-            {t("cookies.decline")}
-          </ConsoleKey>
-        </>
-      }
     >
-      <div className="flex gap-4">
-        <Alien />
-        <div className="min-w-0">
-          <h2 className="text-lead font-semibold text-white">
-            {t("cookies.title")}
-          </h2>
-          <p className="mt-1.5 text-small leading-relaxed text-platinum">{t("cookies.body")}</p>
-        </div>
-      </div>
-    </StationPanel>
+      <p className="mr-auto leading-tight sm:mr-3">{t("cookies.question")}</p>
+      <button
+        type="button"
+        onClick={() => setConsent("accepted", locale)}
+        className={cn(ANSWER, "bg-white text-[#11131c] hover:bg-platinum")}
+      >
+        {t("cookies.accept")}
+      </button>
+      <button
+        type="button"
+        onClick={() => setConsent("declined", locale)}
+        className={cn(ANSWER, "bg-white/10 hover:bg-white/20")}
+      >
+        {t("cookies.decline")}
+      </button>
+    </section>
   );
 }
