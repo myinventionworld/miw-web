@@ -243,10 +243,6 @@
       "lede": "Boowie běží: otevřete ho v telefonu a přidejte na plochu. Každý údaj tady je ověřený v kódu nebo v běžící aplikaci."
     },
     "story": {
-      "store": {
-        "title": "Klasika zdarma na začátek",
-        "body": "82 volných knih a audioknih v ruštině a angličtině, od Puškina a Čechova po Dickense a Conana Doyla."
-      },
       "reader": {
         "title": "Čtečka, která si pamatuje",
         "body": "EPUB, FB2 a PDF se otevřou bez internetu, na stránce, kde jste skončili."
@@ -259,25 +255,9 @@
         "title": "Zvuky ke čtení",
         "body": "Déšť, krb, moře nebo vlak, dokud je kniha otevřená. Sedm zvuků se míchá jako posuvníky hlasitosti a vznikají přímo v telefonu, bez zvukových souborů."
       },
-      "quote": {
-        "title": "Pasáž jako obrázek",
-        "body": "Označte větu a sdílejte ji jako obrázek s knihou a obálkou. Čtyři vzhledy a tři tvary: příběh, příspěvek nebo čtverec."
-      },
       "player": {
         "title": "Nebo poslouchejte",
         "body": "Audioknihy MP3 a M4B s kapitolami, rychlostí přehrávání a časovačem spánku."
-      },
-      "map": {
-        "title": "Rok čtení na jeden pohled",
-        "body": "Dvanáct malých kalendářů, každý den vybarvený podle času s knihami, vedle hodin, stránek a dnů v řadě."
-      },
-      "achievements": {
-        "title": "Odznaky za zvyk",
-        "body": "Sedmnáct úspěchů s úrovněmi, od prvních kroků po maratony a knižní víkendy. Dva z nich jsou tajné."
-      },
-      "year": {
-        "title": "Váš rok v knihách",
-        "body": "Rok jako příběhy přes celou obrazovku: dny s knihou, nejdelší série, kniha roku. Na konci obrázek ke sdílení."
       }
     },
     "updates": {

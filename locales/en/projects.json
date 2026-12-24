@@ -243,10 +243,6 @@
       "lede": "Boowie is live: open it on a phone and add it to the home screen. Every figure here is checked in the code or on the live app."
     },
     "story": {
-      "store": {
-        "title": "Free classics to start",
-        "body": "82 public-domain books and audiobooks in Russian and English, from Pushkin and Chekhov to Dickens and Conan Doyle."
-      },
       "reader": {
         "title": "A reader that remembers",
         "body": "EPUB, FB2 and PDF open without internet, on the page where you stopped."
@@ -259,25 +255,9 @@
         "title": "Sounds for reading",
         "body": "Rain, a fireplace, the sea or a train while a book is open. Seven sounds you mix like volume sliders, made on the phone with no sound files."
       },
-      "quote": {
-        "title": "A passage as a picture",
-        "body": "Select a phrase and share it as a picture with the book and its cover underneath. Four looks and three shapes: story, post or square."
-      },
       "player": {
         "title": "Or listen instead",
         "body": "MP3 and M4B audiobooks with chapters, playback speed and a sleep timer."
-      },
-      "map": {
-        "title": "A year of reading at a glance",
-        "body": "Twelve small calendars, each day shaded by its time with books, next to the hours, the pages and the days in a row."
-      },
-      "achievements": {
-        "title": "Badges for the habit",
-        "body": "Seventeen achievements with levels, from first steps to marathon days and bookish weekends. Two of them are secret."
-      },
-      "year": {
-        "title": "Your year in books",
-        "body": "The year as full-screen stories: days with books, the longest streak, the book of the year. At the end, a picture to share."
       }
     },
     "updates": {

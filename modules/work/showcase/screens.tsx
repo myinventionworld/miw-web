@@ -138,15 +138,10 @@ const BY_PROJECT: Record<
     fan: ["boowieAppearance", "boowieReader", "boowieContents"],
     built: ["boowieReader", "boowiePlayer"],
     story: [
-      { shot: "boowieStore", key: "store" },
       { shot: "boowieReader", key: "reader" },
       { shot: "boowiePageTurn", key: "pageTurn" },
       { shot: "boowieSounds", key: "sounds" },
-      { shot: "boowieQuote", key: "quote" },
       { shot: "boowiePlayer", key: "player" },
-      { shot: "boowieMap", key: "map" },
-      { shot: "boowieAchievements", key: "achievements" },
-      { shot: "boowieYearDays", key: "year" },
     ],
     updates: [
       { shots: ["boowiePageTurn"], key: "pageTurn" },
