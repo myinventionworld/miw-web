@@ -11,13 +11,21 @@ const HEADER_PX = 56;
 
 const GRID = "md:grid md:grid-cols-[max(2rem,4%)_minmax(0,1fr)_46%]";
 const PICTURE =
-  "aspect-[3/2] w-full border-b border-line md:col-start-3 md:row-start-1 md:aspect-auto md:h-full md:border-0";
+  "aspect-[3/2] min-h-0 w-full border-b border-line md:col-start-3 md:row-start-1 md:aspect-auto md:h-full md:border-0";
+const ACTIONS = "mt-9 flex flex-wrap items-center gap-3";
 const WORDS =
   "px-4 pt-12 pb-12 sm:px-6 md:col-start-2 md:row-start-1 md:self-center md:px-0 md:py-12 md:pr-8";
 
+const STATES = [
+  ["data-hover", ":hover"],
+  ["data-active", ":active"],
+  ["data-focus", ":focus-visible"],
+] as const;
+
 /**
  * The cover, held on screen while its ink body grows out of the corner until it
- * is the page. The words are drawn twice, ink on paper and paper on ink.
+ * is the page. The words are drawn twice, ink on paper and paper on ink. The
+ * buttons too: the paper pair stays the real one, the ink pair repeats its state.
  */
 export function EclipseHero({
   people,
@@ -36,6 +44,8 @@ export function EclipseHero({
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const wordsBox = useRef<HTMLDivElement>(null);
+  const actionsBox = useRef<HTMLDivElement>(null);
+  const twinsBox = useRef<HTMLDivElement>(null);
   const box = useRef({ start: 0, span: 1, width: 1, reach: 0 });
   const [covered, setCovered] = useState(false);
   const { scrollY } = useScroll();
@@ -62,6 +72,30 @@ export function EclipseHero({
     observer.observe(el);
     observer.observe(words);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const real = actionsBox.current;
+    const twins = twinsBox.current;
+    if (!real || !twins) return;
+    let frame = 0;
+    const repeat = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        [...real.children].forEach((button, i) => {
+          for (const [name, state] of STATES) twins.children[i]?.toggleAttribute(name, button.matches(state));
+        });
+      });
+    };
+    const stop = new AbortController();
+    for (const type of ["pointerover", "pointerout", "pointerdown", "focusin", "focusout"])
+      real.addEventListener(type, repeat, { signal: stop.signal });
+    for (const type of ["pointerup", "pointercancel", "dragend"])
+      window.addEventListener(type, repeat, { signal: stop.signal });
+    return () => {
+      stop.abort();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const grown = useTransform(scrollY, (y) => {
@@ -99,7 +133,9 @@ export function EclipseHero({
         </div>
         <div ref={wordsBox} className={WORDS}>
           {words("h1")}
-          <div className={cn("mt-9 flex flex-wrap items-center gap-3", covered && "invisible")}>{actions}</div>
+          <div ref={actionsBox} className={ACTIONS}>
+            {actions}
+          </div>
         </div>
 
         <motion.div
@@ -110,7 +146,9 @@ export function EclipseHero({
           <div className={cn(PICTURE, "border-transparent")} />
           <div className={WORDS}>
             {words("p")}
-            <div className="invisible mt-9 flex flex-wrap items-center gap-3">{actions}</div>
+            <div ref={twinsBox} inert className={cn(s.twins, ACTIONS)}>
+              {actions}
+            </div>
           </div>
         </motion.div>
       </div>

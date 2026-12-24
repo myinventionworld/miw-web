@@ -14,3 +14,7 @@
     min-height: 0;
   }
 }
+.twins > [data-focus] {
+  outline: 2px solid var(--color-comet);
+  outline-offset: 3px;
+}

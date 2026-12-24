@@ -248,7 +248,7 @@ h2 {
       background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .btn:active {
+  .btn:is(:active, [data-active]) {
     scale: 0.98;
   }
   .btn-sm {
@@ -293,18 +293,18 @@ h2 {
     content: none;
   }
   @media (hover: hover) {
-    .btn:not(.btn-ghost):hover::before {
+    .btn:not(.btn-ghost):is(:hover, [data-hover])::before {
       transform: scale(10);
     }
-    .btn:not(.btn-ghost):hover::after {
+    .btn:not(.btn-ghost):is(:hover, [data-hover])::after {
       transform: translate(1.375rem, 0.5rem) scale(1.5);
     }
   }
-  .btn:not(.btn-ghost):active::before {
+  .btn:not(.btn-ghost):is(:active, [data-active])::before {
     transform: scale(10);
     transition-duration: 0.7s;
   }
-  .btn:not(.btn-ghost):active::after {
+  .btn:not(.btn-ghost):is(:active, [data-active])::after {
     transform: translate(1.375rem, 0.5rem) scale(1.5);
   }
 
@@ -342,16 +342,16 @@ h2 {
       --btn-glint 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     animation: btn-scan 3.6s linear infinite paused;
   }
-  .btn-ghost:hover::before {
+  .btn-ghost:is(:hover, [data-hover])::before {
     --btn-glint: var(--color-comet-soft);
     transition-delay: 0.15s;
     animation-play-state: running;
   }
   .btn-ghost::before,
-  .btn-ghost:hover::before {
+  .btn-ghost:is(:hover, [data-hover])::before {
     --btn-edge: color-mix(in srgb, var(--color-white) 40%, transparent);
   }
-  .btn-ghost:hover {
+  .btn-ghost:is(:hover, [data-hover]) {
     --btn-tint: color-mix(in srgb, var(--color-white) 9%, transparent);
     background-color: transparent;
   }
@@ -364,7 +364,7 @@ h2 {
     .btn-ghost::before {
       animation: none;
     }
-    .btn-ghost:hover::before {
+    .btn-ghost:is(:hover, [data-hover])::before {
       --btn-edge: var(--color-white);
       --btn-glint: transparent;
     }
