@@ -11,7 +11,6 @@ import {
   type RefObject,
 } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import type { EffectComposer } from "postprocessing";
 
@@ -32,51 +31,6 @@ import { Starfield } from "./starfield";
 import { compileComposer, compileFor, held, whenSet } from "./warmup";
 
 const Diagnostics = lazy(() => import("./diagnostics").then((m) => ({ default: m.Diagnostics })));
-
-/** Studio rig baked into a cube map — no HDRI fetch, no network dependency. */
-function ChromeEnvironment() {
-  return (
-    <Environment resolution={192} frames={1}>
-      <Lightformer
-        form="rect"
-        intensity={5}
-        color="#ffffff"
-        position={[0, 5.5, -7]}
-        scale={[14, 7, 1]}
-      />
-      <Lightformer
-        form="rect"
-        intensity={3.2}
-        color="#5ad9ff"
-        position={[-7, 1.2, 2]}
-        rotation={[0, Math.PI / 2, 0]}
-        scale={[10, 4, 1]}
-      />
-      <Lightformer
-        form="rect"
-        intensity={2.6}
-        color="#9d7bff"
-        position={[7, -1.4, 2]}
-        rotation={[0, -Math.PI / 2, 0]}
-        scale={[10, 4, 1]}
-      />
-      <Lightformer
-        form="ring"
-        intensity={3.4}
-        color="#ffffff"
-        position={[2.5, 3.5, 6]}
-        scale={5}
-      />
-      <Lightformer
-        form="circle"
-        intensity={1.6}
-        color="#ff9f6e"
-        position={[-4, -4, -4]}
-        scale={6}
-      />
-    </Environment>
-  );
-}
 
 const GL = {
   // Off on purpose: everything is drawn into the composer's buffer, so
@@ -142,8 +96,7 @@ function Warmup({
 
 /**
  * Everything in the scene graph, memoised: a quality change re-renders the
- * canvas, and a re-render here would rebake the environment, which drei does
- * whenever its children change identity.
+ * canvas, and nothing in here needs to hear about it.
  */
 const Scene = memo(function Scene({
   dense,
@@ -167,11 +120,13 @@ const Scene = memo(function Scene({
       {/* Far plane is huge; fog keeps the tail of the track from stacking up. */}
       <fog attach="fog" args={["#030305", 700, 4600]} />
       <ambientLight intensity={0.16} />
+      {/* Only the product moons are lit by three's lights. A studio environment
+          map used to do this; baking it blocked the page for about a second. */}
+      <hemisphereLight args={["#f9fcff", "#a26c70", 2.6]} />
       <pointLight position={[6, 4, 8]} intensity={22} color="#9fd8ff" />
       <pointLight position={[-7, -3, 4]} intensity={14} color="#a77bff" />
 
       <Suspense fallback={null}>
-        <ChromeEnvironment />
         <Earth small={small} fine={fine} />
         <RingedPlanet />
         <IcePlanet detail={detail} />

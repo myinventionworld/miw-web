@@ -47,7 +47,6 @@ your `Accept-Language`. See [Languages](#languages).
 |---|---|
 | `three` | WebGL renderer, geometry, and the `ShaderMaterial` every visual is built on |
 | `@react-three/fiber` | React reconciler for three.js; provides the `useFrame` render loop |
-| `@react-three/drei` | `Environment` / `Lightformer` studio rig |
 | `@react-three/postprocessing` + `postprocessing` | Bloom, chromatic aberration, vignette, grain, AgX tone mapping |
 | `lenis` | Smooth scroll driving *real* window scroll, so `useScroll` still works |
 | `motion` | MotionValue-driven overlay animation that never re-renders React |
