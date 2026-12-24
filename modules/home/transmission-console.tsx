@@ -6,7 +6,7 @@ import { useMotionValueEvent, type MotionValue } from "motion/react";
 import { PostcardForm } from "@/modules/contact";
 import { useBannerAside } from "@/modules/cookies";
 import { SiteFooter } from "@/modules/layout";
-import { TEAM } from "@/modules/team";
+import { TEAM, facePhoto } from "@/modules/team";
 import { firePulse, flight } from "./flight";
 import { Stage } from "./stage";
 
@@ -17,7 +17,7 @@ import { Stage } from "./stage";
  */
 const WINDOW = [0.925, 0.962, 0.998, 1] as const;
 
-const FACES = TEAM.flatMap((p) => p.photo ?? []);
+const FACES = TEAM.flatMap((p) => (p.photo ? facePhoto(p.photo) : []));
 
 const prague = () => flight.prague;
 

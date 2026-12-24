@@ -9,6 +9,8 @@
  * stock face or a generated one would be the kind of thing this site is
  * written to avoid.
  *
+ * Its small copy, `face/<name>.webp`, is 224px and has to be made with it.
+ *
  * `orbit` places the person on About's team orbits, inner or outer. The cover
  * on About reads the same list, so both show the same seven people.
  */
@@ -28,6 +30,11 @@ export const TEAM: Person[] = [
   { id: "rosztiszlav", name: "Rosztiszlav Halász", orbit: "outer" },
   { id: "andrei", name: "Andrei Hoznoferov", orbit: "outer", photo: "/team/andrei.webp" },
 ];
+
+/** The 224px copy, for a face shown as a small circle. */
+export function facePhoto(photo: string): string {
+  return photo.replace("/team/", "/team/face/");
+}
 
 export function initials(name: string): string {
   return name

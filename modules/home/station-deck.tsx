@@ -17,7 +17,7 @@ import {
 } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { LocaleLink } from "@/modules/i18n";
-import { TEAM, initials } from "@/modules/team";
+import { TEAM, facePhoto, initials } from "@/modules/team";
 import {
   projectBySlug,
   projectForStation,
@@ -365,7 +365,7 @@ function TeamRing({ copy }: { copy: RefObject<HTMLDivElement | null> }) {
           <span className="flex size-11 items-center justify-center overflow-hidden rounded-full bg-space-800 text-small font-semibold text-comet ring-1 ring-white/20 xl:size-14">
             {p.photo ? (
               <Image
-                src={p.photo}
+                src={facePhoto(p.photo)}
                 alt=""
                 width={112}
                 height={112}

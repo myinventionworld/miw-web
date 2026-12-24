@@ -9,7 +9,7 @@ import {
 import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { initials } from "./team";
+import { facePhoto, initials } from "./team";
 import { cn } from "@/shared/lib/cn";
 import { LandingMark } from "@/shared/ui/landing-mark";
 import { OrbitRing, orbitClasses, type OrbitItem } from "./orbit";
@@ -281,7 +281,7 @@ function Face({
     >
       {person.photo ? (
         <Image
-          src={person.photo}
+          src={facePhoto(person.photo)}
           alt=""
           width={160}
           height={160}

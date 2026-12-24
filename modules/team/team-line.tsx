@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { LocaleLink } from "@/modules/i18n";
 import { cn } from "@/shared/lib/cn";
-import { TEAM, initials } from "./team";
+import { TEAM, facePhoto, initials } from "./team";
 
 const FACES = [...TEAM].sort((a, b) => Number(!a.photo) - Number(!b.photo));
 
@@ -23,7 +23,7 @@ export function TeamLine({
             className="-ml-1.5 flex size-7 items-center justify-center overflow-hidden rounded-full bg-space-800 text-label font-semibold text-zinc ring-2 ring-void"
           >
             {p.photo ? (
-              <Image src={p.photo} alt="" width={56} height={56} className="size-full object-cover" />
+              <Image src={facePhoto(p.photo)} alt="" width={56} height={56} className="size-full object-cover" />
             ) : (
               <span data-initials={initials(p.name)} className="before:content-[attr(data-initials)]" />
             )}

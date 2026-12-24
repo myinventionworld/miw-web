@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 
-import { initials } from "./team";
+import { facePhoto, initials } from "./team";
 import { cn } from "@/shared/lib/cn";
 import { OrbitRing, orbitClasses } from "./orbit";
 import { useIdle } from "@/shared/lib/use-idle";
@@ -189,7 +189,7 @@ export function TeamOrbit({
         {p.photo ? (
           // Sized for the avatar grown under the pointer, at 2x.
           <Image
-            src={p.photo}
+            src={facePhoto(p.photo)}
             alt=""
             width={240}
             height={240}

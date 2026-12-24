@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { CONTACT_EMAIL } from "@/modules/contact";
 import { LocaleLink } from "@/modules/i18n";
-import { TEAM, initials } from "@/modules/team";
+import { TEAM, facePhoto, initials } from "@/modules/team";
 import {
   PROJECTS,
   ProjectThumb,
@@ -198,7 +198,7 @@ function Team({ onDismiss }: { onDismiss: () => void }) {
           >
             {person.photo ? (
               <Image
-                src={person.photo}
+                src={facePhoto(person.photo)}
                 alt=""
                 width={88}
                 height={88}
