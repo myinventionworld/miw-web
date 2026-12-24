@@ -78,11 +78,10 @@ export function ProductPlanets({ title }: { title: string }) {
         </div>
       </div>
 
-      <div aria-live="polite" className="mx-auto mt-6 min-h-44 max-w-2xl px-4 text-center md:min-h-28">
+      <div aria-live="polite" className="mx-auto mt-6 min-h-14 max-w-2xl px-4 text-center md:min-h-8">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={product.slug} {...SWAP}>
-            <p className="text-meta font-medium text-zinc">{t(`environment.${product.environment}`)}</p>
-            <p className="mt-3 text-copy leading-relaxed text-zinc">{t(`${product.id}.pitch`)}</p>
+            <p className="text-copy-lg leading-snug text-balance text-zinc">{t(`${product.id}.short`)}</p>
           </motion.div>
         </AnimatePresence>
       </div>

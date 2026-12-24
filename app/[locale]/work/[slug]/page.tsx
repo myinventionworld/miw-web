@@ -5,6 +5,7 @@ import {
   AmbientMixer,
   ArchDiagram,
   Device,
+  Fold,
   PairRace,
   ReadListen,
   SeatRace,
@@ -196,8 +197,6 @@ export default async function WorkCasePage(
         </p>
 
         {project.liveUrl && <ProductTicket project={project} solo className="mt-8" />}
-
-        <p className="mt-8 text-small text-zinc">{project.stack.join(" · ")}</p>
       </header>
 
       {/* The product itself: real screenshots where we have them, the working
@@ -286,6 +285,7 @@ export default async function WorkCasePage(
             label={t("case.diagramAlt")}
           />
         </div>
+        <p className="mt-6 text-small text-zinc">{project.stack.join(" · ")}</p>
       </section>
 
       {changes.length > 0 && (
@@ -326,25 +326,6 @@ export default async function WorkCasePage(
           </div>
         </section>
       )}
-
-      <section className="mt-20">
-        <SectionLabel n="03">{t("case.sections.solutions")}</SectionLabel>
-        <p className="mt-6 max-w-2xl text-copy-lg leading-relaxed text-platinum">
-          {t("case.sections.solutionsNote")}
-        </p>
-        <div className="mt-8 grid gap-x-12 md:grid-cols-2">
-          {solutions.map((s) => (
-            <div key={s.choice} className="border-t border-white/12 py-6">
-              <p className="text-copy leading-snug font-semibold text-white">
-                {s.choice}
-              </p>
-              <p className="mt-2.5 text-body leading-relaxed text-zinc">
-                {s.why}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {stages.length > 0 && (
         <section className="mt-20">
@@ -394,9 +375,26 @@ export default async function WorkCasePage(
         </section>
       )}
 
-      <section className="mt-20">
-        <SectionLabel n="04">{t("case.sections.results")}</SectionLabel>
-        <p className="mt-6 max-w-2xl text-copy-lg leading-relaxed text-platinum">
+      <div className="mt-20 border-b border-white/20">
+        <Fold title={t("case.sections.solutions")} count={solutions.length}>
+        <p className="max-w-2xl text-copy-lg leading-relaxed text-platinum">
+          {t("case.sections.solutionsNote")}
+        </p>
+        <div className="mt-8 grid gap-x-12 md:grid-cols-2">
+          {solutions.map((s) => (
+            <div key={s.choice} className="border-t border-white/12 py-6">
+              <p className="text-copy leading-snug font-semibold text-white">
+                {s.choice}
+              </p>
+              <p className="mt-2.5 text-body leading-relaxed text-zinc">
+                {s.why}
+              </p>
+            </div>
+          ))}
+        </div>
+        </Fold>
+        <Fold title={t("case.sections.results")} count={project.metrics.length}>
+        <p className="max-w-2xl text-copy-lg leading-relaxed text-platinum">
           {t(`${project.id}.results.lede`)}
         </p>
 
@@ -438,7 +436,8 @@ export default async function WorkCasePage(
             </tbody>
           </table>
         </div>
-      </section>
+        </Fold>
+      </div>
 
       <SentenceForm
         title={t("case.cta.title")}

@@ -6,6 +6,7 @@ export {
   type ProjectCase,
 } from "./projects";
 export { Device } from "./showcase/device";
+export { Fold } from "./showcase/fold";
 export { ReadListen, SeatRace } from "./showcase/explainers";
 export { AmbientMixer } from "./showcase/ambient-mixer";
 export { PairRace, SizeFinder } from "./showcase/plokhina";

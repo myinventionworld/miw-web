@@ -48,9 +48,7 @@
   "index": {
     "metaTitle": "Work · MIW",
     "metaDescription": "Projects by the MIW team: a seat-booking system, an offline reader and audiobook player, a film catalogue, and an online shoe store for a client. What each one does and how it is built.",
-    "eyebrow": "Work",
     "title": "What we have built",
-    "lede": "Projects our team built and runs, and what we build for clients.",
     "body": "The live ones you can open and try. A client project says how far along it is."
   },
   "case": {
@@ -88,6 +86,7 @@
   "omnibus_nss": {
     "category": "Seat booking · team project at CTU FEL",
     "headline": "Two passengers, one seat, no double booking",
+    "short": "Bus tickets across Europe, with every coach on a live map.",
     "openHint": "Watch the live map",
     "caseHint": "How the seat lock works",
     "pitch": "A bus booking system for routes across Europe. You find a ride on a live map, pick your seat on a plan of the coach and get a boarding pass with a QR code. When two people grab the same seat at the same moment, only one of them gets it.",
@@ -187,6 +186,7 @@
   "boowie": {
     "category": "Reader & audiobook player · personal project",
     "headline": "Books and audiobooks in one app, even offline",
+    "short": "Start with the text, then listen on from the same place.",
     "openHint": "Read a page",
     "caseHint": "How it works offline",
     "pitch": "Reads EPUB, FB2 and PDF and plays MP3 and M4B audiobooks. Books stay on the phone and open without internet; the built-in store has 82 free books. Pages turn like paper, sounds play while you read, and the year in books comes as stories to share.",
@@ -338,6 +338,7 @@
   "wovie_next": {
     "category": "Film catalogue · personal project",
     "headline": "Find a film, keep a watchlist",
+    "short": "A film catalogue with genres, TMDB ratings and favourites.",
     "openHint": "Find a film",
     "caseHint": "How it is built",
     "pitch": "A film catalogue with genres, TMDB ratings, favourites and watchlists, built to stay fast on top of a large third-party catalogue.",
@@ -397,6 +398,7 @@
   "jo_plokhina": {
     "category": "Online store and stock system · client project",
     "headline": "From a paper notebook to one system",
+    "short": "Stock, orders and delivery of a family shoe business in one system.",
     "caseHint": "From a notebook to one system",
     "pitch": "A family shoe business in Zhytomyr moves its stock, orders and delivery from a paper notebook into one system. Its first visible part is the online store, with stock in each market stall and size advice by foot length.",
     "credit": "Built by MIW Labs for the business. Stage 0 of 4 is done: the system is built and tested on demo data. Payments and Nova Poshta are stand-ins until real sales start.",

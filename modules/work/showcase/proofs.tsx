@@ -4,9 +4,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/shared/lib/cn";
-import { PROJECTS } from "../projects";
-
-const PRODUCTS = PROJECTS.filter((p) => !p.client);
 
 function PlainWords() {
   const { t } = useTranslation("about");
@@ -43,68 +40,31 @@ function PlainWords() {
   );
 }
 
-function OpenThem() {
-  const { t } = useTranslation("common");
-  return (
-    <ul>
-      {PRODUCTS.filter((p) => p.liveUrl).map((p) => (
-        <li key={p.slug}>
-          <a
-            href={p.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2.5 py-1.5 text-copy font-medium text-comet hover:underline"
-          >
-            <span className="size-2.5 rounded-full" style={{ background: p.color }} />
-            {t("project.openNamed", { name: p.name })}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Statuses() {
-  const { t } = useTranslation("projects");
-  const rows = PRODUCTS.map((p) => {
-    const target = p.metrics.find((m) => m.basis === "target");
-    return {
-      name: p.name,
-      status: t(`status.${p.status}`),
-      goal: target && `${t(`${p.id}.metrics.${target.id}.label`)}: ${target.value}, ${t("basis.target.label").toLowerCase()}`,
-    };
-  });
-  return (
-    <dl>
-      {rows.map((r) => (
-        <div key={r.name} className="grid grid-cols-[auto_1fr] gap-x-4 py-1.5 text-copy">
-          <dt className="font-medium text-white">{r.name}</dt>
-          <dd className="text-right text-platinum">{r.status}</dd>
-          {r.goal && <dd className="col-span-2 text-meta text-zinc">{r.goal}</dd>}
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** Each promise with its evidence: a term put plainly, products to open, statuses as they are. */
+/** What we promise. The first one can be tried on the spot. */
 export function Proofs({ items }: { items: { label: string; body: string }[] }) {
-  const evidence = [PlainWords, OpenThem, Statuses];
-  return items.map((p, i) => {
-    const Evidence = evidence[i];
-    return (
-      <div
-        key={p.label}
-        className="grid gap-6 border-t border-line py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-16 md:py-14"
-      >
-        <div>
-          <h3 className="text-[clamp(1.9rem,4.6vw,3.4rem)] leading-[1.04] font-bold tracking-[-0.045em] text-white">
-            {p.label}
-          </h3>
-          <p className="mt-3 text-copy leading-relaxed text-zinc">{p.body}</p>
-        </div>
-        <div>{Evidence && <Evidence />}</div>
+  const [first, ...rest] = items;
+  return (
+    <>
+      <div className="grid gap-6 border-t border-line py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-16 md:py-14">
+        <Pledge {...first} />
+        <PlainWords />
       </div>
-    );
-  });
+      <div className="grid gap-x-16 md:grid-cols-2">
+        {rest.map((p) => (
+          <div key={p.label} className="border-t border-line py-10 md:py-14">
+            <Pledge {...p} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function Pledge({ label, body }: { label: string; body: string }) {
+  return (
+    <div>
+      <h3 className="text-[clamp(1.9rem,4.6vw,3.4rem)] leading-[1.04] font-bold tracking-[-0.045em] text-white">{label}</h3>
+      <p className="mt-3 text-copy leading-relaxed text-zinc">{body}</p>
+    </div>
+  );
 }

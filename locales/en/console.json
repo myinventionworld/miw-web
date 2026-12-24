@@ -58,8 +58,7 @@
     "errSend": "The message did not go through. Try again, or send it from your email app to {{email}}.",
     "errLimited": "Too many messages from this connection. Try again in a few minutes, or write to {{email}}.",
     "errHuman": "We could not confirm the message came from a person. Try again, or write to {{email}}.",
-    "openMail": "Open in email",
-    "orWrite": "Or write to"
+    "openMail": "Open in email"
   },
   "receipt": {
     "sentTitle": "Received",

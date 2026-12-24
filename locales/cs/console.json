@@ -58,8 +58,7 @@
     "errSend": "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo ji pošlete ze své pošty na {{email}}.",
     "errLimited": "Z tohoto připojení přišlo příliš mnoho zpráv. Zkuste to za pár minut, nebo napište na {{email}}.",
     "errHuman": "Nepodařilo se ověřit, že zprávu posílá člověk. Zkuste to znovu, nebo napište na {{email}}.",
-    "openMail": "Otevřít v poště",
-    "orWrite": "Nebo napište na"
+    "openMail": "Otevřít v poště"
   },
   "receipt": {
     "sentTitle": "Máme to",

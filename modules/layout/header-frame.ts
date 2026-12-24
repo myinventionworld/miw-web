@@ -22,10 +22,10 @@ export const HEADER = {
   cta: "btn btn-sm ml-1 self-center sm:ml-2",
 } as const;
 
+/** Which menu item a stop on the home page belongs to. */
 export function navForSection(section: string | null): NavId | undefined {
-  if (section === "transmission") return "contact";
   if (section === "backend" || section === "commerce") return "services";
-  if (section === "labs") return "products";
-  if (section === "team") return "team";
+  if (section === "labs") return "work";
+  if (section === "team") return "about";
   return undefined;
 }

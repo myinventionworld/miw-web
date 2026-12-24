@@ -4,21 +4,7 @@
     "business": {
       "headline": "First versions people can use.",
       "lede": "MVPs, backends and AI features for startups and tech teams. Omnibus is one our team built."
-    },
-    "case": [
-      {
-        "label": "The problem",
-        "body": "Two people see the same seat free and both press book."
-      },
-      {
-        "label": "How it is built",
-        "body": "One short transaction takes a PostgreSQL lock on that seat before checking it."
-      },
-      {
-        "label": "The result",
-        "body": "In a test, 50 passengers go for one seat. One gets it, the rest are refused on the spot."
-      }
-    ]
+    }
   },
   "commerce": {
     "nav": "For small businesses",
@@ -45,23 +31,16 @@
       "You tell us what you need. A few lines are enough.",
       "A person from the team replies within one working day.",
       "We agree on budget and timing, from projects up to €2k."
-    ],
-    "example": "From a paper notebook to one system for a family shoe business in Zhytomyr."
+    ]
   },
   "labs": {
     "nav": "Our products",
     "cta": "Talk to us",
     "door": "See all our work",
     "business": {
-      "headline": "We build our own products too.",
-      "lede": "Boowie is a reader and audiobook player that works offline. Wovie is a film catalogue with watchlists. Both are live, so open them."
+      "headline": "We build our own products too."
     },
-    "land": "Land on Work",
-    "landNote": "All products and case studies",
-    "products": {
-      "boowie": "Reading and listening keep one position, even offline.",
-      "wovie": "Films with TMDB ratings and watchlists."
-    }
+    "land": "Land on Work"
   },
   "team": {
     "nav": "Team",

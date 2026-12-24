@@ -49,22 +49,18 @@ export default async function WorkIndexPage() {
           ]),
         ]}
       />
-      <section className={`${FRAME} pt-20 pb-20 text-center md:pt-28 md:pb-24`}>
-        <p className="text-small font-medium text-zinc">{t("index.eyebrow")}</p>
-        <h1 className="mx-auto mt-5 max-w-4xl text-[clamp(2.5rem,6.4vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white">
+      <section className={`${FRAME} pt-14 pb-14 text-center md:pt-24 md:pb-20`}>
+        <h1 className="mx-auto max-w-4xl text-[clamp(2.5rem,6.4vw,4.75rem)] leading-[1.02] font-bold tracking-[-0.05em] text-white">
           {t("index.title")}
         </h1>
-        <p className="mx-auto mt-7 max-w-2xl text-[1.25rem] leading-relaxed text-zinc">
-          {t("index.lede")}
-        </p>
-        <p className="mx-auto mt-3 max-w-2xl text-body leading-relaxed text-zinc">
+        <p className="mx-auto mt-5 max-w-2xl text-copy-lg leading-relaxed text-zinc">
           {t("index.body")}
         </p>
       </section>
 
       {PROJECTS.map((p, i) => (
         <section key={p.slug} id={p.slug} className={clsx("scroll-mt-14 overflow-x-clip", i % 2 === 0 && "bg-carbon")}>
-          <div className={`${FRAME} py-24 text-center md:py-28`}>
+          <div className={`${FRAME} py-16 text-center md:py-28`}>
             <p className="inline-flex items-center gap-2 text-small font-semibold text-white">
               <LandingMark id={`product:${p.slug}`}>
                 <span
@@ -78,7 +74,7 @@ export default async function WorkIndexPage() {
               {t(`${p.id}.headline`)}
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-[1.1875rem] leading-relaxed text-zinc">
-              {t(`${p.id}.pitch`)}
+              {t(`${p.id}.short`)}
             </p>
             <p className="mt-3 text-small text-zinc">
               {t(`environment.${p.environment}`)} · {t(`${p.id}.category`)}

@@ -64,7 +64,6 @@ export function StartupsBand() {
   const { t } = useTranslation(["stations", "common", "projects"]);
   const project = projectForStation("backend");
   const copy = t("backend.business", { returnObjects: true }) as StationCopy;
-  const facts = t("backend.case", { returnObjects: true }) as ProgramPoint[];
 
   return (
     <section id="backend" className="scroll-mt-14 overflow-x-clip bg-carbon">
@@ -80,6 +79,7 @@ export function StartupsBand() {
                 project={project}
                 status={t(`projects:environment.${project.environment}`)}
               />
+              <p className="mt-2 text-copy leading-snug text-white">{t(`projects:${project.id}.short`)}</p>
             </div>
             <div className="relative mt-6 pb-[9%] md:pb-[6%]">
               <Reveal className="w-[88%] md:w-[84%]">
@@ -94,21 +94,6 @@ export function StartupsBand() {
               </Reveal>
             </div>
 
-            <dl className="mt-10 grid gap-x-8 md:grid-cols-3">
-              {facts.map((f) => (
-                <div key={f.label} className="border-t border-line py-4">
-                  <dt className="text-small font-semibold text-comet">
-                    {f.label}
-                  </dt>
-                  <dd className="mt-1.5 text-copy leading-snug text-white">
-                    {f.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-2 text-meta text-steel">
-              {project.stack.join(" · ")}
-            </p>
           </>
         )}
 
@@ -314,9 +299,7 @@ export function CommerceBand() {
                 project={client}
                 status={t(`projects:environment.${client.environment}`)}
               />
-              <p className="mt-2 text-copy leading-snug text-white">
-                {t("commerce.example")}
-              </p>
+              <p className="mt-2 text-copy leading-snug text-white">{t(`projects:${client.id}.short`)}</p>
               <ProductLines project={client} className="mt-5" />
             </div>
           )}
@@ -338,7 +321,6 @@ export function ProductsBand() {
       <div className={FRAME}>
         <p className={EYEBROW}>{t("labs.nav")}</p>
         <h2 className={HEADLINE}>{copy.headline}</h2>
-        <p className={LEDE}>{copy.lede}</p>
 
         {boowie && wovie && (
           <div className="mt-12 grid gap-14 md:grid-cols-[38%_1fr] md:items-end md:gap-10">
@@ -362,7 +344,7 @@ export function ProductsBand() {
               <div className="mt-6">
                 <ProductLine project={boowie} status={status(boowie)} />
                 <p className="mt-2 text-copy leading-snug text-white">
-                  {t("labs.products.boowie")}
+                  {t(`projects:${boowie.id}.short`)}
                 </p>
                 <ProductTicket project={boowie} className="mt-5" />
               </div>
@@ -374,7 +356,7 @@ export function ProductsBand() {
               <div className="mt-6">
                 <ProductLine project={wovie} status={status(wovie)} />
                 <p className="mt-2 text-copy leading-snug text-white">
-                  {t("labs.products.wovie")}
+                  {t(`projects:${wovie.id}.short`)}
                 </p>
                 <ProductTicket project={wovie} className="mt-5" />
               </div>
@@ -382,12 +364,9 @@ export function ProductsBand() {
           </div>
         )}
 
-        <div className="mt-12 border-t border-line pt-5">
-          <p className="text-small text-zinc">{t("labs.landNote")}</p>
-          <LocaleLink href="/work" className={cn(LINK, "mt-1 inline-block")}>
-            {t("labs.door")}
-          </LocaleLink>
-        </div>
+        <LocaleLink href="/work" className={cn(LINK, "mt-12 inline-block")}>
+          {t("labs.door")}
+        </LocaleLink>
       </div>
     </section>
   );

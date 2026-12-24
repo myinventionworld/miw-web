@@ -21,26 +21,17 @@
     "menu": "Menu",
     "language": "Jazyk",
     "about": "O nás",
-    "products": "Produkty",
-    "team": "Tým",
     "aboutUs": "O nás",
     "drawer": {
       "services": "Weby a e-shopy pro malé firmy. MVP a AI funkce pro startupy.",
-      "products": "Věci, které jsme nejdřív udělali pro sebe.",
-      "team": "Sedm lidí v Praze.",
-      "contact": "Napište týmu napřímo."
+      "team": "Sedm lidí v Praze."
     }
   },
   "footer": {
     "back": "Zpět na úvod",
     "legal": "Právní informace",
     "terms": "Podmínky užívání",
-    "studio": "Studio",
-    "services": "Služby",
-    "products": "Produkty",
-    "team": "Tým",
     "allWork": "Všechny práce",
-    "writeUs": "Napište nám",
     "copyEmail": "Zkopírovat adresu",
     "copied": "Zkopírováno",
     "replyIn": "Odpovídáme do jednoho pracovního dne."
@@ -70,11 +61,7 @@
     }
   },
   "contact": {
-    "email": "E-mail",
-    "status": "Stav",
-    "reply": "Odpověď",
-    "replyTime": "Do jednoho pracovního dne",
-    "replyNote": "Odpovídá člověk z týmu, ne bot."
+    "replyTime": "Do jednoho pracovního dne"
   },
   "notFound": {
     "title": "Tahle stránka na naší mapě není.",

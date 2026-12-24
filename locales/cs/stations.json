@@ -4,21 +4,7 @@
     "business": {
       "headline": "První verze, které lidé používají.",
       "lede": "MVP, backendy a AI funkce pro startupy a technické týmy. Omnibus postavil náš tým."
-    },
-    "case": [
-      {
-        "label": "Problém",
-        "body": "Dva lidé vidí stejné místo volné a oba kliknou na rezervaci."
-      },
-      {
-        "label": "Jak je to postavené",
-        "body": "Jedna krátká transakce zamkne to místo v PostgreSQL dřív, než ho zkontroluje."
-      },
-      {
-        "label": "Výsledek",
-        "body": "V testu jde 50 cestujících po jednom místě. Dostane ho jeden, ostatní jsou hned odmítnuti."
-      }
-    ]
+    }
   },
   "commerce": {
     "nav": "Pro malé firmy",
@@ -45,23 +31,16 @@
       "Napíšete, co potřebujete. Stačí pár řádků.",
       "Člověk z týmu odpoví do jednoho pracovního dne.",
       "Domluvíme rozpočet a termín, od projektů do 2 tis. €."
-    ],
-    "example": "Od papírového sešitu k jednomu systému pro rodinnou firmu s obuví v Žytomyru."
+    ]
   },
   "labs": {
     "nav": "Naše produkty",
     "cta": "Napište nám",
     "door": "Všechny naše práce",
     "business": {
-      "headline": "Děláme i vlastní produkty.",
-      "lede": "Boowie je čtečka a přehrávač audioknih, který funguje offline. Wovie je katalog filmů se seznamy ke zhlédnutí. Oba běží, otevřete si je."
+      "headline": "Děláme i vlastní produkty."
     },
-    "land": "Přistát na stránce Práce",
-    "landNote": "Všechny produkty a případové studie",
-    "products": {
-      "boowie": "Čtení i poslech drží jednu pozici, i offline.",
-      "wovie": "Filmy s hodnocením z TMDB a seznamy ke zhlédnutí."
-    }
+    "land": "Přistát na stránce Práce"
   },
   "team": {
     "nav": "Tým",

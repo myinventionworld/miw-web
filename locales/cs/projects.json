@@ -48,9 +48,7 @@
   "index": {
     "metaTitle": "Práce · MIW",
     "metaDescription": "Projekty týmu MIW: rezervace míst v autobusech, offline čtečka a přehrávač audioknih, katalog filmů a e-shop s obuví pro klienta. Co každý dělá a jak je postavený.",
-    "eyebrow": "Práce",
     "title": "Co jsme postavili",
-    "lede": "Projekty, které náš tým postavil a provozuje, a to, co stavíme pro klienty.",
     "body": "Ty, které běží, si můžete otevřít a vyzkoušet. U klientského projektu je napsané, v jaké je fázi."
   },
   "case": {
@@ -88,6 +86,7 @@
   "omnibus_nss": {
     "category": "Rezervace míst · týmový projekt na ČVUT FEL",
     "headline": "Dva cestující, jedno místo, žádná dvojí rezervace",
+    "short": "Autobusové jízdenky po Evropě a každý spoj na živé mapě.",
     "openHint": "Podívat se na živou mapu",
     "caseHint": "Jak funguje zámek místa",
     "pitch": "Rezervační systém autobusů po celé Evropě. Spoj najdete na živé mapě, místo si vyberete na plánku autobusu a dostanete palubní lístek s QR kódem. Když dva lidé sáhnou po stejném místě ve stejnou chvíli, dostane ho jen jeden.",
@@ -187,6 +186,7 @@
   "boowie": {
     "category": "Čtečka a přehrávač audioknih · osobní projekt",
     "headline": "Knihy a audioknihy v jedné aplikaci, i offline",
+    "short": "Začněte číst a pokračujte v poslechu od stejného místa.",
     "openHint": "Začít číst",
     "caseHint": "Jak funguje offline",
     "pitch": "Čte EPUB, FB2 a PDF a přehrává audioknihy MP3 a M4B. Knihy zůstávají v telefonu a otevřou se bez internetu; vestavěný obchod nabízí 82 knih zdarma. Stránky se otáčejí jako papírové, při čtení hrají zvuky a rok v knihách přichází jako příběhy ke sdílení.",
@@ -338,6 +338,7 @@
   "wovie_next": {
     "category": "Katalog filmů · osobní projekt",
     "headline": "Najít film a mít seznam po ruce",
+    "short": "Katalog filmů s žánry, hodnocením z TMDB a oblíbenými.",
     "openHint": "Najít film",
     "caseHint": "Jak je to postavené",
     "pitch": "Katalog filmů s žánry, hodnocením z TMDB, oblíbenými a seznamy ke zhlédnutí. Postavený tak, aby zůstal rychlý nad velkým cizím katalogem.",
@@ -397,6 +398,7 @@
   "jo_plokhina": {
     "category": "E-shop a evidence zásob · klientský projekt",
     "headline": "Od papírového sešitu k jednomu systému",
+    "short": "Sklad, objednávky a doručení rodinné firmy s obuví v jednom systému.",
     "caseHint": "Od sešitu k jednomu systému",
     "pitch": "Rodinná firma s obuví v Žytomyru přesouvá zásoby, objednávky a doručení z papírového sešitu do jednoho systému. Jeho první viditelnou částí je e-shop se zásobami v každém stánku a doporučením velikosti podle délky chodidla.",
     "credit": "Staví MIW Labs pro tuto firmu. Etapa 0 ze 4 je hotová: systém je postavený a otestovaný na ukázkových datech. Platby a Nová pošta jsou zatím náhradní, dokud nezačne skutečný prodej.",

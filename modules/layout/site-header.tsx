@@ -7,7 +7,7 @@ import { Logo } from "@/shared/ui/logo";
 import { Glide } from "./glide";
 import { HEADER } from "./header-frame";
 import { LocaleMenu } from "./locale-menu";
-import { NAV, START_HREF, type NavId, type NavLabel } from "./nav";
+import { NAV, NAV_SHORT, START_HREF, type NavId, type NavLabel } from "./nav";
 import { TakeoffLink } from "./takeoff-link";
 
 export interface SiteHeaderText {
@@ -21,9 +21,6 @@ export function siteHeaderText(t: (key: string) => string): SiteHeaderText {
   return {
     nav: {
       services: t("nav.services"),
-      products: t("nav.products"),
-      team: t("nav.team"),
-      contact: t("nav.contact"),
       work: t("nav.work"),
       aboutUs: t("nav.aboutUs"),
     },
@@ -56,14 +53,15 @@ export function SiteHeader({
     ) : (
       <Link href={href(to)} transitionTypes={[CROSSFADE]} {...props} />
     );
-  const item = (entry: (typeof NAV)[number]) =>
+  const item = (current?: NavId) => (entry: (typeof NAV)[number]) =>
     go(entry.href, {
       key: entry.id,
       "data-glide": entry.id,
-      "aria-current": active === entry.id ? "page" : undefined,
-      className: cn(HEADER.item, active === entry.id ? HEADER.current : HEADER.idle),
+      "aria-current": current !== entry.id ? undefined : onHome ? "true" : "page",
+      className: cn(HEADER.item, current === entry.id ? HEADER.current : HEADER.idle),
       children: text.nav[entry.label],
     });
+  const page = onHome ? undefined : active;
 
   return (
     <ViewTransition name="site-header" share="site-header" default="none">
@@ -73,15 +71,15 @@ export function SiteHeader({
 
           <nav className={HEADER.nav}>
             <Glide current={active} className="flex items-stretch">
-              {NAV.filter((e) => e.flight).map(item)}
+              {NAV.map(item(active))}
             </Glide>
           </nav>
 
           <div className={HEADER.end}>
-            <Glide current={active} className="flex items-stretch gap-1">
-              {NAV.filter((e) => !e.flight).map(item)}
+            <Glide current={page} className="flex items-stretch gap-1 lg:hidden">
+              {NAV_SHORT.map(item(page))}
             </Glide>
-            <span aria-hidden className={HEADER.divider} />
+            <span aria-hidden className={cn(HEADER.divider, "lg:hidden")} />
             <LocaleMenu className="hidden sm:flex" />
             {go(START_HREF, {
               className: HEADER.cta,

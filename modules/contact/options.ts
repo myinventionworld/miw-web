@@ -1,5 +1,3 @@
-export type ConsoleTab = "business" | "startup";
-
 /** What the work actually is. Drives the scope prompt in the form. */
 export const ENGAGEMENTS = [
   "website",
@@ -11,11 +9,6 @@ export const ENGAGEMENTS = [
 ] as const;
 
 export type EngagementId = (typeof ENGAGEMENTS)[number];
-
-export const TAB_ENGAGEMENTS: Record<ConsoleTab, readonly EngagementId[]> = {
-  business: ["website", "eshop", "automation"],
-  startup: ["mvp", "ai", "review"],
-};
 
 /**
  * The visitor's budget, asked up front. These are their answers, not our

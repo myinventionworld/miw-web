@@ -3,7 +3,6 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { CONTACT_EMAIL } from "../contact";
 import { BUDGETS, ENGAGEMENTS, TIMELINES } from "../options";
 import type { FormField } from "../use-enquiry";
 import { FormNotes, Receipt, SendButton } from "./parts";
@@ -175,9 +174,6 @@ export function QuestionForm({ id, aside }: { id: string; aside?: ReactNode }) {
             )}
           </form>
         )}
-        <p className={s.write}>
-          {t("form.orWrite")} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        </p>
       </div>
     </section>
   );

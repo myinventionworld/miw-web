@@ -69,7 +69,6 @@ function Startups() {
   const { t } = useTranslation(["stations", "common", "projects"]);
   const project = projectForStation("backend");
   const copy = t("backend.business", { returnObjects: true }) as StationCopy;
-  const facts = t("backend.case", { returnObjects: true }) as ProgramPoint[];
 
   return (
     <div
@@ -94,7 +93,7 @@ function Startups() {
             <Dot color={project.color} />
             {project.name} · {t(`projects:environment.${project.environment}`)}
           </p>
-          <div className="relative mt-4 w-[min(100%,calc((100vh-470px)*1.98))] pb-[7%]">
+          <div className="relative mt-4 w-[min(100%,calc((100vh-300px)*1.75))] pb-[7%]">
             <StationWindow project={project} t={t} className="w-[84%]" />
             <StationPhone
               project={project}
@@ -102,21 +101,6 @@ function Startups() {
               className="absolute right-[6%] bottom-0 w-[18%]"
             />
           </div>
-          <dl className="mt-6 grid grid-cols-3 gap-6">
-            {facts.map((f) => (
-              <div key={f.label} className="border-t border-white/15 pt-3">
-                <dt className="text-small font-semibold text-comet">
-                  {f.label}
-                </dt>
-                <dd className="text-lift mt-1.5 text-copy leading-snug text-white">
-                  {f.body}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-small text-steel">
-            {project.stack.join(" · ")}
-          </p>
         </div>
       )}
     </div>
@@ -220,7 +204,7 @@ function Commerce({ onAction }: { onAction: () => void }) {
                 </span>
               </p>
               <p className="text-lift mt-1 text-small leading-snug text-zinc deck-short:hidden">
-                {t("commerce.example")}
+                {t(`projects:${client.id}.short`)}
               </p>
               <ProductLines project={client} className="mt-3 [--line-h:3.5rem]" />
             </div>
@@ -246,7 +230,7 @@ function ProductNote({ project }: { project: ProjectCase }) {
         </span>
       </p>
       <p className="text-lift mt-2 text-copy leading-snug text-white">
-        {t(`labs.products.${project.slug}`)}
+        {t(`projects:${project.id}.short`)}
       </p>
       <ProductTicket project={project} className="mt-4 [--ticket-h:5rem]" />
     </div>
@@ -259,15 +243,9 @@ function Products() {
   const boowie = projectBySlug("boowie");
   const wovie = projectBySlug("wovie");
   const door = (
-    <div className="lg:text-right">
-      <p className="text-lift text-small text-zinc">{t("labs.landNote")}</p>
-      <LocaleLink
-        href="/work"
-        className={cn(LINK, "mt-1 inline-block text-copy-lg")}
-      >
-        {t("labs.land")}
-      </LocaleLink>
-    </div>
+    <LocaleLink href="/work" className={cn(LINK, "inline-block text-copy-lg")}>
+      {t("labs.land")}
+    </LocaleLink>
   );
 
   return (

@@ -122,7 +122,7 @@ modules/
   team/                    The people, the orbit cover, its ASCII version and the team orbit
   contact/                 The contact form, its options and validation, the server action,
                            delivery (Resend / Telegram), spam checks, the contact address
-  layout/                  The nav every header shares, the light-page header, cover hero, footer,
+  layout/                  The nav every header shares, the light-page header, eclipse hero, footer,
                            language menu and switcher, error screen
   legal/                   The terms page and the operator facts it stands on
   i18n/                    Locale config, initTranslations(), provider, LocaleLink, hreflang

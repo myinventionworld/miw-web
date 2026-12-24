@@ -64,12 +64,10 @@ function Face({
 export function TeamHorizon({
   people,
   title,
-  lede,
   hint,
 }: {
   people: TeamMember[];
   title: string;
-  lede: string;
   hint: string;
 }) {
   const reduce = useReducedMotion();
@@ -110,7 +108,6 @@ export function TeamHorizon({
         >
           {title}
         </h2>
-        <p className="mx-auto mt-4 max-w-md text-[1.1875rem] leading-relaxed text-zinc">{lede}</p>
       </div>
 
       <div {...dial.bind} role="group" aria-label={title} data-dial="team" className={cn(s.dial, "relative mt-10 h-(--size) md:mt-12")}>

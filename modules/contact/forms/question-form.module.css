@@ -210,17 +210,6 @@
 .aside {
   margin-top: 1.25rem;
 }
-.write {
-  color: #a7b0cc;
-  font-size: var(--text-small);
-}
-.write a {
-  color: #f0afcb;
-  word-break: break-all;
-}
-.write a:hover {
-  text-decoration: underline;
-}
 
 /* On a phone the answers grow into the height the question leaves free. */
 @media (max-width: 47.99rem) {

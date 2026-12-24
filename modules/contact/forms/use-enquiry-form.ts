@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { clearBrief, readBrief } from "../brief-store";
 import type { BudgetId, EngagementId, TimelineId } from "../options";
 import { useEnquiry, type FormField } from "../use-enquiry";
 
@@ -26,13 +25,8 @@ export function useEnquiryForm({
 }) {
   const form = useRef<HTMLFormElement>(null);
   const [draft, setDraft] = useState<Draft>(EMPTY);
-  const enquiry = useEnquiry({ theme, order, onSent: clearBrief });
+  const enquiry = useEnquiry({ theme, order });
   const { status, setStatus } = enquiry;
-
-  useEffect(() => {
-    const brief = readBrief();
-    if (brief) setDraft((d) => ({ ...d, need: brief.need ?? undefined, scope: brief.scope }));
-  }, []);
 
   useEffect(() => {
     if (status.kind !== "error" || !status.field) return;

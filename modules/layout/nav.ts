@@ -1,11 +1,11 @@
 export const NAV = [
-  { id: "services", href: "/#backend", label: "services", flight: true },
-  { id: "products", href: "/#labs", label: "products", flight: true },
-  { id: "team", href: "/#team", label: "team", flight: true },
-  { id: "contact", href: "/#transmission", label: "contact", flight: true },
-  { id: "work", href: "/work", label: "work", flight: false },
-  { id: "about", href: "/about", label: "aboutUs", flight: false },
+  { id: "services", href: "/#backend", label: "services" },
+  { id: "work", href: "/work", label: "work" },
+  { id: "about", href: "/about", label: "aboutUs" },
 ] as const;
+
+/** What fits next to the button on a narrow screen: the pages. */
+export const NAV_SHORT = NAV.slice(1);
 
 export type NavId = (typeof NAV)[number]["id"];
 

@@ -21,26 +21,17 @@
     "menu": "Menu",
     "language": "Language",
     "about": "About",
-    "products": "Products",
-    "team": "Team",
     "aboutUs": "About us",
     "drawer": {
       "services": "Websites and stores for small businesses. MVPs and AI features for startups.",
-      "products": "Things we built for ourselves first.",
-      "team": "Seven people in Prague.",
-      "contact": "Write to the team directly."
+      "team": "Seven people in Prague."
     }
   },
   "footer": {
     "back": "Back to home",
     "legal": "Legal",
     "terms": "Terms of use",
-    "studio": "Studio",
-    "services": "Services",
-    "products": "Products",
-    "team": "Team",
     "allWork": "All work",
-    "writeUs": "Write to us",
     "copyEmail": "Copy the address",
     "copied": "Copied",
     "replyIn": "We reply within one working day."
@@ -70,11 +61,7 @@
     }
   },
   "contact": {
-    "email": "Email",
-    "status": "Status",
-    "reply": "Reply",
-    "replyTime": "Within one working day",
-    "replyNote": "A person from the team, not a bot."
+    "replyTime": "Within one working day"
   },
   "notFound": {
     "title": "This page is not on our map.",

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { locale as currentLocale } from "next/root-params";
 
-import { BriefProvider, NeedRows } from "@/modules/contact";
 import { EclipseHero, HeaderTone, Moonrise, PageTone } from "@/modules/layout";
 import { PageLayout } from "@/modules/layout/server";
 import { JsonLd, breadcrumbs, teamMembers } from "@/modules/seo";
@@ -9,7 +8,7 @@ import { TeamHorizon, type TeamMember, TEAM } from "@/modules/team";
 import { ProductPlanets, Proofs } from "@/modules/work";
 import { initTranslations, alternates, localeHref } from "@/modules/i18n";
 
-/** `about:what.items` and `about:values.items` — a label and one sentence. */
+/** `about:values.items` — a label and one sentence. */
 interface Point {
   label: string;
   body: string;
@@ -32,7 +31,7 @@ const FRAME = "mx-auto max-w-6xl px-4 sm:px-6 md:px-8";
 /**
  * Who the team is, as one eclipse: the cover's ink body grows until it is the
  * page, the team and the products pass in the dark, and a blue moon rises with
- * the question we would ask first.
+ * the way to start.
  */
 export default async function AboutPage() {
   const locale = await currentLocale();
@@ -58,7 +57,6 @@ export default async function AboutPage() {
     };
   });
 
-  const what = t("what.items", { returnObjects: true }) as Point[];
   const values = t("values.items", { returnObjects: true }) as Point[];
   const start = localeHref(locale, "/#transmission");
   const work = localeHref(locale, "/work");
@@ -93,7 +91,7 @@ export default async function AboutPage() {
       />
 
       <PageTone tone="dark">
-        <TeamHorizon people={people} title={t("team.title")} lede={t("team.lede")} hint={t("proof.dialHint")} />
+        <TeamHorizon people={people} title={t("team.title")} hint={t("proof.dialHint")} />
         <ProductPlanets title={t("work.title")} />
         <section className="bg-void">
           <div className={`${FRAME} py-24 md:py-36`}>
@@ -113,16 +111,11 @@ export default async function AboutPage() {
               <p className="mx-auto mt-6 max-w-xl text-center text-[1.1875rem] leading-relaxed text-zinc">
                 {t("cta.body")}
               </p>
-              <BriefProvider>
-                <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-2 md:gap-16">
-                  {(["business", "startup"] as const).map((tab, i) => (
-                    <div key={tab}>
-                      <h3 className="mb-4 text-copy font-semibold text-zinc">{what[i].label}</h3>
-                      <NeedRows tab={tab} startHref={start} />
-                    </div>
-                  ))}
-                </div>
-              </BriefProvider>
+              <p className="mt-10 text-center md:mt-12">
+                <Link href={start} className="btn">
+                  {t("cta.action")}
+                </Link>
+              </p>
             </section>
           </Moonrise>
         </PageTone>

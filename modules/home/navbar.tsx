@@ -15,6 +15,7 @@ import {
   LocaleMenu,
   LocaleSwitch,
   NAV,
+  NAV_SHORT,
   navForSection,
   type NavId,
 } from "@/modules/layout";
@@ -30,10 +31,7 @@ import { Logo } from "@/shared/ui/logo";
 import type { Section } from "@/shared/lib/landing";
 
 import { sectionAt } from "./flight";
-import { DRAWERS, NavDrawer, type DrawerId } from "./nav-drawer";
-
-const isDrawer = (id: NavId): id is DrawerId =>
-  (DRAWERS as readonly string[]).includes(id);
+import { NavDrawer } from "./nav-drawer";
 
 const ROW =
   "-mx-3 flex w-[calc(100%+1.5rem)] items-center border-b border-white/[0.08] px-3 py-3.5 text-left text-copy font-medium text-white transition-colors last:border-0 hover:bg-white/6";
@@ -50,7 +48,7 @@ export function Navbar({
 }) {
   const { t } = useTranslation("common");
   const [hovered, setHovered] = useState<NavId | null>(null);
-  const [open, setOpen] = useState<DrawerId | null>(null);
+  const [open, setOpen] = useState<NavId | null>(null);
   const [mobile, setMobile] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [section, setSection] = useState(() => sectionAt(progress.get()));
@@ -94,14 +92,11 @@ export function Navbar({
   const point = (id: NavId) => {
     hold();
     setHovered(id);
-    setOpen(isDrawer(id) ? id : null);
+    setOpen(id);
   };
 
   const fly: Partial<Record<NavId, () => void>> = {
     services: () => onFly("backend"),
-    products: () => onFly("labs"),
-    team: () => onFly("team"),
-    contact: () => onFly("transmission"),
   };
 
   const item = (
@@ -115,7 +110,9 @@ export function Navbar({
     const props = {
       className,
       "data-glide": id,
-      "aria-current": active === id ? ("page" as const) : undefined,
+      "aria-current": active === id ? ("true" as const) : undefined,
+      "aria-expanded": drawer ? open === id : undefined,
+      "aria-controls": drawer && open === id ? `drawer-${id}` : undefined,
       onMouseEnter: () => (drawer ? point(id) : setHovered(id)),
       onFocus: () => (drawer ? point(id) : setHovered(id)),
     };
@@ -123,10 +120,6 @@ export function Navbar({
       <button
         key={id}
         type="button"
-        aria-expanded={drawer && isDrawer(id) ? open === id : undefined}
-        aria-controls={
-          drawer && isDrawer(id) && open === id ? `drawer-${id}` : undefined
-        }
         onClick={() => {
           dismiss();
           go();
@@ -183,7 +176,7 @@ export function Navbar({
 
             <nav className={HEADER.nav} onMouseLeave={() => setHovered(null)}>
               <Glide current={pointed ?? active} className="flex items-stretch">
-                {NAV.filter((e) => e.flight).map(({ id, href, label }) =>
+                {NAV.map(({ id, href, label }) =>
                   item(
                     id,
                     href,
@@ -199,12 +192,12 @@ export function Navbar({
             </nav>
 
             <div className={HEADER.end}>
-              <Glide className="flex items-stretch gap-1">
-                {NAV.filter((e) => !e.flight).map(({ id, href, label }) =>
+              <Glide className="flex items-stretch gap-1 lg:hidden">
+                {NAV_SHORT.map(({ id, href, label }) =>
                   item(id, href, cn(HEADER.item, HEADER.idle), t(`nav.${label}`)),
                 )}
               </Glide>
-              <span aria-hidden className={HEADER.divider} />
+              <span aria-hidden className={cn(HEADER.divider, "lg:hidden")} />
               <LocaleMenu className="hidden sm:flex" />
               <button
                 type="button"
