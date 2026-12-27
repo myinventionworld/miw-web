@@ -1,0 +1,45 @@
+.routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 40rem));
+  justify-content: center;
+  padding: 1rem 0 1.375rem;
+}
+
+.route {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  color: white;
+  font-size: var(--text-title);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.route:is(:hover, :focus-visible) {
+  color: var(--color-comet);
+}
+
+.route:focus-visible {
+  outline: none;
+}
+
+.route:focus-visible span {
+  outline: 2px solid var(--color-comet);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.art {
+  width: min(100%, 11.75rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+@media (max-height: 44rem) {
+  .art { width: 9.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route { transition: color 250ms; }
+}

@@ -50,6 +50,7 @@ export function Navbar({
   const [hovered, setHovered] = useState<NavId | null>(null);
   const [open, setOpen] = useState<NavId | null>(null);
   const [mobile, setMobile] = useState(false);
+  const servicesButton = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [section, setSection] = useState(() => sectionAt(progress.get()));
   useMotionValueEvent(progress, "change", (p) => setSection(sectionAt(p)));
@@ -58,6 +59,10 @@ export function Navbar({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      if (document.activeElement?.closest("#drawer-services")) {
+        servicesButton.current?.focus();
+        setHovered(null);
+      }
       setMobile(false);
       setOpen(null);
     };
@@ -79,6 +84,7 @@ export function Navbar({
   const release = () => {
     hold();
     closeTimer.current = setTimeout(() => {
+      if (document.querySelector("#drawer-services :focus-visible")) return;
       setOpen(null);
       setHovered(null);
     }, 140);
@@ -120,6 +126,15 @@ export function Navbar({
       <button
         key={id}
         type="button"
+        ref={drawer && id === "services" ? servicesButton : undefined}
+        onKeyDown={(event) => {
+          if (!drawer || id !== "services" || event.key !== "ArrowDown") return;
+          event.preventDefault();
+          point(id);
+          requestAnimationFrame(() => {
+            document.querySelector<HTMLButtonElement>("#drawer-services button")?.focus();
+          });
+        }}
         onClick={() => {
           dismiss();
           go();
@@ -160,6 +175,11 @@ export function Navbar({
           className={cn("fixed inset-x-0 top-0 z-50", HEADER.bar, className)}
           onMouseEnter={hold}
           onMouseLeave={release}
+          onBlur={(event) => {
+            if (open === "services" && !event.currentTarget.contains(event.relatedTarget)) {
+              dismiss();
+            }
+          }}
         >
           <div className={HEADER.row}>
             <button
