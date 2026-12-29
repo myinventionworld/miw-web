@@ -20,6 +20,7 @@ import "../globals.css";
 import { CookieBanner } from "@/modules/cookies";
 import {
   TranslationsProvider,
+  clientResources,
   initTranslations,
   NAMESPACES,
   alternates,
@@ -36,8 +37,8 @@ const OG_LOCALE: Record<Locale, string> = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030305",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 /** Three documents, one per language, all prerendered. */
@@ -86,7 +87,7 @@ export default async function RootLayout(props: LayoutProps<"/[locale]">) {
         <TranslationsProvider
           locale={locale}
           namespaces={NAMESPACES}
-          resources={resources}
+          resources={clientResources(resources, locale, i18nConfig.defaultLocale)}
         >
           {props.children}
           <CookieBanner />

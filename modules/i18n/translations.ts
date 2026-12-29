@@ -13,7 +13,6 @@ export const NAMESPACES = [
   "common",
   "stations",
   "projects",
-  "careers",
   "console",
   // The header's Team drawer lists each person's role from here.
   "about",
