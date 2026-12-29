@@ -53,7 +53,7 @@ export async function generateMetadata(
 
   return {
     title: `${project.name}: ${t(`${project.id}.headline`)}`,
-    description: t(`${project.id}.pitch`),
+    description: t(`${project.id}.metaDescription`),
     alternates: alternates(locale, `/work/${slug}`),
   };
 }
