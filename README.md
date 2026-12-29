@@ -73,7 +73,7 @@ run as the `smoke-screenshots` artifact.
 `type(scope): summary`, as in [CONTRIBUTING.md](CONTRIBUTING.md). It runs again when the title
 is edited.
 
-Dependabot (`.github/dependabot.yml`) opens a pull request into `redesign/product` every
+Dependabot (`.github/dependabot.yml`) opens a pull request into `master` every
 Monday: minor and patch updates of npm packages together, each major on its own, and the
 GitHub Actions in one more. Their titles start with `chore(deps):`. CI runs on each of them.
 
