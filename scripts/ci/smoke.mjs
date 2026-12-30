@@ -17,7 +17,7 @@ import { chromium } from "playwright";
 const BASE = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
 const OUT = process.env.SMOKE_OUT || "smoke-screenshots";
 const LOCALES = ["en", "ru", "cs"];
-const ROUTES = ["", "/about", "/work", "/work/omnibus", "/work/boowie", "/work/wovie"];
+const ROUTES = ["", "/about", "/work", "/work/omnibus", "/work/boowie", "/work/wovie", "/work/jo-plokhina"];
 const PAGES = LOCALES.flatMap((l) => ROUTES.map((r) => `/${l}${r}`));
 const SHOTS = ["/en", "/en/about", "/en/work", "/en/work/omnibus", "/ru/work/wovie", "/cs/about"];
 

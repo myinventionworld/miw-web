@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MIW: weby, produkty a AI nástroje z Prahy",
-    "description": "MIW je sedmičlenný tým z Prahy. Malým firmám děláme weby, e-shopy a automatizaci, startupům MVP a funkce s AI. A k tomu vlastní produkty."
+    "description": "Sedmičlenný tým z Prahy. Malým firmám děláme weby, e-shopy, platformy a automatizaci, startupům MVP a funkce s AI."
   },
   "brand": {
     "tagline": "MIW Labs · Praha",
@@ -23,7 +23,7 @@
     "about": "O nás",
     "aboutUs": "O nás",
     "drawer": {
-      "services": "Weby a e-shopy pro malé firmy. MVP a funkce s AI pro startupy.",
+      "services": "Weby, e-shopy a platformy pro malé firmy. MVP a funkce s AI pro startupy.",
       "team": "Sedm lidí v Praze."
     }
   },
@@ -45,7 +45,7 @@
   "home": {
     "titleTop": "Malý tým.",
     "titleBottom": "Dotažený software.",
-    "lede": "Je nás sedm a jsme v Praze. Malým firmám děláme weby, e-shopy a automatizaci, startupům MVP a funkce s AI.",
+    "lede": "Je nás sedm a jsme v Praze. Malým firmám děláme weby, platformy a automatizaci, startupům MVP a funkce s AI.",
     "ctaContact": "Probrat projekt",
     "ctaStations": "Co děláme",
     "ctaWork": "Naše projekty",

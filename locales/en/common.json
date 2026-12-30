@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MIW: websites, products and AI tools from Prague",
-    "description": "MIW is a team of seven in Prague. We build websites, online stores and automation for small businesses, and MVPs and AI features for startups. We also build our own products."
+    "description": "A team of seven in Prague. We build websites, online stores, platforms and automation for small businesses, and MVPs and AI features for startups."
   },
   "brand": {
     "tagline": "MIW Labs · Prague",
@@ -23,7 +23,7 @@
     "about": "About",
     "aboutUs": "About us",
     "drawer": {
-      "services": "Websites and stores for small businesses. MVPs and AI features for startups.",
+      "services": "Websites, stores and platforms for small businesses. MVPs and AI features for startups.",
       "team": "Seven people in Prague."
     }
   },
@@ -45,7 +45,7 @@
   "home": {
     "titleTop": "Small team.",
     "titleBottom": "Finished software.",
-    "lede": "Seven people in Prague. We build websites, online stores and automation for small businesses, and MVPs and AI features for startups.",
+    "lede": "Seven people in Prague. We build websites, platforms and automation for small businesses, and MVPs and AI features for startups.",
     "ctaContact": "Start a project",
     "ctaStations": "See what we do",
     "ctaWork": "See our work",
