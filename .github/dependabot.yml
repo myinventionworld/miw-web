@@ -1,4 +1,4 @@
-# Dependency updates as pull requests into the working branch, once a week.
+# Dependency updates as pull requests into master, once a week.
 # Minor and patch bumps come as one PR so they can be checked and merged in
 # one go; a major version gets a PR of its own. CI runs on each of them.
 # Titles read chore(deps): bump …, as CONTRIBUTING.md asks of every PR.
@@ -6,7 +6,7 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: redesign/product
+    target-branch: master
     schedule:
       interval: weekly
       day: monday
@@ -19,7 +19,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: redesign/product
+    target-branch: master
     schedule:
       interval: weekly
       day: monday

@@ -70,10 +70,6 @@
   --color-wovie: #f4bc4b;
 }
 
-:root {
-  color-scheme: dark;
-}
-
 html,
 body {
   background: #05070f;

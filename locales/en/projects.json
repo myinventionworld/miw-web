@@ -46,7 +46,7 @@
     }
   },
   "index": {
-    "metaTitle": "Work · MIW",
+    "metaTitle": "Our work: web apps and online stores · MIW",
     "metaDescription": "Projects by the MIW team: a seat-booking system, an offline reader and audiobook player, a film catalogue, and an online shoe store for a client. What each one does and how it is built.",
     "title": "What we have built",
     "body": "The live ones you can open and try. A client project says how far along it is."
@@ -90,6 +90,7 @@
     "openHint": "Watch the live map",
     "caseHint": "How the seat lock works",
     "pitch": "A bus booking system for routes across Europe. You find a ride on a live map, pick your seat on a plan of the coach and get a boarding pass with a QR code. When two people grab the same seat at the same moment, only one of them gets it.",
+    "metaDescription": "Bus tickets across Europe: find a ride on a live map, pick a seat on the coach plan and get a QR boarding pass. Nobody gets the same seat twice.",
     "credit": "Team semester project at CTU FEL by Mykhailo Plokhin and Ivan Shestachenko. A demo, not a real carrier.",
     "metrics": {
       "race": {
@@ -190,6 +191,7 @@
     "openHint": "Read a page",
     "caseHint": "How it works offline",
     "pitch": "Reads EPUB, FB2 and PDF and plays MP3 and M4B audiobooks. Books stay on the phone and open without internet; the built-in store has 82 free books. Pages turn like paper, sounds play while you read, and the year in books comes as stories to share.",
+    "metaDescription": "A reader for EPUB, FB2 and PDF and a player for MP3 and M4B audiobooks. Works offline, with 82 free books in the built-in store.",
     "credit": "Personal project by Mykhailo Plokhin. Installs from the browser on Android and iPhone.",
     "metrics": {
       "formats": {
@@ -342,6 +344,7 @@
     "openHint": "Find a film",
     "caseHint": "How it is built",
     "pitch": "A film catalogue with genres, TMDB ratings, favourites and watchlists, built to stay fast on top of a large third-party catalogue.",
+    "metaDescription": "A film catalogue with genres, TMDB ratings, favourites and watchlists, built to stay fast on top of a large third-party catalogue.",
     "credit": "Personal project by Mykhailo Plokhin. Work in progress.",
     "metrics": {
       "route": {
@@ -401,6 +404,7 @@
     "short": "Stock, orders and delivery of a family shoe business in one system.",
     "caseHint": "From a notebook to one system",
     "pitch": "A family shoe business in Zhytomyr moves its stock, orders and delivery from a paper notebook into one system. Its first visible part is the online store, with stock in each market stall and size advice by foot length.",
+    "metaDescription": "A family shoe business moves its stock, orders and delivery from a paper notebook into one system. The online store comes first.",
     "credit": "Built by MIW Labs for the business. Stage 0 of 4 is done: the system is built and tested on demo data. Payments and Nova Poshta are stand-ins until real sales start.",
     "metrics": {
       "race": {
