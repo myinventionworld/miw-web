@@ -49,7 +49,7 @@ export function SiteHeader({
     props: Omit<React.ComponentProps<typeof Link>, "href"> & { "data-glide"?: string },
   ) =>
     flies(to) ? (
-      <TakeoffLink href={href(to)} back={to === "/"} {...props} />
+      <TakeoffLink href={href(to)} {...props} />
     ) : (
       <Link href={href(to)} transitionTypes={[CROSSFADE]} {...props} />
     );
@@ -67,7 +67,12 @@ export function SiteHeader({
     <ViewTransition name="site-header" share="site-header" default="none">
       <header className={cn("sticky top-0 z-40", HEADER.bar)}>
         <div className={HEADER.row}>
-          {go("/", { className: HEADER.logo, "aria-label": text.logoAria, children: <Logo /> })}
+          {go("/", {
+            className: HEADER.logo,
+            "aria-label": text.logoAria,
+            onClick: onHome ? () => window.scrollTo({ top: 0 }) : undefined,
+            children: <Logo />,
+          })}
 
           <nav className={HEADER.nav}>
             <Glide current={active} className="flex items-stretch">

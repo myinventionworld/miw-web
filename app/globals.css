@@ -80,6 +80,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* A stage lets the pointer through to the planets, but its words stay selectable. */
+.stage-copy :is(h1, h2, h3, p, li) {
+  pointer-events: auto;
+}
+
 ::selection {
   background: var(--color-comet);
   color: var(--color-void);

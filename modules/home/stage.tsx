@@ -96,7 +96,7 @@ export function Stage({
     <motion.section
       style={{ opacity, y, scale, visibility }}
       className={cn(
-        "pointer-events-none fixed inset-0 z-20 will-change-transform",
+        "stage-copy pointer-events-none fixed inset-0 z-20 will-change-transform",
         className,
       )}
     >
