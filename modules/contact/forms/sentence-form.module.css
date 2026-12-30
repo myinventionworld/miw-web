@@ -133,24 +133,34 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.875rem 1.75rem;
   align-items: end;
-  padding-top: 1.375rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
-.end:focus-within {
-  border-color: #f0afcb;
+.task span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #a7b0cc;
+  font-size: var(--text-small);
+  font-weight: 600;
 }
 .end textarea {
   display: block;
   width: 100%;
-  min-height: 3.75rem;
+  min-height: 5.5rem;
   max-height: 11.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
   font-size: 1.25rem;
   line-height: 1.45;
   resize: none;
   field-sizing: content;
 }
 .end textarea:focus {
+  border-color: #f0afcb;
   outline: none;
+}
+.end textarea[aria-invalid="true"] {
+  border-color: #ffc98a;
 }
 .notes {
   grid-column: 1 / -1;

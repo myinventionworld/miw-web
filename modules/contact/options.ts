@@ -3,8 +3,11 @@ export const ENGAGEMENTS = [
   "website",
   "eshop",
   "automation",
+  "system",
+  "platform",
   "mvp",
   "ai",
+  "scaling",
   "review",
 ] as const;
 

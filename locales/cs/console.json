@@ -12,6 +12,14 @@
       "label": "Sklad, objednávky, rezervace",
       "prompt": "Co dnes evidujete a kde: v sešitu, v Excelu, nebo jinde?"
     },
+    "system": {
+      "label": "Informační systém",
+      "prompt": "Co má systém držet na jednom místě a kdo s ním bude pracovat?"
+    },
+    "platform": {
+      "label": "Platforma",
+      "prompt": "Kdo bude platformu používat a co na ní má jít udělat?"
+    },
     "mvp": {
       "label": "MVP",
       "prompt": "Co to bude za produkt, pro koho je a co musí umět první verze?"
@@ -20,9 +28,13 @@
       "label": "Funkce s AI",
       "prompt": "Jakou práci má převzít AI a jaká data k tomu potřebuje?"
     },
+    "scaling": {
+      "label": "Škálování",
+      "prompt": "Co dnes běží, kolik lidí to používá a kde to začíná být pomalé?"
+    },
     "review": {
-      "label": "Revize kódu",
-      "prompt": "Co už máte a co vás na tom trápí?"
+      "label": "Analýza architektury",
+      "prompt": "Co už máte a co vás na tom trápí?"
     }
   },
   "budgets": {
@@ -40,7 +52,7 @@
   },
   "form": {
     "engagement": "Co potřebujete",
-    "budget": "Rozpočet",
+    "budget": "Váš rozpočet",
     "timeline": "Kdy",
     "name": "Jméno",
     "email": "E-mail",
@@ -97,9 +109,12 @@
       "website": "web",
       "eshop": "e-shop",
       "automation": "systém pro sklad, objednávky nebo rezervace",
+      "system": "malý informační systém",
+      "platform": "platformu",
       "mvp": "MVP",
       "ai": "funkci s AI",
-      "review": "revizi kódu"
+      "scaling": "pomoc se škálováním",
+      "review": "analýzu architektury"
     },
     "budgets": {
       "upto-2k": "do 2 tis. €",
@@ -118,7 +133,7 @@
   "questions": {
     "need": "Co potřebujete?",
     "needHint": "Vyberte možnost nebo stiskněte její číslo.",
-    "budget": "Jaký je rozpočet?",
+    "budget": "Jaký máte rozpočet?",
     "budgetHint": "Stačí přibližná částka.",
     "timeline": "Kdy chcete začít?",
     "contact": "Kam vám máme odpovědět?",
