@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@/shared/lib/cn";
+import { useCalm } from "@/shared/lib/use-calm";
 
 const SHOPPERS = 12;
 const PER_PAIR = 3;
@@ -24,7 +25,7 @@ export function PairRace() {
   const k = (s: string) => t(`jo_plokhina.race.${s}`);
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [phase, setPhase] = useState(0);
   const shown = reduce ? 2 : phase;
 
@@ -191,7 +192,7 @@ export function SizeFinder() {
     t(`jo_plokhina.fit.${s}`, o);
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const [foot, setFoot] = useState(FOOT.rest);
   const [fit, setFit] = useState(0);
   const touched = useRef(false);

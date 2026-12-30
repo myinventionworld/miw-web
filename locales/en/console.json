@@ -12,6 +12,14 @@
       "label": "Stock, orders, booking",
       "prompt": "What do you keep track of today, and how: paper, Excel, something else?"
     },
+    "system": {
+      "label": "Information system",
+      "prompt": "What should the system keep in one place, and who will work with it?"
+    },
+    "platform": {
+      "label": "Platform",
+      "prompt": "Who meets on the platform, and what should they be able to do there?"
+    },
     "mvp": {
       "label": "MVP",
       "prompt": "What are you building, who is it for, and what must the first version do?"
@@ -20,8 +28,12 @@
       "label": "AI feature",
       "prompt": "Which task should AI take off people, and what data does it need?"
     },
+    "scaling": {
+      "label": "Scaling",
+      "prompt": "What runs today, how many people use it, and where does it slow down?"
+    },
     "review": {
-      "label": "Code review",
+      "label": "Architecture review",
       "prompt": "What exists today, and what worries you about it?"
     }
   },
@@ -40,7 +52,7 @@
   },
   "form": {
     "engagement": "What do you need",
-    "budget": "Budget",
+    "budget": "Your budget",
     "timeline": "When",
     "name": "Name",
     "email": "Email",
@@ -97,9 +109,12 @@
       "website": "a website",
       "eshop": "an online store",
       "automation": "a system for stock, orders or booking",
+      "system": "a small information system",
+      "platform": "a platform",
       "mvp": "an MVP",
       "ai": "an AI feature",
-      "review": "a code review"
+      "scaling": "help with scaling",
+      "review": "an architecture review"
     },
     "budgets": {
       "upto-2k": "up to €2k",
@@ -118,7 +133,7 @@
   "questions": {
     "need": "What do you need?",
     "needHint": "Pick one, or press its number.",
-    "budget": "What is the budget?",
+    "budget": "What is your budget?",
     "budgetHint": "A rough range is enough.",
     "timeline": "When do you want to start?",
     "contact": "Where do we write back?",

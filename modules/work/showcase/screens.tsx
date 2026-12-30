@@ -26,6 +26,10 @@ import omnibusResults from "../screens/omnibus-results.webp";
 import omnibusRide from "../screens/omnibus-ride.webp";
 import omnibusSeats from "../screens/omnibus-seats.webp";
 import omnibusTicket from "../screens/omnibus-ticket.webp";
+import plokhinaCatalog from "../screens/plokhina-catalog.webp";
+import plokhinaHome from "../screens/plokhina-home.webp";
+import plokhinaProduct from "../screens/plokhina-product.webp";
+import plokhinaProductMobile from "../screens/plokhina-product-mobile.webp";
 import wovieFilm from "../screens/wovie-film.webp";
 import wovieFilmHero from "../screens/wovie-film-hero.webp";
 import wovieHome from "../screens/wovie-home.webp";
@@ -84,6 +88,10 @@ const SHOTS = {
   boowieAchievements: boowieAchievements,
   boowieYear: boowieYear,
   boowieYearDays: boowieYearDays,
+  plokhinaHome: plokhinaHome,
+  plokhinaCatalog: plokhinaCatalog,
+  plokhinaProduct: plokhinaProduct,
+  plokhinaProductMobile: plokhinaProductMobile,
   wovieHome: wovieHome,
   wovieFilm: wovieFilm,
   wovieFilmHero: wovieFilmHero,
@@ -134,7 +142,7 @@ const BY_PROJECT: Record<
     // The still is the first frame of the recording: the home page, a ride
     // picked on the live map, its departures and a seat.
     desktop: "omnibusFlowStart",
-    phones: ["omnibusRide", "omnibusSeats", "omnibusHomeMobile", "omnibusMobile"],
+    phones: ["omnibusSeats", "omnibusRide", "omnibusHomeMobile", "omnibusMobile"],
     windows: ["omnibusResults", "omnibusBooking"],
     video: { mp4: "/screens/omnibus-tour.mp4" },
     wideUpdate: { shot: "omnibusMap", key: "map", video: { mp4: "/screens/omnibus-map.mp4" } },
@@ -172,6 +180,11 @@ const BY_PROJECT: Record<
     phones: [],
     windows: ["wovieHome", "wovieTrailer", "wovieSignup"],
     video: { mp4: "/screens/wovie-hero.mp4" },
+  },
+  "jo-plokhina": {
+    desktop: "plokhinaHome",
+    phones: ["plokhinaProductMobile"],
+    windows: ["plokhinaCatalog", "plokhinaProduct"],
   },
 };
 

@@ -147,8 +147,12 @@ function Deck({
   );
 
   const fly = useCallback(
-    (to: Section | null) =>
-      travel(!to ? 0 : to === "transmission" ? CONSOLE_ANCHOR : stationById(to).anchor),
+    (to: Section | null) => {
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      travel(!to ? 0 : to === "transmission" ? CONSOLE_ANCHOR : stationById(to).anchor);
+    },
     [travel],
   );
 
@@ -375,9 +379,18 @@ export function Experience() {
     };
     window.addEventListener("pointermove", onPointer, { passive: true });
 
+    const dropSelection = (e: PointerEvent) => {
+      if (e.button !== 0 || !(e.target instanceof Element)) return;
+      if (!e.target.closest("h1, h2, h3, p, li, input, textarea")) {
+        window.getSelection()?.removeAllRanges();
+      }
+    };
+    window.addEventListener("pointerdown", dropSelection);
+
     return () => {
       motionQuery.removeEventListener("change", syncMotion);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", dropSelection);
     };
   }, []);
 

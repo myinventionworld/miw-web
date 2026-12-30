@@ -104,9 +104,12 @@ export function rememberedStation(): Section | null {
   return sectionFromHash(session((s) => s.getItem(STATION_KEY)) ?? "");
 }
 
-/** Marks the next arrival on the flight as a take-off. */
+/** Marks the next arrival on the flight as a take-off to where the link points, not to the station left behind. */
 export function markTakeoff() {
-  session((s) => s.setItem(TAKEOFF_KEY, "1"));
+  session((s) => {
+    s.removeItem(STATION_KEY);
+    s.setItem(TAKEOFF_KEY, "1");
+  });
 }
 
 /** True once, on the first arrival after a landing or a take-off link. */

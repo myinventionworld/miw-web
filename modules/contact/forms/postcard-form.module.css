@@ -116,6 +116,11 @@
   flex-wrap: wrap;
   gap: 0.4375rem;
 }
+.chips > span {
+  width: 100%;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
 .chips button {
   min-height: 2.5rem;
   padding: 0 0.8125rem;

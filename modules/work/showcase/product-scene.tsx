@@ -7,7 +7,7 @@ import boowiePlayer from "../screens/boowie-player.webp";
 import boowieReader from "../screens/boowie-reader.webp";
 import boowieStore from "../screens/boowie-store.webp";
 import omnibusFlowStart from "../screens/omnibus-flow-start.webp";
-import omnibusRide from "../screens/omnibus-ride.webp";
+import omnibusSeats from "../screens/omnibus-seats.webp";
 import wovieFilmHero from "../screens/wovie-film-hero.webp";
 import wovieHome from "../screens/wovie-home.webp";
 import type { ProjectCase } from "../projects";
@@ -30,7 +30,7 @@ export function ProductScene({ project, playing }: { project: ProjectCase; playi
           overlay={<WindowVideo playing={playing} video={{ mp4: "/screens/omnibus-tour.mp4" }} />}
         />
         <PhoneFrame
-          shot={{ src: omnibusRide, alt: alt("omnibusRide") }}
+          shot={{ src: omnibusSeats, alt: alt("omnibusSeats") }}
           className="absolute right-0 bottom-0 w-[36%] md:w-[22%]"
         />
       </div>

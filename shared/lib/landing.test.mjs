@@ -6,6 +6,9 @@ import {
   LANDING,
   TAKEOFF,
   landingMarkFor,
+  markTakeoff,
+  rememberDeparture,
+  rememberedStation,
   sectionFromHash,
   transitionType,
 } from "./landing.ts";
@@ -54,5 +57,25 @@ describe("landingMarkFor", () => {
   test("other pages take nothing", () => {
     assert.equal(landingMarkFor("/en/terms", "boowie"), null);
     assert.equal(landingMarkFor("/en", "boowie"), null);
+  });
+});
+
+describe("markTakeoff", () => {
+  test("a link home forgets the station, the browser's Back does not", (t) => {
+    const store = new Map();
+    t.after(() => delete globalThis.sessionStorage);
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true,
+      value: {
+        getItem: (k) => store.get(k) ?? null,
+        setItem: (k, v) => store.set(k, v),
+        removeItem: (k) => store.delete(k),
+      },
+    });
+
+    rememberDeparture("commerce");
+    assert.equal(rememberedStation(), "commerce");
+    markTakeoff();
+    assert.equal(rememberedStation(), null);
   });
 });

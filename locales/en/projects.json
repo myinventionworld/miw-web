@@ -61,7 +61,7 @@
       "solutionsNote": "Each choice, and the alternative it beat.",
       "results": "Numbers",
       "changes": "What changes",
-      "changesNote": "The same work, before and with the system.",
+      "changesNote": "The same work, before and after launch.",
       "stages": "Stages",
       "stagesNote": "Each stage starts only when the one before has passed its gate.",
       "updates": "What's new"
@@ -84,14 +84,14 @@
     }
   },
   "omnibus_nss": {
-    "category": "Seat booking · team project at CTU FEL",
+    "category": "Seat booking platform · our own R&D",
     "headline": "Two passengers, one seat, no double booking",
     "short": "Bus tickets across Europe, with every coach on a live map.",
     "openHint": "Watch the live map",
     "caseHint": "How the seat lock works",
     "pitch": "A bus booking system for routes across Europe. You find a ride on a live map, pick your seat on a plan of the coach and get a boarding pass with a QR code. When two people grab the same seat at the same moment, only one of them gets it.",
     "metaDescription": "Bus tickets across Europe: find a ride on a live map, pick a seat on the coach plan and get a QR boarding pass. Nobody gets the same seat twice.",
-    "credit": "Team semester project at CTU FEL by Mykhailo Plokhin and Ivan Shestachenko. A demo, not a real carrier.",
+    "credit": "Built by Mykhailo Plokhin and Ivan Shestachenko. It began as a semester project at CTU FEL and grew into our own R&D, well beyond the course. A demo, not a real carrier.",
     "metrics": {
       "race": {
         "label": "Passengers after one seat",
@@ -155,7 +155,7 @@
       }
     ],
     "results": {
-      "lede": "Omnibus is a university project with a live demo, not a commercial service. Card payment is switched off there, so a new booking stops at that step. The demo account already has bookings with tickets."
+      "lede": "Omnibus is our R&D project with a live demo, not a commercial service. Card payment is switched off there, so a new booking stops at that step. The demo account already has bookings with tickets."
     },
     "race": {
       "a": "Passenger A books seat 12. The database locks that seat.",
@@ -190,7 +190,7 @@
     "short": "Start with the text, then listen on from the same place.",
     "openHint": "Read a page",
     "caseHint": "How it works offline",
-    "pitch": "Reads EPUB, FB2 and PDF and plays MP3 and M4B audiobooks. Books stay on the phone and open without internet; the built-in store has 82 free books. Pages turn like paper, sounds play while you read, and the year in books comes as stories to share.",
+    "pitch": "Reads EPUB, FB2 and PDF and plays MP3 and M4B audiobooks. Books stay on the phone and open offline; the built-in store has 82 free books. Pages turn like paper, sounds play while you read, and the year in books comes as stories to share.",
     "metaDescription": "A reader for EPUB, FB2 and PDF and a player for MP3 and M4B audiobooks. Works offline, with 82 free books in the built-in store.",
     "credit": "Personal project by Mykhailo Plokhin. Installs from the browser on Android and iPhone.",
     "metrics": {
@@ -239,7 +239,7 @@
     "solutions": [
       {
         "choice": "Parse books on the device",
-        "why": "A book opens and reads without internet and without an account. Signing in is optional and only carries the library, places and statistics to your other devices."
+        "why": "A book opens and reads offline and without an account. Signing in is optional and only carries the library, places and statistics to your other devices."
       },
       {
         "choice": "A streaming ZIP reader",
@@ -263,7 +263,7 @@
       },
       {
         "choice": "Everything counted from one set of daily rows",
-        "why": "The reading map, the achievements and the year in review are worked out from the same rows per day and book. Nothing extra is stored or synced, and every device of an account agrees."
+        "why": "The reading map, the achievements and the year in review are worked out from the same rows per day and book. Nothing extra is stored, and all your devices show the same numbers."
       },
       {
         "choice": "Pictures drawn on the phone",
@@ -276,7 +276,7 @@
     "story": {
       "reader": {
         "title": "A reader that remembers",
-        "body": "EPUB, FB2 and PDF open without internet, on the page where you stopped."
+        "body": "EPUB, FB2 and PDF open offline, on the page where you stopped."
       },
       "pageTurn": {
         "title": "Pages that turn like paper",
@@ -292,7 +292,7 @@
       }
     },
     "updates": {
-      "lede": "Added in November: the things that make a reading app feel like a book. Pages turn like paper, sounds play while you read, a passage becomes a picture to share, and the reading adds up to a map, badges and a year told in stories.",
+      "lede": "Added in November: the things that make a reading app feel like a book. Pages turn like paper, sounds play while you read, a passage becomes a picture to share, and your reading adds up to a map, badges and a year told in stories.",
       "pageTurn": {
         "title": "Pages that turn like paper",
         "body": "Take a page by its edge and it bends where you hold it, its back and shadow showing. A swish, a rustle and a soft landing go with it, made on the spot from noise."
@@ -311,11 +311,11 @@
       },
       "achievements": {
         "title": "Achievements",
-        "body": "Seventeen badges with levels, from bronze to ruby, two of them secret. They come from the same statistics, so every device of an account agrees."
+        "body": "Seventeen levelled badges from bronze to ruby, including two secret ones. They’re tied to your reading stats, so all your devices stay in sync."
       },
       "year": {
         "title": "Your year in books",
-        "body": "Time with books, the longest streak, the book and the author of the year, a reader type, told as stories. It ends with a picture to share."
+        "body": "Time spent with books, your longest streak, top book and author, and your reader type, told as stories. At the end, you get a card to share."
       }
     },
     "mixer": {
@@ -357,15 +357,15 @@
       }
     },
     "problem": {
-      "lede": "A film catalogue is mostly someone else's data. The work is keeping it fast and reliable when that source is slow or changes.",
+      "lede": "A film catalogue is mostly someone else's data. The challenge is keeping it fast and reliable when the source slows down or changes.",
       "points": [
         "Fetching TMDB on every visit makes TMDB's bad day your bad day.",
-        "Rendering everything in the browser makes a slow phone wait for the first poster.",
+        "Rendering everything in the browser means a slow phone takes too long to show the first poster.",
         "Watchlists belong to one person, so they cannot be cached like the catalogue."
       ]
     },
     "design": {
-      "lede": "Catalogue pages render on the server and are cached for an hour. Only personal data, favourites and watchlists, reads the database.",
+      "lede": "Catalogue pages render on the server and are cached for an hour. Only personal data (favourites and watchlists) is read from the database.",
       "nodes": {
         "visitor": "Visitor",
         "rsc": "Server render",
@@ -486,7 +486,7 @@
       {
         "process": "Customers",
         "now": "Not kept",
-        "after": "A list by phone number, with consent, and a message when her size is back"
+        "after": "Saved by phone number (with consent), with a message when their size is back in stock"
       }
     ],
     "solutions": [
@@ -590,6 +590,10 @@
     "wovieSignup": "Wovie sign-up: avatar, username, email and password, with Google and Apple sign-in",
     "omnibusMap": "Omnibus route map of Europe: more than a hundred coaches on the road in the evening, with the next departures and a time slider",
     "omnibusRide": "Omnibus map on a phone: a coach on its way from Prague to Budapest and its stops with times",
-    "omnibusTicket": "Omnibus boarding ticket on a phone: Prague to Vienna, platforms, and a QR code for the passenger"
+    "omnibusTicket": "Omnibus boarding ticket on a phone: Prague to Vienna, platforms, and a QR code for the passenger",
+    "plokhinaHome": "J.O.Plokhina store home page: warm winter boots, a tall black pair and a cognac chelsea, with a button to find your size",
+    "plokhinaCatalog": "J.O.Plokhina catalogue: ten demo models of women's shoes with filters by size, colour and season",
+    "plokhinaProduct": "J.O.Plokhina product page: Mira chelsea boots in cognac with colours, sizes and advice by foot length",
+    "plokhinaProductMobile": "J.O.Plokhina on a phone: Mira chelsea boots in cognac with the price and an Add to bag button"
   }
 }

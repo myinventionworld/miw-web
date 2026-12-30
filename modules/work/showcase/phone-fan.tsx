@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
 import { cn } from "@/shared/lib/cn";
 import { PhoneFrame, type Shot } from "./frames";
@@ -17,8 +17,6 @@ function Ground() {
 }
 
 export function PhoneFan({ left, center, right }: { left: Shot; center: Shot; right: Shot }) {
-  const reduce = useReducedMotion();
-
   return (
     <div className="relative mx-auto max-w-[440px] pt-[4%] pb-[12%] md:max-w-[720px]">
       <div className="relative z-10 mx-auto w-[48%] md:w-[36%]">
@@ -34,17 +32,11 @@ export function PhoneFan({ left, center, right }: { left: Shot; center: Shot; ri
             <Ground />
           </>
         );
-        if (reduce) {
-          return (
-            <div key={shot.alt} className={place} style={{ transform: `rotate(${sign * TILT}deg)` }}>
-              {phone}
-            </div>
-          );
-        }
         return (
           <motion.div
             key={shot.alt}
-            className={place}
+            className={cn(place, "motion-reduce:transform-[rotate(var(--tilt))]! motion-reduce:opacity-100!")}
+            style={{ "--tilt": `${sign * TILT}deg` } as React.CSSProperties}
             initial={{ x: `${-sign * 60}%`, rotate: 0, opacity: 0 }}
             whileInView={{ x: 0, rotate: sign * TILT, opacity: 1 }}
             viewport={{ once: true, amount: 0.4 }}

@@ -3,7 +3,6 @@
 import {
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useTransform,
   type TargetAndTransition,
@@ -11,6 +10,7 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+import { useCalm } from "@/shared/lib/use-calm";
 import { BrowserFrame, type Shot } from "./frames";
 import { ScrollingWindow } from "./scrolling-window";
 import { type LoopVideo, WindowVideo } from "./window-video";
@@ -87,7 +87,7 @@ export function WindowStack({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const deck = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalm();
   const arrived = useInView(ref, { once: true, amount: 0.3 });
   const onScreen = useInView(deck, { amount: 0.4 });
   const [landed, setLanded] = useState(false);
@@ -171,7 +171,7 @@ export function WindowStack({
                 <motion.div
                   key={shot.alt}
                   className="absolute top-0 left-[27%] w-[46%]"
-                  style={{ x, y, scale, zIndex: Z[slot] } as never}
+                  style={{ x, y, scale, rotate: 0, opacity: 1, zIndex: Z[slot] } as never}
                 >
                   <BrowserFrame shot={shot} host={host} aspect={DECK_ASPECT} />
                 </motion.div>

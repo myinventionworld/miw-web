@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
+
+import { cn } from "@/shared/lib/cn";
 
 /**
  * A device settling into place the first time it scrolls into view: the
@@ -22,13 +24,11 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
   const offset = from === "right" ? { x: 48, y: 12 } : { x: 0, y: 32 };
   return (
     <motion.div
-      className={className}
+      // In CSS, not useReducedMotion: hydration keeps the server's opacity 0 on a swapped element.
+      className={cn("motion-reduce:transform-none! motion-reduce:opacity-100!", className)}
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}

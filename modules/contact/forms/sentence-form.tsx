@@ -130,15 +130,17 @@ export function SentenceForm({ title, className }: { title: string; className?: 
                 ))}
             </div>
             <div className={s.end}>
-              <textarea
-                name="scope"
-                rows={2}
-                aria-label={t("form.scope")}
-                aria-invalid={wrong === "scope"}
-                placeholder={draft.need ? t(`engagements.${draft.need}.prompt`) : t("sentence.task")}
-                value={draft.scope}
-                onChange={(e) => set({ scope: e.target.value })}
-              />
+              <label className={s.task}>
+                <span>{t("form.scope")}</span>
+                <textarea
+                  name="scope"
+                  rows={2}
+                  aria-invalid={wrong === "scope"}
+                  placeholder={draft.need ? t(`engagements.${draft.need}.prompt`) : t("sentence.task")}
+                  value={draft.scope}
+                  onChange={(e) => set({ scope: e.target.value })}
+                />
+              </label>
               <SendButton form={form} label={t("form.send")} />
               <FormNotes form={form} className={s.notes} />
             </div>

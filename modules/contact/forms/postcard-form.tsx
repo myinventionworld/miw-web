@@ -147,6 +147,7 @@ export function PostcardForm({
               className="thin-scroll"
             />
             <div role="group" aria-label={t("form.engagement")} className={s.chips}>
+              <span aria-hidden>{t("form.engagement")}</span>
               {ENGAGEMENTS.map((id) => (
                 <button
                   key={id}
@@ -159,6 +160,7 @@ export function PostcardForm({
               ))}
             </div>
             <div role="group" aria-label={t("form.budget")} className={s.chips}>
+              <span aria-hidden>{t("form.budget")}</span>
               {BUDGETS.map((id) => (
                 <button
                   key={id}

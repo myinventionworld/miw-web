@@ -1,21 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import type { ComponentProps } from "react";
 
-import { markTakeoff, rememberedStation, TAKEOFF } from "@/shared/lib/landing";
+import { markTakeoff, TAKEOFF } from "@/shared/lib/landing";
 
-/** A link from a light page back into the flight. `back` returns to the station the visitor left from. */
+/** A link from a light page back into the flight. */
 export function TakeoffLink({
   href,
-  back = false,
   onClick,
   transitionTypes: _types,
   ...rest
-}: ComponentProps<typeof Link> & { href: string; back?: boolean }) {
-  const router = useRouter();
-
+}: ComponentProps<typeof Link> & { href: string }) {
   return (
     <Link
       href={href}
@@ -26,10 +22,6 @@ export function TakeoffLink({
           return;
         }
         markTakeoff();
-        const station = back ? rememberedStation() : null;
-        if (!station) return;
-        e.preventDefault();
-        router.push(`${href}#${station}`, { transitionTypes: [TAKEOFF] });
       }}
       {...rest}
     />

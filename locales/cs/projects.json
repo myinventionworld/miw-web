@@ -61,7 +61,7 @@
       "solutionsNote": "Co jsme zvolili a proč.",
       "results": "Čísla",
       "changes": "Co se změní",
-      "changesNote": "Stejná práce teď a se systémem.",
+      "changesNote": "Stejná práce před spuštěním a po něm.",
       "stages": "Etapy",
       "stagesNote": "Další etapa začne, až předchozí splní své podmínky.",
       "updates": "Co je nového"
@@ -84,14 +84,14 @@
     }
   },
   "omnibus_nss": {
-    "category": "Rezervace míst · týmový projekt na ČVUT FEL",
+    "category": "Platforma pro rezervaci míst · vlastní vývoj",
     "headline": "Dva cestující, jedno místo, žádná dvojí rezervace",
     "short": "Jízdenky na autobusy po Evropě a každý spoj na živé mapě.",
     "openHint": "Otevřít živou mapu",
     "caseHint": "Jak hlídáme místa",
     "pitch": "Jízdenky na autobusy po celé Evropě. Spoj najdete na živé mapě, místo si vyberete na plánku autobusu a dostanete jízdenku s QR kódem. Když si dva lidé ve stejnou chvíli vyberou totéž místo, dostane ho jen jeden.",
     "metaDescription": "Jízdenky na autobusy po Evropě: spoj na živé mapě, místo na plánku autobusu a jízdenka s QR kódem. Jedno místo se neprodá dvakrát.",
-    "credit": "Týmový semestrální projekt na ČVUT FEL. Autoři: Mykhailo Plokhin a Ivan Shestachenko. Je to demo, ne skutečný dopravce.",
+    "credit": "Autoři: Mykhailo Plokhin a Ivan Shestachenko. Začal jako semestrální projekt na ČVUT FEL a přerostl ve vlastní vývoj daleko nad rámec předmětu. Je to demo, ne skutečný dopravce.",
     "metrics": {
       "race": {
         "label": "Zájemců o jedno místo",
@@ -155,7 +155,7 @@
       }
     ],
     "results": {
-      "lede": "Omnibus je univerzitní projekt se živým demem, ne komerční služba. Platba kartou je v něm vypnutá, takže nová rezervace skončí u tohoto kroku. Hotové rezervace s jízdenkami najdete v demo účtu."
+      "lede": "Omnibus je náš výzkumný projekt se živým demem, ne komerční služba. Platba kartou je v něm vypnutá, takže nová rezervace skončí u tohoto kroku. Hotové rezervace s jízdenkami najdete v demo účtu."
     },
     "race": {
       "a": "Cestující A rezervuje místo 12. Databáze to místo zamkne.",
@@ -590,6 +590,10 @@
     "wovieSignup": "Registrace ve Wovie: avatar, uživatelské jméno, e-mail a heslo, přihlášení přes Google a Apple",
     "omnibusMap": "Mapa linek Omnibusu: večer je na cestě přes sto autobusů, vedle nejbližší odjezdy a posuvník času",
     "omnibusRide": "Mapa Omnibusu v telefonu: autobus na cestě z Prahy do Budapešti a jeho zastávky s časy",
-    "omnibusTicket": "Jízdenka Omnibusu v telefonu: Praha – Vídeň, nástupiště a QR kód cestujícího"
+    "omnibusTicket": "Jízdenka Omnibusu v telefonu: Praha – Vídeň, nástupiště a QR kód cestujícího",
+    "plokhinaHome": "Úvodní stránka obchodu J.O.Plokhina: teplé zimní boty, vysoké černé kozačky a koňakové chelsea, tlačítko pro výběr velikosti",
+    "plokhinaCatalog": "Katalog J.O.Plokhina: deset ukázkových modelů dámské obuvi s filtry podle velikosti, barvy a sezony",
+    "plokhinaProduct": "Stránka produktu J.O.Plokhina: koňakové chelsea Mira, barvy, velikosti a výběr podle délky chodidla",
+    "plokhinaProductMobile": "J.O.Plokhina v telefonu: koňakové chelsea Mira s cenou a tlačítkem „Add to bag“"
   }
 }
